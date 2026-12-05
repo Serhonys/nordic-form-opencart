@@ -12,7 +12,11 @@
 
 ### In progress
 
-- PR for research docs on branch `cursor/ocstore-3041-research-dfd2`.
+- None (Stage 1 complete).
+
+### Shipped
+
+- PR: https://github.com/Serhonys/nordic-form-opencart/pull/1 (`cursor/ocstore-3041-research-dfd2`).
 
 ### Blocked / none
 
