@@ -21,7 +21,7 @@
           <tr>
             <td class="text-left">{{ result.address }}</td>
             <td class="text-right"><a href="{{ result.update }}" class="btn btn-info">{{ button_edit }}</a> &nbsp; 
-            <a href = "{{ result.delete }}" data-toggle="tooltip" title="{{ button_delete }}" class="btn btn-danger" onclick="return confirm('{{ text_confirm }}')">{{ button_delete }}</a></td>
+            <a href = "{{ result.delete }}" data-toggle="tooltip" title="{{ button_delete }}" class="nf-btn" onclick="return confirm('{{ text_confirm }}')">{{ button_delete }}</a></td>
           </tr>
           </form>
           {% endfor %}
@@ -32,8 +32,8 @@
       {% endif %}
       
       <div class="buttons clearfix">
-        <div class="pull-left"><a href="{{ back }}" class="btn btn-default">{{ button_back }}</a></div>
-        <div class="pull-right"><a href="{{ add }}" class="btn btn-primary">{{ button_new_address }}</a></div>
+        <div class="pull-left"><a href="{{ back }}" class="nf-btn">{{ button_back }}</a></div>
+        <div class="pull-right"><a href="{{ add }}" class="nf-btn nf-btn-accent btn">{{ button_new_address }}</a></div>
       </div>
       {{ content_bottom }}</div>
     {{ column_right }}</div>

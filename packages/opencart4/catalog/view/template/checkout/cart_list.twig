@@ -54,8 +54,8 @@
                 <div class="input-group">
                   <input type="text" name="quantity" value="{{ product.quantity }}" size="1" class="form-control{% if product.minimum %} is-invalid{% endif %}"/>
                   <input type="hidden" name="key" value="{{ product.cart_id }}"/>
-                  <button type="submit" formaction="{{ edit }}" data-bs-toggle="tooltip" title="{{ button_update }}" class="btn btn-primary"><i class="fa-solid fa-rotate"></i></button>
-                  <a href="{{ product.remove }}" data-bs-toggle="tooltip" title="{{ button_remove }}" class="btn btn-danger"><i class="fa-solid fa-circle-xmark"></i></a>
+                  <button type="submit" formaction="{{ edit }}" data-bs-toggle="tooltip" title="{{ button_update }}" class="nf-btn nf-btn-accent btn"><i class="fa-solid fa-rotate"></i></button>
+                  <a href="{{ product.remove }}" data-bs-toggle="tooltip" title="{{ button_remove }}" class="nf-btn"><i class="fa-solid fa-circle-xmark"></i></a>
                 </div>
               </form>
               {% if product.minimum %}
@@ -88,12 +88,12 @@
   {% endif %}
 
   <br/>
-  <div class="row">
+  
     <div class="col"><a href="{{ continue }}" class="btn btn-light">{{ button_shopping }}</a></div>
-    <div class="col text-end"><a href="{{ checkout }}" class="btn btn-primary">{{ button_checkout }}</a></div>
-  </div>
+    <div class="col text-end"><a href="{{ checkout }}" class="nf-btn nf-btn-accent btn">{{ button_checkout }}</a></div>
+  
 {% else %}
   <h1 class="nf-display">{{ heading_title }}</h1>
   <p>{{ text_no_results }}</p>
-  <div class="text-end"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+  <div class="text-end"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
 {% endif %}

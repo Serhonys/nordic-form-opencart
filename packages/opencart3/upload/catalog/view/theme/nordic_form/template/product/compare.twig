@@ -10,7 +10,7 @@
     <button type="button" class="close" data-dismiss="alert">&times;</button>
   </div>
   {% endif %}
-  <div class="row">{{ column_left }}
+  {{ column_left }}
     {% if column_left and column_right %}
     {% set class = 'col-sm-6' %}
     {% elseif column_left or column_right %}
@@ -21,7 +21,7 @@
     <div id="content" class="{{ class }}">{{ content_top }}
       <h1 class="nf-display">{{ heading_title }}</h1>
       {% if products %}
-      <table class="table table-bordered">
+      <table class="nf-table">
         <thead>
           <tr>
             <td colspan="{{ products|length + 1 }}"><strong>{{ text_product }}</strong></td>
@@ -121,10 +121,10 @@
       {% else %}
       <p>{{ text_empty }}</p>
       <div class="buttons">
-        <div class="pull-right"><a href="{{ continue }}" class="btn btn-default">{{ button_continue }}</a></div>
+        <div class="pull-right"><a href="{{ continue }}" class="nf-btn">{{ button_continue }}</a></div>
       </div>
       {% endif %}
       {{ content_bottom }}</div>
-    {{ column_right }}</div>
+    {{ column_right }}
 </div>
 {{ footer }} 

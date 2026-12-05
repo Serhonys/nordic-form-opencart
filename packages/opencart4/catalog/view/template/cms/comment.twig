@@ -17,7 +17,7 @@
   <div class="col-4">
     <div class="input-group">
       <label for="input-sort" class="input-group-text">{{ text_sort }}</label>
-      <select id="input-sort" class="form-select">
+      <select id="input-sort" class="nf-input">
         {% for sorts in sorts %}
           <option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected{% endif %}>{{ sorts.text }}</option>
         {% endfor %}
@@ -36,20 +36,20 @@
       <div class="modal-body">
         <form id="form-comment" action="" data-oc-target="" data-oc-trigger="">
           <div class="mb-3 required">
-            <label for="input-author" class="form-label">{{ entry_author }}</label>
-            <input type="text" name="author" value="{{ author }}" placeholder="{{ entry_author }}" id="input-author" class="form-control"/>
+            <label for="input-author" class="nf-label">{{ entry_author }}</label>
+            <input type="text" name="author" value="{{ author }}" placeholder="{{ entry_author }}" id="input-author" class="nf-input"/>
             <div id="error-author" class="invalid-feedback"></div>
           </div>
           <div class="mb-3 required">
-            <label for="input-comment" class="form-label">{{ entry_comment }}</label>
-            <textarea name="comment" rows="5" placeholder="{{ entry_comment }}" id="input-comment" class="form-control">{{ comment }}</textarea>
+            <label for="input-comment" class="nf-label">{{ entry_comment }}</label>
+            <textarea name="comment" rows="5" placeholder="{{ entry_comment }}" id="input-comment" class="nf-input">{{ comment }}</textarea>
             <div id="error-comment" class="invalid-feedback"></div>
           </div>
           {{ captcha }}
         </form>
       </div>
       <div class="modal-footer">
-        <button type="submit" id="button-comment" form="form-comment" class="btn btn-primary">{{ button_comment }}</button>
+        <button type="submit" id="button-comment" form="form-comment" class="nf-btn nf-btn-accent btn">{{ button_comment }}</button>
       </div>
     </div>
   </div>

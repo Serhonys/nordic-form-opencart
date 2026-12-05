@@ -16,17 +16,17 @@
           <h2 id="{{ category.name }}">{{ category.name }}</h2>
           {% if category.manufacturer %}
             {% for manufacturers in category.manufacturer|batch(4) %}
-              <div class="row mb-3">
+              
                 {% for manufacturer in manufacturers %}
-                  <div class="col-sm-3"><a href="{{ manufacturer.href }}">{{ manufacturer.name }}</a></div>
+                  <a href="{{ manufacturer.href }}">{{ manufacturer.name }}</a>
                 {% endfor %}
-              </div>
+              
             {% endfor %}
           {% endif %}
         {% endfor %}
       {% else %}
         <p>{{ text_no_results }}</p>
-        <div class="text-end"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+        <div class="text-end"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
       {% endif %}
       {{ content_bottom }}</div>
     {{ column_right }}</div>

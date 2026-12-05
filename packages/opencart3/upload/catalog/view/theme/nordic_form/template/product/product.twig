@@ -47,9 +47,9 @@
                 <div id="review"></div>
                 <h2 class="nf-display" style="font-size:18px">{{ text_write }}</h2>
                 {% if review_guest %}
-                <div class="form-group required"><label class="control-label" for="input-name">{{ entry_name }}</label><input type="text" name="name" value="{{ customer_name }}" id="input-name" class="form-control" /></div>
-                <div class="form-group required"><label class="control-label" for="input-review">{{ entry_review }}</label><textarea name="text" rows="5" id="input-review" class="form-control"></textarea><div class="help-block">{{ text_note }}</div></div>
-                <div class="form-group required"><label class="control-label">{{ entry_rating }}</label>
+                <div class="nf-field form-group required"><label class="nf-label" for="input-name">{{ entry_name }}</label><input type="text" name="name" value="{{ customer_name }}" id="input-name" class="nf-input" /></div>
+                <div class="nf-field form-group required"><label class="nf-label" for="input-review">{{ entry_review }}</label><textarea name="text" rows="5" id="input-review" class="nf-input"></textarea><div class="help-block">{{ text_note }}</div></div>
+                <div class="nf-field form-group required"><label class="nf-label">{{ entry_rating }}</label>
                   {{ entry_bad }}
                   <input type="radio" name="rating" value="1" />
                   <input type="radio" name="rating" value="2" />
@@ -59,7 +59,7 @@
                   {{ entry_good }}
                 </div>
                 {{ captcha }}
-                <button type="button" id="button-review" data-loading-text="{{ text_loading }}" class="btn btn-primary">{{ button_continue }}</button>
+                <button type="button" id="button-review" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</button>
                 {% else %}{{ text_login }}{% endif %}
               </form>
             </div>
@@ -84,112 +84,63 @@
           {% if points %}<div class="nf-note">{{ text_points }} {{ points }}</div>{% endif %}
           {% if reward %}<div class="nf-note">{{ text_reward }} {{ reward }}</div>{% endif %}
           {% endif %}
-          <div id="product"> {% if options %}
-            <hr>
-            <h3>{{ text_option }}</h3>
+          <div id="product" class="nf-options">
+            {% if options %}
             {% for option in options %}
-            {% if option.type == 'select' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
-              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
-              <select name="option[{{ option.product_option_id }}]" id="input-option{{ option.product_option_id }}" class="form-control">
-                <option value="">{{ text_select }}</option>
+            <div class="nf-opt form-group{% if option.required %} required{% endif %}">
+              <div class="nf-opt-label">{{ option.name }}</div>
+              {% if option.type == 'select' or option.type == 'radio' %}
+              <div class="nf-chips" id="input-option{{ option.product_option_id }}">
                 {% for option_value in option.product_option_value %}
-                <option value="{{ option_value.product_option_value_id }}">{{ option_value.name }}
-                {% if option_value.price %}
-                ({{ option_value.price_prefix }}{{ option_value.price }})
-                {% endif %} </option>
+                <label class="nf-chip">
+                  <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" />
+                  <span>{% if option_value.image %}<img src="{{ option_value.image }}" alt="" />{% endif %}{{ option_value.name }}{% if option_value.price %} <em>{{ option_value.price_prefix }}{{ option_value.price }}</em>{% endif %}</span>
+                </label>
                 {% endfor %}
-              </select>
-            </div>
-            {% endif %}
-            {% if option.type == 'radio' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
-              <label class="control-label">{{ option.name }}</label>
-              <div id="input-option{{ option.product_option_id }}"> {% for option_value in option.product_option_value %}
-                <div class="radio">
-                  <label>
-                    <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" />
-                    {% if option_value.image %} <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %} {{ option_value.price_prefix }} {{ option_value.price }} {% endif %}" class="img-thumbnail" /> {% endif %}                  
-                    {{ option_value.name }}
-                    {% if option_value.price %}
-                    ({{ option_value.price_prefix }}{{ option_value.price }})
-                    {% endif %} </label>
-                </div>
-                {% endfor %} </div>
-            </div>
-            {% endif %}
-            {% if option.type == 'checkbox' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
-              <label class="control-label">{{ option.name }}</label>
-              <div id="input-option{{ option.product_option_id }}"> {% for option_value in option.product_option_value %}
-                <div class="checkbox">
-                  <label>
-                    <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" />
-                    {% if option_value.image %} <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %} {{ option_value.price_prefix }} {{ option_value.price }} {% endif %}" class="img-thumbnail" /> {% endif %}
-                    {{ option_value.name }}
-                    {% if option_value.price %}
-                    ({{ option_value.price_prefix }}{{ option_value.price }})
-                    {% endif %} </label>
-                </div>
-                {% endfor %} </div>
-            </div>
-            {% endif %}
-            {% if option.type == 'text' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
-              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
-              <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" placeholder="{{ option.name }}" id="input-option{{ option.product_option_id }}" class="form-control" />
-            </div>
-            {% endif %}
-            {% if option.type == 'textarea' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
-              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
-              <textarea name="option[{{ option.product_option_id }}]" rows="5" placeholder="{{ option.name }}" id="input-option{{ option.product_option_id }}" class="form-control">{{ option.value }}</textarea>
-            </div>
-            {% endif %}
-            {% if option.type == 'file' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
-              <label class="control-label">{{ option.name }}</label>
-              <button type="button" id="button-upload{{ option.product_option_id }}" data-loading-text="{{ text_loading }}" class="btn btn-default btn-block"><i class="fa fa-upload"></i> {{ button_upload }}</button>
+              </div>
+              {% endif %}
+              {% if option.type == 'checkbox' %}
+              <div class="nf-chips" id="input-option{{ option.product_option_id }}">
+                {% for option_value in option.product_option_value %}
+                <label class="nf-chip">
+                  <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" />
+                  <span>{% if option_value.image %}<img src="{{ option_value.image }}" alt="" />{% endif %}{{ option_value.name }}{% if option_value.price %} <em>{{ option_value.price_prefix }}{{ option_value.price }}</em>{% endif %}</span>
+                </label>
+                {% endfor %}
+              </div>
+              {% endif %}
+              {% if option.type == 'text' %}
+              <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" placeholder="{{ option.name }}" id="input-option{{ option.product_option_id }}" class="nf-input" />
+              {% endif %}
+              {% if option.type == 'textarea' %}
+              <textarea name="option[{{ option.product_option_id }}]" rows="4" placeholder="{{ option.name }}" id="input-option{{ option.product_option_id }}" class="nf-input">{{ option.value }}</textarea>
+              {% endif %}
+              {% if option.type == 'file' %}
+              <button type="button" id="button-upload{{ option.product_option_id }}" data-loading-text="{{ text_loading }}" class="nf-btn">{{ button_upload }}</button>
               <input type="hidden" name="option[{{ option.product_option_id }}]" value="" id="input-option{{ option.product_option_id }}" />
-            </div>
-            {% endif %}
-            {% if option.type == 'date' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
-              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+              {% endif %}
+              {% if option.type == 'date' %}
               <div class="input-group date">
-                <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="YYYY-MM-DD" id="input-option{{ option.product_option_id }}" class="form-control" />
-                <span class="input-group-btn">
-                <button class="btn btn-default" type="button"><i class="fa fa-calendar"></i></button>
-                </span></div>
-            </div>
-            {% endif %}
-            {% if option.type == 'datetime' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
-              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+                <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="YYYY-MM-DD" id="input-option{{ option.product_option_id }}" class="nf-input" />
+              </div>
+              {% endif %}
+              {% if option.type == 'datetime' %}
               <div class="input-group datetime">
-                <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="YYYY-MM-DD HH:mm" id="input-option{{ option.product_option_id }}" class="form-control" />
-                <span class="input-group-btn">
-                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
-                </span></div>
-            </div>
-            {% endif %}
-            {% if option.type == 'time' %}
-            <div class="form-group{% if option.required %} required {% endif %}">
-              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+                <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="YYYY-MM-DD HH:mm" id="input-option{{ option.product_option_id }}" class="nf-input" />
+              </div>
+              {% endif %}
+              {% if option.type == 'time' %}
               <div class="input-group time">
-                <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="HH:mm" id="input-option{{ option.product_option_id }}" class="form-control" />
-                <span class="input-group-btn">
-                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
-                </span></div>
+                <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="HH:mm" id="input-option{{ option.product_option_id }}" class="nf-input" />
+              </div>
+              {% endif %}
             </div>
-            {% endif %}
             {% endfor %}
             {% endif %}
             {% if recurrings %}
-            <hr>
-            <h3>{{ text_payment_recurring }}</h3>
-            <div class="form-group required">
-              <select name="recurring_id" class="form-control">
+            <div class="nf-opt form-group required">
+              <div class="nf-opt-label">{{ text_payment_recurring }}</div>
+              <select name="recurring_id" class="nf-input">
                 <option value="">{{ text_select }}</option>
                 {% for recurring in recurrings %}
                 <option value="{{ recurring.recurring_id }}">{{ recurring.name }}</option>
@@ -198,17 +149,16 @@
               <div class="help-block" id="recurring-description"></div>
             </div>
             {% endif %}
-            <div class="form-group">
-              <label class="control-label" for="input-quantity">{{ entry_qty }}</label>
-              <input type="text" name="quantity" value="{{ minimum }}" size="2" id="input-quantity" class="form-control" />
-              <input type="hidden" name="product_id" value="{{ product_id }}" />
-              <br/>
-              <button type="button" id="button-cart" data-loading-text="{{ text_loading }}" class="btn btn-primary btn-lg btn-block">{{ button_cart }}</button>
+            <div class="nf-qty" aria-label="{{ entry_qty }}">
+              <button type="button" data-nf-qty="-1">−</button>
+              <input type="text" name="quantity" value="{{ minimum }}" id="input-quantity" />
+              <button type="button" data-nf-qty="1">+</button>
             </div>
-            {% if minimum > 1 %}
-            <div class="alert alert-info"><i class="fa fa-info-circle"></i> {{ text_minimum }}</div>
-            {% endif %}</div>
-          
+            <input type="hidden" name="product_id" value="{{ product_id }}" />
+            <button type="button" id="button-cart" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent nf-btn-block btn">{{ button_cart }}</button>
+            {% if minimum > 1 %}<p class="nf-note">{{ text_minimum }}</p>{% endif %}
+          </div>
+
           <div class="nf-buy-row">
             <button type="button" class="nf-btn" onclick="wishlist.add('{{ product_id }}');">{{ button_wishlist }}</button>
             <button type="button" class="nf-btn" onclick="compare.add('{{ product_id }}');">{{ button_compare }}</button>
@@ -268,6 +218,11 @@ $('select[name=\'recurring_id\'], input[name="quantity"]').change(function(){
 });
 //--></script> 
 <script type="text/javascript"><!--
+$(document).on('click', '[data-nf-qty]', function () {
+	var input = $(this).siblings('input');
+	var next = Math.max(1, (parseInt(input.val(), 10) || 1) + parseInt($(this).attr('data-nf-qty'), 10));
+	input.val(next);
+});
 $('#button-cart').on('click', function() {
 	$.ajax({
 		url: 'index.php?route=checkout/cart/add',
@@ -306,7 +261,7 @@ $('#button-cart').on('click', function() {
 			}
 
 			if (json['success']) {
-				$('.breadcrumb').after('<div class="alert alert-success alert-dismissible">' + json['success'] + '<button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+				($('.nf-crumbs').length ? $('.nf-crumbs') : $('.breadcrumb')).after('<div class="alert alert-success alert-dismissible">' + json['success'] + '<button type="button" class="close" data-dismiss="alert">&times;</button></div>');
 
 				$('#cart > button').html('<span id="cart-total"><i class="fa fa-shopping-cart"></i> ' + json['total'] + '</span>');
 

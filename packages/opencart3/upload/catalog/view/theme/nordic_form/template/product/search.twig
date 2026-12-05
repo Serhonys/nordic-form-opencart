@@ -7,10 +7,10 @@
       {{ content_top }}
       <h1 class="nf-display" style="font-size:32px">{{ heading_title }}</h1>
       <div class="nf-panel" style="margin:12px 0">
-        <label class="control-label" for="input-search">{{ entry_search }}</label>
+        <label class="nf-label" for="input-search">{{ entry_search }}</label>
         <div class="nf-cluster" style="align-items:flex-end">
-          <input type="text" name="search" value="{{ search }}" placeholder="{{ text_keyword }}" id="input-search" class="form-control" style="max-width:280px" />
-          <select name="category_id" class="form-control" style="max-width:240px">
+          <input type="text" name="search" value="{{ search }}" placeholder="{{ text_keyword }}" id="input-search" class="nf-input" style="max-width:280px" />
+          <select name="category_id" class="nf-input" style="max-width:240px">
             <option value="0">{{ text_category }}</option>
             {% for category_1 in categories %}
             <option value="{{ category_1.category_id }}" {% if category_1.category_id == category_id %}selected{% endif %}>{{ category_1.name }}</option>
@@ -22,7 +22,7 @@
           </select>
           <label><input type="checkbox" name="sub_category" value="1" {% if sub_category %}checked{% endif %} /> {{ text_sub_category }}</label>
           <label><input type="checkbox" name="description" value="1" id="description" {% if description %}checked{% endif %} /> {{ entry_description }}</label>
-          <input type="button" value="{{ button_search }}" id="button-search" class="btn btn-primary" />
+          <input type="button" value="{{ button_search }}" id="button-search" class="nf-btn nf-btn-accent btn" />
         </div>
       </div>
       <h2 class="nf-display" style="font-size:18px">{{ text_search }}</h2>

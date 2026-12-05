@@ -361,7 +361,7 @@ $(document).delegate('#button-payment-address', 'click', function() {
 				}
 
 				// Highlight any found errors
-				$('.text-danger').parent().parent().addClass('has-error');
+				$('.text-danger').parent().addClass('has-error');
             } else {
                 {% if shipping_required %}
                 $.ajax({
@@ -464,7 +464,7 @@ $(document).delegate('#button-shipping-address', 'click', function() {
 				}
 
 				// Highlight any found errors
-				$('.text-danger').parent().parent().addClass('has-error');
+				$('.text-danger').parent().addClass('has-error');
             } else {
                 $.ajax({
                     url: 'index.php?route=checkout/shipping_method',
@@ -676,7 +676,7 @@ $(document).delegate('#button-guest-shipping', 'click', function() {
 				}
 
 				// Highlight any found errors
-				$('.text-danger').parent().parent().addClass('has-error');
+				$('.text-danger').parent().addClass('has-error');
             } else {
                 $.ajax({
                     url: 'index.php?route=checkout/shipping_method',

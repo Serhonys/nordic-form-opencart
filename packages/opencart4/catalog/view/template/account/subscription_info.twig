@@ -6,9 +6,9 @@
   
     
       {{ content_top }}
-      <div class="row">
+      
         <div class="col mb-3">
-          <div class="form-control" style="min-height: 64px;">
+          <div class="nf-input" style="min-height: 64px;">
             <strong class="lead">{{ text_subscription_id }}</strong>
             <br/>
             #{{ subscription_id }}
@@ -16,19 +16,19 @@
         </div>
         {% if order_id %}
           <div class="col mb-3">
-            <div class="form-control" style="min-height: 64px;">
+            <div class="nf-input" style="min-height: 64px;">
               <strong class="lead">{{ text_order_id }}</strong>
               <br/>
               <a href="{{ order_link }}" target="_blank">{{ order_id }}</a>
             </div>
           </div>
         {% endif %}
-      </div>
+      
       {% if payment_address or shipping_address %}
-        <div class="row">
+        
           {% if payment_address %}
             <div class="col mb-3">
-              <div class="form-control" style="min-height: 128px;">
+              <div class="nf-input" style="min-height: 128px;">
                 <strong class="lead">{{ text_payment_address }}</strong>
                 <br/>
                 {{ payment_address }}
@@ -37,19 +37,19 @@
           {% endif %}
           {% if shipping_address %}
             <div class="col mb-3">
-              <div class="form-control" style="min-height: 128px;">
+              <div class="nf-input" style="min-height: 128px;">
                 <strong class="lead">{{ text_shipping_address }}</strong>
                 <br/>
                 {{ shipping_address }}
               </div>
             </div>
           {% endif %}
-        </div>
+        
       {% endif %}
-      <div class="row">
+      
         {% if shipping_method %}
           <div class="col mb-3">
-            <div class="form-control" style="min-height: 64px;">
+            <div class="nf-input" style="min-height: 64px;">
               <strong class="lead">{{ text_shipping_method }}</strong>
               <br/>
               {{ shipping_method }}
@@ -57,13 +57,13 @@
           </div>
         {% endif %}
         <div class="col mb-3">
-          <div class="form-control" style="min-height: 64px;">
+          <div class="nf-input" style="min-height: 64px;">
             <strong class="lead">{{ text_payment_method }}</strong>
             <br/>
             {{ payment_method }}
           </div>
         </div>
-      </div>
+      
       <table class="nf-table">
         <thead>
           <tr>
@@ -106,9 +106,9 @@
         <br/>
         {{ description }}
       </div>
-      <div class="row mb-3">
+      
         <div class="col">
-          <div class="form-control">
+          <div class="nf-input">
             <strong class="lead">{{ text_date_next }}</strong>
             <br/>
             {{ date_next }}
@@ -116,22 +116,22 @@
         </div>
         {% if duration %}
         <div class="col">
-          <div class="form-control">
+          <div class="nf-input">
             <strong class="lead">{{ text_remaining }}</strong>
             <br/>
             {{ remaining }}
           </div>
         </div>
         {% endif %}
-      </div>
+      
       <div class="text-end mb-3">
-        <button type="button" id="button-cancel" class="btn btn-danger">{{ button_cancel }}</button>
+        <button type="button" id="button-cancel" class="nf-btn">{{ button_cancel }}</button>
       </div>
       <h2 class="nf-display">{{ text_history }}</h2>
       <div id="history">{{ history }}</div>
       <h2 class="nf-display">{{ text_order }}</h2>
       <div id="order">{{ order }}</div>
-      <div class="text-end mt-3"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+      <div class="text-end mt-3"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
       {{ content_bottom }}
     </div>
     {{ column_right }}

@@ -10,22 +10,22 @@
       <form id="form-forgotten" action="{{ confirm }}" method="post" data-oc-toggle="ajax">
         <fieldset>
           <legend class="nf-legend">{{ text_your_email }}</legend>
-          <div class="row mb-3 required">
+          
             <label for="input-email" class="col-sm-2 col-form-label">{{ entry_email }}</label>
-            <div class="col-sm-10">
-              <input type="text" name="email" value="" placeholder="{{ entry_email }}" id="input-email" class="form-control"/>
+            
+              <input type="text" name="email" value="" placeholder="{{ entry_email }}" id="input-email" class="nf-input"/>
               <div id="error-email" class="invalid-feedback"></div>
-            </div>
-          </div>
+            
+          
         </fieldset>
-        <div class="row">
+        
           <div class="col">
             <a href="{{ back }}" class="btn btn-light">{{ button_back }}</a>
           </div>
           <div class="col text-end">
-            <button type="submit" class="btn btn-primary">{{ button_continue }}</button>
+            <button type="submit" class="nf-btn nf-btn-accent btn">{{ button_continue }}</button>
           </div>
-        </div>
+        
       </form>
       {{ content_bottom }}</div>
     {{ column_right }}</div>

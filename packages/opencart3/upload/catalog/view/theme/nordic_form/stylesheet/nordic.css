@@ -353,3 +353,36 @@ body[data-cart-style="modal"] #nf-cart-drawer .nf-drawer-panel {
 .nf-auth { display: grid; grid-template-columns: 1fr; gap: 16px; }
 @media (min-width: 800px) { .nf-auth { grid-template-columns: 1fr 1fr; align-items: start; } }
 
+/* original field + option chips — not a bootstrap row */
+.nf-field { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; }
+.nf-label { display: block; font-size: 12px; font-weight: 600; margin: 0; text-align: left; float: none; width: auto; padding: 0; }
+.nf-input, select.nf-input, textarea.nf-input {
+  width: 100%; height: 42px; border: 1px solid var(--nf-line); border-radius: 12px;
+  background: #fff; padding: 0 12px; color: var(--nf-ink); outline: none;
+}
+textarea.nf-input { height: auto; min-height: 120px; padding: 10px 12px; }
+.nf-opt { margin: 0 0 16px; }
+.nf-opt-label { font-family: var(--nf-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #737373; margin-bottom: 8px; }
+.nf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.nf-chip { position: relative; cursor: pointer; margin: 0; }
+.nf-chip input, .nf-chip-input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.nf-chip span, .nf-chip-text {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--nf-line); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 500;
+}
+.nf-chip input:checked + span, .nf-chip:has(input:checked) span, .nf-chip:has(input:checked) .nf-chip-text {
+  background: #111; color: #fff; border-color: #111;
+}
+.nf-chip img, .nf-chip-text img { width: 18px; height: 18px; object-fit: cover; border-radius: 4px; }
+.nf-btn-block { display: flex; width: 100%; height: 48px; align-items: center; justify-content: center; border-radius: 14px; margin-top: 8px; font-weight: 600; }
+.nf-page .radio, .nf-page .checkbox, .nf-page .form-check { margin: 0 8px 8px 0; display: inline-flex; }
+.nf-page .radio label, .nf-page .checkbox label {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px;
+  border: 1px solid var(--nf-line); border-radius: 999px; background: #fff; font-weight: 500;
+}
+.nf-gallery .image { display: flex; flex-direction: column; gap: 8px; }
+.nf-gallery .image > a img, .nf-gallery-main img { width: 100%; border-radius: 18px; background: #f5f5f4; }
+.nf-gallery .image > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.nf-gallery .image > div img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; }
+.nf-legend { font-family: var(--nf-display); font-size: 18px; border: 0; margin: 8px 0 14px; padding: 0; }
+.has-error .nf-input, .has-error.nf-field .nf-input { border-color: var(--nf-red); }

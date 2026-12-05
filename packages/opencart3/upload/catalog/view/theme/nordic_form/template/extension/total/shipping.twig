@@ -6,10 +6,10 @@
     <div class="panel-body">
       <p>{{ text_shipping }}</p>
       <div class="form-horizontal">
-        <div class="form-group required">
-          <label class="col-sm-2 control-label" for="input-country">{{ entry_country }}</label>
-          <div class="col-sm-10">
-            <select name="country_id" id="input-country" class="form-control">
+        <div class="nf-field form-group required">
+          <label class="nf-label" for="input-country">{{ entry_country }}</label>
+          
+            <select name="country_id" id="input-country" class="nf-input">
               <option value="">{{ text_select }}</option>
               {% for country in countries %}
               {% if country.country_id == country_id %}
@@ -19,22 +19,22 @@
               {% endif %}
               {% endfor %}
             </select>
-          </div>
+          
         </div>
-        <div class="form-group required">
-          <label class="col-sm-2 control-label" for="input-zone">{{ entry_zone }}</label>
-          <div class="col-sm-10">
-            <select name="zone_id" id="input-zone" class="form-control">
+        <div class="nf-field form-group required">
+          <label class="nf-label" for="input-zone">{{ entry_zone }}</label>
+          
+            <select name="zone_id" id="input-zone" class="nf-input">
             </select>
-          </div>
+          
         </div>
-        <div class="form-group required">
-          <label class="col-sm-2 control-label" for="input-postcode">{{ entry_postcode }}</label>
-          <div class="col-sm-10">
-            <input type="text" name="postcode" value="{{ postcode }}" placeholder="{{ entry_postcode }}" id="input-postcode" class="form-control" />
-          </div>
+        <div class="nf-field form-group required">
+          <label class="nf-label" for="input-postcode">{{ entry_postcode }}</label>
+          
+            <input type="text" name="postcode" value="{{ postcode }}" placeholder="{{ entry_postcode }}" id="input-postcode" class="nf-input" />
+          
         </div>
-        <button type="button" id="button-quote" data-loading-text="{{ text_loading }}" class="btn btn-primary">{{ button_quote }}</button>
+        <button type="button" id="button-quote" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn">{{ button_quote }}</button>
       </div>
       <script type="text/javascript"><!--
 $('#button-quote').on('click', function() {
@@ -106,12 +106,12 @@ $('#button-quote').on('click', function() {
 
 				html += '      </div>';
 				html += '      <div class="modal-footer">';
-				html += '        <button type="button" class="btn btn-default" data-dismiss="modal">{{ button_cancel }}</button>';
+				html += '        <button type="button" class="nf-btn" data-dismiss="modal">{{ button_cancel }}</button>';
 
 				{% if shipping_method %}
-				html += '        <input type="button" value="{{ button_shipping }}" id="button-shipping" data-loading-text="{{ text_loading }}" class="btn btn-primary" />';
+				html += '        <input type="button" value="{{ button_shipping }}" id="button-shipping" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn" />';
 				{% else %}
-				html += '        <input type="button" value="{{ button_shipping }}" id="button-shipping" data-loading-text="{{ text_loading }}" class="btn btn-primary" disabled="disabled" />';
+				html += '        <input type="button" value="{{ button_shipping }}" id="button-shipping" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn" disabled="disabled" />';
 				{% endif %}
 
 				html += '      </div>';

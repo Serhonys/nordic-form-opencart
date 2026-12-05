@@ -3,16 +3,16 @@
   <h2 class="nf-display">{{ text_write }}</h2>
   {% if review_guest %}
     <div class="mb-3 required">
-      <label for="input-author" class="form-label">{{ entry_author }}</label> <input type="text" name="author" value="{{ customer }}" id="input-author" class="form-control"/>
+      <label for="input-author" class="nf-label">{{ entry_author }}</label> <input type="text" name="author" value="{{ customer }}" id="input-author" class="nf-input"/>
       <div id="error-author" class="invalid-feedback"></div>
     </div>
     <div class="mb-3 required">
-      <label for="input-text" class="form-label">{{ entry_review }}</label> <textarea name="text" rows="5" id="input-text" class="form-control"></textarea>
+      <label for="input-text" class="nf-label">{{ entry_review }}</label> <textarea name="text" rows="5" id="input-text" class="nf-input"></textarea>
       <div id="error-text" class="invalid-feedback"></div>
       <div class="invalid-feedback">{{ text_note }}</div>
     </div>
     <div class="row mb-3 required">
-      <label class="form-label">{{ entry_rating }}</label>
+      <label class="nf-label">{{ entry_rating }}</label>
       <div id="input-rating">
         {{ entry_bad }}&nbsp;
         <input type="radio" name="rating" value="1" class="form-check-input"/>
@@ -30,7 +30,7 @@
     </div>
     {{ captcha }}
     <div class="text-end">
-      <button type="submit" id="button-review" class="btn btn-primary">{{ button_continue }}</button>
+      <button type="submit" id="button-review" class="nf-btn nf-btn-accent btn">{{ button_continue }}</button>
     </div>
   {% else %}
     {{ text_login }}
