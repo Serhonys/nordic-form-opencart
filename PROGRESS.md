@@ -2,41 +2,41 @@
 
 ## 2026-12-05 (Europe/Warsaw)
 
-### Done — Stage 1–3
+### Done — Stage 1–4
 
-- ocStore 3.0.4.1 research; prototype audits; design system tokens/components/docs.
-- Accent **D6** unified palette.
+Research, audits, design system, independent HTML store (`prototype/`).
 
-### Done — Stage 4 HTML store (~22:45 Europe/Warsaw)
+### Done — Stage 5 Theme Architects (~23:00 Europe/Warsaw)
 
-Independent multi-page store under `prototype/` (no Twig, no server settings persistence).
+Unified settings studio + config schema + persistence contract. **No server save** (localStorage prototype only, labeled).
 
-| Area | Path |
+| Deliverable | Path |
 |---|---|
-| Store root | `/agent/repos/nordic-form-opencart/prototype/` |
-| Pages (53) | `/agent/repos/nordic-form-opencart/prototype/pages/` |
-| Inventory | `/agent/repos/nordic-form-opencart/prototype/PAGE_INVENTORY.md` |
-| Mock data | `/agent/repos/nordic-form-opencart/prototype/mock-data/catalog.js` |
-| Chrome / PDP / catalog JS | `/agent/repos/nordic-form-opencart/prototype/scripts/` |
-| Store CSS | `/agent/repos/nordic-form-opencart/prototype/styles/store.css` |
-| README | `/agent/repos/nordic-form-opencart/prototype/README.md` |
+| Architects UI | `/agent/repos/nordic-form-opencart/prototype/admin/index.html` |
+| Admin README | `/agent/repos/nordic-form-opencart/prototype/admin/README.md` |
+| Schema JS | `/agent/repos/nordic-form-opencart/prototype/admin/scripts/config-schema.js` |
+| Draft/publish store | `/agent/repos/nordic-form-opencart/prototype/admin/scripts/config-store.js` |
+| App | `/agent/repos/nordic-form-opencart/prototype/admin/scripts/architects-app.js` |
+| Persistence contract | `/agent/repos/nordic-form-opencart/contracts/theme-settings-persistence.md` |
+| JSON schema | `/agent/repos/nordic-form-opencart/contracts/theme-config.schema.json` |
 
-Reuses `/agent/repos/nordic-form-opencart/design-system/` (no token duplication).
+Store mirrors: `/cursor/stores/bc-0f10f417-48fa-4521-97eb-c07f23618729/contracts/`
 
-**Serve locally (repo root):**
+**Open Architects:**
 
 ```bash
 cd /agent/repos/nordic-form-opencart
 python3 -m http.server 8765 --bind 127.0.0.1
-# http://127.0.0.1:8765/prototype/pages/home.html
+# http://127.0.0.1:8765/prototype/admin/
 ```
 
 ### Shipped
 
 - Stage 1: https://github.com/Serhonys/nordic-form-opencart/pull/1
-- Stage 3: https://github.com/Serhonys/nordic-form-opencart/pull/2 (`cursor/design-system-stage3-5f07`)
-- Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3 (`cursor/html-store-stage4-5f07`, stacked on #2)
+- Stage 3: https://github.com/Serhonys/nordic-form-opencart/pull/2
+- Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3
+- Stage 5: https://github.com/Serhonys/nordic-form-opencart/pull/5 (`cursor/theme-settings-stage5-5f07`, stacked on #3)
 
 ### Next
 
-- Stage 5: Twig theme + `oc_setting` persistence on ocStore 3.0.4.1.
+- Stage 7–9: ocStore theme Twig + real `setting` persistence per contract.

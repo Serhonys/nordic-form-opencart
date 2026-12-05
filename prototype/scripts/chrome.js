@@ -241,14 +241,15 @@
     renderFooter() {
       const s = NFStore.settings;
       const socials = (s.socials || []).filter((x) => x.active);
-      return `<footer class="nf-footer">
-        <div class="nf-footer-in nf-footer-grid">
-          <div>
+      const cols = Number(s.footerColumns) === 3 ? 3 : 4;
+      const brand = s.footerShowBrandBlock === false
+        ? ""
+        : `<div>
             <div class="nf-brand">${esc(s.brandName)}</div>
             <p class="nf-tagline" style="margin-top:8px">${esc(s.tagline)}</p>
-            <p class="nf-lede" style="margin-top:12px;max-width:16rem">Architectural furniture. Demo HTML store — Stage 4.</p>
-          </div>
-          <div>
+            <p class="nf-lede" style="margin-top:12px;max-width:16rem">Architectural furniture. Demo HTML store.</p>
+          </div>`;
+      const catalogCol = `<div>
             <div class="nf-label">Catalog</div>
             <div class="nf-stack-sm" style="margin-top:10px">
               <a href="category.html">All products</a>
@@ -256,8 +257,8 @@
               <a href="manufacturers.html">Manufacturers</a>
               <a href="compare.html">Compare</a>
             </div>
-          </div>
-          <div>
+          </div>`;
+      const accountCol = `<div>
             <div class="nf-label">Account</div>
             <div class="nf-stack-sm" style="margin-top:10px">
               <a href="login.html">Login</a>
@@ -265,8 +266,8 @@
               <a href="account.html">Dashboard</a>
               <a href="order-list.html">Orders</a>
             </div>
-          </div>
-          <div>
+          </div>`;
+      const studioCol = `<div>
             <div class="nf-label">Studio</div>
             <div class="nf-stack-sm" style="margin-top:10px">
               <a href="contact.html">Contacts</a>
@@ -275,26 +276,41 @@
               <a href="sitemap.html">Sitemap</a>
               <a href="blog.html">Journal</a>
             </div>
-            <div class="nf-cluster" style="margin-top:14px">${socials
-              .map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.code)}</a>`)
-              .join("")}</div>
-            <form class="nf-subscribe" data-nf-subscribe style="margin-top:16px">
-              <label class="nf-field__label" for="nfSubEmail">Subscribe</label>
+            ${
+              s.footerShowSocials === false
+                ? ""
+                : `<div class="nf-cluster" style="margin-top:14px">${socials
+                    .map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.code)}</a>`)
+                    .join("")}</div>`
+            }
+            ${
+              s.footerShowSubscribe === false
+                ? ""
+                : `<form class="nf-subscribe" data-nf-subscribe style="margin-top:16px">
+              <label class="nf-field__label" for="nfSubEmail">${esc(s.footerSubscribeLabel || "Subscribe")}</label>
               <div class="nf-row">
                 <input class="nf-input" id="nfSubEmail" type="email" placeholder="you@email.com" required />
                 <button class="nf-btn nf-btn--accent" type="submit">OK</button>
               </div>
-            </form>
-          </div>
-        </div>
-        <div class="nf-footer-bottom">
+            </form>`
+            }
+            ${s.footerShowPaymentIcons ? `<div class="nf-label" style="margin-top:12px">Payments</div><div class="nf-mono" style="font-size:10px;margin-top:6px">VISA · MC · DEMO</div>` : ""}
+          </div>`;
+      const grid = [brand, catalogCol, accountCol, studioCol].filter(Boolean);
+      const gridClass = cols === 3 ? "nf-footer-grid nf-footer-grid--3" : "nf-footer-grid";
+      return `<footer class="nf-footer" id="nf-footer-root">
+        <div class="nf-footer-in ${gridClass}">${grid.join("")}</div>
+        ${
+          s.footerBottomBar === false
+            ? ""
+            : `<div class="nf-footer-bottom">
           <span class="nf-mono" style="font-size:10px">© NORDIC FORM · demo</span>
           <div class="nf-cluster">
-            <a href="information.html?page=privacy">Privacy</a>
-            <a href="information.html?page=terms">Terms</a>
-            <a href="architect.html">Architect UI</a>
+            ${s.footerLegalLinks === false ? "" : `<a href="information.html?page=privacy">Privacy</a><a href="information.html?page=terms">Terms</a>`}
+            <a href="../admin/index.html">Architects</a>
           </div>
-        </div>
+        </div>`
+        }
       </footer>`;
     },
 
