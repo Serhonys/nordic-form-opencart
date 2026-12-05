@@ -237,31 +237,86 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			'global' => array(
 				'brandName' => $g('brand', 'NORDIC FORM'),
 				'tagline' => $g('tagline', ''),
+				'showTagline' => (bool)(int)$g('show_tagline', 0),
 				'accent' => $g('accent', '#111111'),
-				'radius' => (int)$g('radius', 14)
+				'radius' => (string)$g('radius', '14'),
+				'borderStyle' => 'hairline',
+				'density' => 'expanded',
+				'canvasColor' => '#FAFAFA',
+				'inkColor' => '#111111'
 			),
 			'header' => array(
 				'scheme' => $g('scheme', 'classic'),
 				'shell' => $g('shell', 'full'),
+				'navBar' => $g('nav_bar', 'bottom'),
 				'cartStyle' => $g('cart_style', 'drawer'),
+				'accountStyle' => 'modal',
+				'searchStyle' => $g('search_style', 'pill'),
+				'topStyle' => $g('top_style', 'light'),
 				'mega' => $g('mega', '06'),
+				'menuGap' => (string)$g('menu_gap', '16'),
+				'menuShowCounters' => true,
+				'mobileHeaderStyle' => 'compact-56',
+				'showMobileTabbar' => (bool)(int)$g('tabbar', 1),
+				'showCatalogBtn' => (bool)(int)$g('show_catalog', 1),
+				'showSearch' => (bool)(int)$g('show_search', 1),
+				'showAccount' => (bool)(int)$g('show_account', 1),
+				'showCompare' => (bool)(int)$g('show_compare', 0),
+				'showWishlist' => (bool)(int)$g('show_wishlist', 1),
+				'showCartTotal' => (bool)(int)$g('show_cart_sum', 1),
+				'showSaleBadge' => (bool)(int)$g('show_sale', 1),
+				'showTopCity' => (bool)(int)$g('top_city', 1),
+				'showTopLinks' => (bool)(int)$g('top_links', 1),
+				'showTopPromo' => (bool)(int)$g('top_promo', 0),
+				'showTopPhone' => (bool)(int)$g('top_phone', 1),
+				'showTopHours' => (bool)(int)$g('top_hours', 1),
+				'showTopSocials' => true,
+				'showTopLocale' => (bool)(int)$g('top_locale', 1),
 				'sticky' => (bool)(int)$g('sticky', 1),
 				'promoText' => $g('promo', ''),
 				'phone' => $g('phone', ''),
 				'hours' => $g('hours', ''),
-				'city' => $g('city', '')
+				'city' => $g('city', ''),
+				'citiesCsv' => '',
+				'socials' => array()
 			),
 			'product' => array(
+				'galleryMode' => 'grid',
+				'density' => 'expanded',
+				'showDiscount' => (bool)(int)$g('show_sale', 1),
+				'showUrgency' => (bool)(int)$g('urgency', 1),
+				'showShippingBar' => (bool)(int)$g('freeship', 1),
 				'oneclick' => (bool)(int)$g('oneclick', 1),
+				'showInstallment' => (bool)(int)$g('installment', 1),
+				'showBlueprint' => true,
+				'installmentParts' => 4,
+				'freeShippingThreshold' => 50000,
 				'quickview' => (bool)(int)$g('quickview', 1)
 			),
 			'catalog' => array(
-				'productLimit' => (int)$g('product_limit', 12)
+				'productLimit' => (int)$g('product_limit', 12),
+				'showCompareOnCard' => (bool)(int)$g('show_compare', 0),
+				'showQuickAdd' => true,
+				'emptyTitle' => '',
+				'emptyBody' => ''
 			),
 			'footer' => array(
-				'newsletter' => (bool)(int)$g('newsletter', 1)
+				'newsletter' => (bool)(int)$g('newsletter', 1),
+				'subscribeLabel' => '',
+				'columns' => array()
 			),
-			'checkout' => new \stdClass()
+			'checkout' => array(
+				'layout' => 'steps',
+				'showSummaryAside' => true,
+				'labelGuest' => '',
+				'labelLogin' => '',
+				'labelBilling' => '',
+				'labelShipping' => '',
+				'labelShippingMethod' => '',
+				'labelPayment' => '',
+				'labelConfirm' => '',
+				'confirmHelp' => ''
+			)
 		);
 
 		return json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);

@@ -1,57 +1,59 @@
 # TEST REPORT — NORDIC FORM on ocStore 3.0.4.1
 
 **Date:** 2026-12-05 (Europe/Warsaw)  
-**Build:** PR #7 / branch `cursor/ocstore-theme-stages7-9-38b7`  
-**Engine:** ocStore 3.0.4.1 (`e4b129ee…`) local install at `/home/ubuntu/ocstore-3041`  
+**Build:** PR #7 / `cursor/ocstore-theme-stages7-9-38b7`  
+**Engine:** ocStore 3.0.4.1 local `/home/ubuntu/ocstore-3041`  
 **Package:** `dist/nordic_form.ocmod.zip`  
-**Status: PRE-RELEASE** — not yet commercial 1.0.0
+**Status: PRE-RELEASE** — not commercial 1.0.0
 
 ## Verdict
 
-Theme activates and covers high-traffic storefront routes with independent NORDIC FORM Twigs. Cart AJAX, option validation, currency/language forms, blog Twigs, and Architects JSON in `oc_setting` work on the local engine. **Do not ship as 1.0.0** until checkout UX polish, full Architects field coverage, screenshot parity vs Stage 6, and multi-language admin QA are complete.
+Storefront + admin theme are usable on a real ocStore 3.0.4.1 install. Checkout now uses NORDIC FORM step composition while keeping OC accordion/AJAX contracts. Architects admin field map expanded toward Stage 5 `SETTINGS_REGISTRY`. Installer file-path E2E + uninstall dry-run documented. **1.0.0 still blocked** (see below). Visual Twig↔Stage 6 regression may be owned by a sibling worker — this report does not claim screenshot parity.
 
-## Environment
-
-| Item | Value |
-|---|---|
-| PHP | 8.3.6 |
-| DB | MariaDB, database `ocstore` |
-| Serve | `php -S 127.0.0.1:8080 router.php` |
-| Theme | `config_theme=nordic_form` |
-| Store language | `uk-ua` (demo) |
-
-## Smoke results
+## Smoke (storefront)
 
 | Check | Result |
 |---|---|
 | Theme active | PASS |
-| Home (`nf-hero`, localized chrome) | PASS |
-| Category grid + `cart.add` cards | PASS |
-| PDP AERO + `#button-cart` + `#input-quantity` + `checkout/cart/add` | PASS |
-| PDP required options reject bare ATC | PASS (engine returns `error.option`) |
-| ATC simple product → JSON success | PASS |
-| Cart page NF markup | PASS |
-| Checkout accordion + `.panel-body` (with items in cart) | PASS |
-| Currency + language forms | PASS |
-| Account login/register NF | PASS |
-| Account/wishlist when guest | 302 → login (expected) |
-| Compare / manufacturer / special / contact / 404 | PASS |
-| Blog latest NF Twig | PASS |
-| `theme_nordic_form_config` in DB | PASS |
-| Russian hard-codes on uk-ua storefront | PASS (cleared for sampled strings) |
-| Admin Architects draft/publish UI | IMPLEMENTED — not browser-automated this run (needs admin session) |
-| Visual parity vs Stage 6 screenshots | NOT RUN |
-| Payment / captcha Twigs | FALLBACK to default (by design) |
+| Home / category / PDP / cart | PASS |
+| PDP required options reject bare ATC | PASS |
+| Simple ATC JSON success | PASS |
+| Checkout `#accordion` + `.panel-body` + `nf-checkout-step*` | PASS (with cart items) |
+| Currency / language forms | PASS |
+| Blog latest NF | PASS |
+| Account guest → login | PASS (302 expected) |
 
-## What blocks 1.0.0
+## Installer E2E
 
-1. **Stage 6 visual regression** — Twig storefront not screenshot-diffed against locked HTML baseline.
-2. **Architects completeness** — admin UI covers core Global/Header/Product/Catalog/Footer fields + JSON; not every Stage 5 prototype control (socials matrix, mega variants gallery, checkout labels, etc.).
-3. **Checkout UX** — accordion JS contracts preserved; visual still uses Bootstrap panel chrome under NF shell (not full prototype checkout composition).
-4. **Language packs** — theme + admin chrome for en/uk/ru/pl; core OC catalog strings still depend on installed language packs (pl-pl catalog UI may be incomplete without a full pack).
-5. **Marketplace packaging QA** — zip built; Installer upload path not exercised end-to-end in this VM (files deployed via rsync).
-6. **Modules** — oneclick/callback/quickview/livesearch exist but not fully QA’d against production mail/order flows.
+| Check | Result |
+|---|---|
+| Zip structure (`install.xml` + `upload/`) | PASS |
+| Extract + deploy upload/ (Installer-equivalent) | PASS (109 files) |
+| `oc_extension_install` + `oc_extension_path` bookkeeping | PASS |
+| Theme event activate + home renders | PASS |
+| Uninstall dry-run (event/extension/paths; **no** table wipe / commerce wipe) | PASS (documented) |
+| Admin UI Extensions → Installer multipart upload | **NOT EXERCISED** (needs browser admin session) |
 
-## Install notes
+## Architects admin
 
-See `theme/ocstore-3.0.4.1/INSTALL.md` (also in zip). Uninstall removes the event only — **no destructive wipe** of commerce data or request tables.
+| Check | Result |
+|---|---|
+| Draft/publish → `theme_nordic_form_draft` / `_config` | Implemented (server) |
+| Field map vs SETTINGS_REGISTRY | Expanded (mega 01–08, socials JSON, product gallery/density toggles, checkout labels, header chrome toggles) |
+| Every Stage 5 prototype control + live split preview | **Incomplete** — no split-screen iframe studio; socials/columns via JSON textarea |
+
+## Language QA
+
+See `docs/LANGUAGE_QA.md` (store + repo). Theme/admin chrome key parity en/uk/ru/pl: PASS. Full pl-pl core pack: **absent** on test shop (theme file only).
+
+## Blocks 1.0.0
+
+1. Stage 6 visual regression (Twig vs locked HTML) — sibling may own; not done here  
+2. Architects split-screen / full control surface parity  
+3. Marketplace Installer UI upload E2E (browser admin)  
+4. Full pl (and optionally ru) **core** language packs for commercial locale switch  
+5. Payment module visual pass + order/mail module QA  
+
+## Coordination note
+
+Avoid large global CSS rewrites while Stage 6 screenshot work runs. Checkout changes are scoped under `.nf-checkout` and preserve Bootstrap collapse visibility rules.

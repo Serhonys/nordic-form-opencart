@@ -3051,3 +3051,84 @@ html[data-nf-motion="reduced"] .nf-reveal {
   max-width: 32rem; margin: 2rem auto; text-align: center; padding: 2rem;
   border: 1px solid var(--nf-hairline); border-radius: var(--nf-radius); background: #fff;
 }
+
+/* —— Checkout composition (prototype steps + OC accordion contracts) —— */
+/* Override prototype .nf-checkout-step__body {display:none} when used with Bootstrap collapse */
+.nf-checkout .nf-checkout-layout {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .nf-checkout .nf-checkout-layout { grid-template-columns: minmax(0, 1.6fr) minmax(240px, 0.7fr); }
+}
+.nf-checkout .nf-page-head { margin: 0 0 1.25rem; }
+.nf-checkout .nf-page-head h1 { margin: 0 0 0.35rem; font-family: var(--nf-font-display, "Plus Jakarta Sans", sans-serif); font-size: clamp(1.5rem, 2vw, 2rem); }
+.nf-checkout .nf-checkout-steps.panel-group { margin: 0; }
+.nf-checkout .nf-checkout-step.panel {
+  border: 1px solid var(--nf-hairline, #e5e5e5);
+  border-radius: var(--nf-radius, 14px);
+  background: #fff;
+  margin: 0 0 10px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.nf-checkout .nf-checkout-step__head.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: #fff;
+  border: 0;
+  border-bottom: 0;
+  cursor: default;
+}
+.nf-checkout .nf-checkout-step__head .panel-title,
+.nf-checkout .nf-checkout-step__head .panel-title a {
+  margin: 0;
+  font-weight: 600;
+  font-size: 13px;
+  color: #111;
+  text-decoration: none;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* CRITICAL: body visibility owned by Bootstrap .collapse / .in — not prototype is-open */
+.nf-checkout .nf-checkout-step__body.panel-collapse {
+  display: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+.nf-checkout .nf-checkout-step__body.panel-collapse.in,
+.nf-checkout .nf-checkout-step__body.panel-collapse.collapsing {
+  display: block;
+  padding: 0;
+}
+.nf-checkout .nf-checkout-step__body .panel-body {
+  padding: 0 16px 16px;
+}
+.nf-checkout .nf-checkout-aside.nf-plane {
+  padding: 1rem;
+  height: fit-content;
+  border: 1px solid var(--nf-hairline, #e5e5e5);
+  border-radius: var(--nf-radius, 14px);
+  background: #fff;
+}
+.nf-checkout .nf-checkout-aside:empty { display: none; }
+.nf-checkout .radio label,
+.nf-checkout .checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+.nf-checkout .btn,
+.nf-checkout .nf-btn {
+  border-radius: 10px;
+}
