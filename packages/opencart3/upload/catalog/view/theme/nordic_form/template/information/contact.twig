@@ -1,144 +1,60 @@
 {{ header }}
-<div id="information-contact" class="nf-shell nf-page">
-  <ul class="breadcrumb">
-    {% for breadcrumb in breadcrumbs %}
-    <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
-    {% endfor %}
-  </ul>
-  {{ column_left }}
-    {% if column_left and column_right %}
-    {% set class = 'col-sm-6' %}
-    {% elseif column_left or column_right %}
-    {% set class = 'col-sm-9' %}
-    {% else %}
-    {% set class = 'col-sm-12' %}
-    {% endif %}
-    <div id="content" class="{{ class }}">{{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      <h3>{{ text_location }}</h3>
-      <div class="panel panel-default">
-        <div class="panel-body">
-          
-            {% if image %}
-            <img src="{{ image }}" alt="{{ store }}" title="{{ store }}" class="img-thumbnail" />
-            {% endif %}
-            <strong>{{ store }}</strong><br />
-              <address>
-              {{ address }}
-              </address>
-              {% if geocode %}
-              <a href="https://maps.google.com/maps?q={{ geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" class="btn btn-info"><i class="fa fa-map-marker"></i> {{ button_map }}</a>
-              {% endif %}
-            
-            <strong>{{ text_telephone }}</strong><br>
-              {{ telephone }}<br />
-              <br />
-              {% if fax %}
-              <strong>{{ text_fax }}</strong><br>
-              {{ fax }}
-              {% endif %}
-            
-            
-              {% if open %}
-              <strong>{{ text_open }}</strong><br />
-              {{ open }}<br />
-              <br />
-              {% endif %}
-              {% if comment %}
-              <strong>{{ text_comment }}</strong><br />
-              {{ comment }}
-              {% endif %}
-            
-          
-        </div>
-      </div>
+<main id="information-contact" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1></header>
+  <div class="nf-aero-grid">
+    <section id="content">
+      {{ content_top }}
+      {% if image %}
+      <figure class="nf-aero-shot">
+        <img src="{{ image }}" alt="{{ store }}" />
+        <figcaption><span>{{ store }}</span><span class="nf-aero-zoomnote">{{ text_location }}</span></figcaption>
+      </figure>
+      {% endif %}
+      <dl class="nf-aero-spec">
+        <div><dt>{{ text_location }}</dt><dd>{{ address }}</dd></div>
+        <div><dt>{{ text_telephone }}</dt><dd>{{ telephone }}</dd></div>
+        {% if fax %}<div><dt>{{ text_fax }}</dt><dd>{{ fax }}</dd></div>{% endif %}
+        {% if open %}<div><dt>{{ text_open }}</dt><dd>{{ open }}</dd></div>{% endif %}
+        {% if comment %}<div><dt>{{ text_comment }}</dt><dd>{{ comment }}</dd></div>{% endif %}
+      </dl>
+      {% if geocode %}<p><a class="nf-aero-pill" href="https://maps.google.com/maps?q={{ geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" rel="noopener">{{ button_map }}</a></p>{% endif %}
       {% if locations %}
-      <h3>{{ text_store }}</h3>
-      <div class="panel-group" id="accordion">
+      <div class="nf-account-links">
         {% for location in locations %}
-        <div class="panel panel-default">
-          <div class="panel-heading">
-            <h4 class="panel-title"><a href="#collapse-location{{ location.location_id }}" class="accordion-toggle" data-toggle="collapse" data-parent="#accordion">{{ location.name }} <i class="fa fa-caret-down"></i></a></h4>
-          </div>
-          <div class="panel-collapse collapse" id="collapse-location{{ location.location_id }}">
-            <div class="panel-body">
-              
-                {% if location.image %}
-                <img src="{{ location.image }}" alt="{{ location.name }}" title="{{ location.name }}" class="img-thumbnail" />
-                {% endif %}
-                <strong>{{ location.name }}</strong><br/>
-                  <address>
-                  {{ location.address }}
-                  </address>
-                  {% if location.geocode %}
-                  <a href="https://maps.google.com/maps?q={{ location.geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" class="btn btn-info"><i class="fa fa-map-marker"></i> {{ button_map }}</a>
-                  {% endif %}
-                
-                 <strong>{{ text_telephone }}</strong><br/>
-                  {{ location.telephone }}<br/>
-                  <br/>
-                  {% if location.fax %}
-                  <strong>{{ text_fax }}</strong><br/>
-                  {{ location.fax }}
-                  {% endif %}
-                
-                
-                  {% if location.open %}
-                  <strong>{{ text_open }}</strong><br/>
-                  {{ location.open }}<br/>
-                  <br/>
-                  {% endif %}
-                  {% if location.comment %}
-                  <strong>{{ text_comment }}</strong><br/>
-                  {{ location.comment }}
-                  {% endif %}
-                
-              
-            </div>
-          </div>
-        </div>
+        <article id="collapse-location{{ location.location_id }}">
+          <small>{{ location.name }}</small>
+          {% if location.image %}<img src="{{ location.image }}" alt="{{ location.name }}" />{% endif %}
+          <p>{{ location.address }}</p>
+          <p class="nf-quiet">{{ location.telephone }} {% if location.open %}· {{ location.open }}{% endif %}</p>
+        </article>
         {% endfor %}
       </div>
       {% endif %}
-      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
-        <fieldset>
-          <legend>{{ text_contact }}</legend>
-          <div class="nf-field form-group required">
-            <label class="nf-label" for="input-name">{{ entry_name }}</label>
-            
-              <input type="text" name="name" value="{{ name }}" id="input-name" class="nf-input" />
-              {% if error_name %}
-              <div class="text-danger">{{ error_name }}</div>
-              {% endif %}
-            
-          </div>
-          <div class="nf-field form-group required">
-            <label class="nf-label" for="input-email">{{ entry_email }}</label>
-            
-              <input type="text" name="email" value="{{ email }}" id="input-email" class="nf-input" />
-              {% if error_email %}
-              <div class="text-danger">{{ error_email }}</div>
-              {% endif %}
-            
-          </div>
-          <div class="nf-field form-group required">
-            <label class="nf-label" for="input-enquiry">{{ entry_enquiry }}</label>
-            
-              <textarea name="enquiry" rows="10" id="input-enquiry" class="nf-input">{{ enquiry }}</textarea>
-              {% if error_enquiry %}
-              <div class="text-danger">{{ error_enquiry }}</div>
-              {% endif %}
-            
-          </div>
-          {{ captcha }}
-        </fieldset>
-        <div class="buttons">
-          <div class="pull-right">
-            <input class="nf-btn nf-btn-accent btn" type="submit" value="{{ button_submit }}" />
-          </div>
-        </div>
-      </form>
-      {{ content_bottom }}</div>
-    {{ column_right }}
-</div>
+      {{ content_bottom }}
+    </section>
+    <form class="nf-aero-card" action="{{ action }}" method="post" enctype="multipart/form-data">
+      <p class="nf-aero-kicker">{{ text_contact }}</p>
+      <h2>{{ text_contact }}</h2>
+      <div class="nf-field form-group required">
+        <label class="nf-label" for="input-name">{{ entry_name }}</label>
+        <input type="text" name="name" value="{{ name }}" id="input-name" class="nf-input" />
+        {% if error_name %}<div class="text-danger">{{ error_name }}</div>{% endif %}
+      </div>
+      <div class="nf-field form-group required">
+        <label class="nf-label" for="input-email">{{ entry_email }}</label>
+        <input type="text" name="email" value="{{ email }}" id="input-email" class="nf-input" />
+        {% if error_email %}<div class="text-danger">{{ error_email }}</div>{% endif %}
+      </div>
+      <div class="nf-field form-group required">
+        <label class="nf-label" for="input-enquiry">{{ entry_enquiry }}</label>
+        <textarea name="enquiry" rows="8" id="input-enquiry" class="nf-input">{{ enquiry }}</textarea>
+        {% if error_enquiry %}<div class="text-danger">{{ error_enquiry }}</div>{% endif %}
+      </div>
+      {{ captcha }}
+      <input class="nf-buy-go" type="submit" value="{{ button_submit }}" />
+    </form>
+  </div>
+  {{ column_left }}{{ column_right }}
+</main>
 {{ footer }}

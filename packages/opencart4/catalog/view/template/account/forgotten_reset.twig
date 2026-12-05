@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-reset" class="nf-shell nf-page">
+<div id="account-reset" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -10,14 +10,14 @@
         <fieldset>
           <legend class="nf-legend">{{ text_password }}</legend>
           
-            <label for="input-password" class="col-sm-2 col-form-label">{{ entry_password }}</label>
+            <label for="input-password" class="nf-label">{{ entry_password }}</label>
             
               <input type="password" name="password" value="" id="input-password" class="nf-input"/>
               <div id="error-password" class="invalid-feedback"></div>
             
           
           
-            <label for="input-confirm" class="col-sm-2 col-form-label">{{ entry_confirm }}</label>
+            <label for="input-confirm" class="nf-label">{{ entry_confirm }}</label>
             
               <input type="password" name="confirm" value="" id="input-confirm" class="nf-input"/>
               <div id="error-confirm" class="invalid-feedback"></div>
@@ -28,7 +28,7 @@
           <div class="col">
             <a href="{{ back }}" class="btn btn-light">{{ button_back }}</a>
           </div>
-          <div class="col text-end">
+          <div class="col">
             <button type="submit" class="nf-btn nf-btn-accent btn">{{ button_continue }}</button>
           </div>
         

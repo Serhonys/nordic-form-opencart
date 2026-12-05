@@ -1,5 +1,5 @@
 {{ header }}
-<div id="information-contact" class="nf-shell nf-page">
+<div id="information-contact" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -102,21 +102,21 @@
         <fieldset>
           <legend class="nf-legend">{{ text_contact }}</legend>
           
-            <label for="input-name" class="col-sm-2 col-form-label">{{ entry_name }}</label>
+            <label for="input-name" class="nf-label">{{ entry_name }}</label>
             
               <input type="text" name="name" value="{{ name }}" id="input-name" class="nf-input"/>
               <div id="error-name" class="invalid-feedback"></div>
             
           
           
-            <label for="input-email" class="col-sm-2 col-form-label">{{ entry_email }}</label>
+            <label for="input-email" class="nf-label">{{ entry_email }}</label>
             
               <input type="text" name="email" value="{{ email }}" id="input-email" class="nf-input"/>
               <div id="error-email" class="invalid-feedback"></div>
             
           
           
-            <label for="input-enquiry" class="col-sm-2 col-form-label">{{ entry_enquiry }}</label>
+            <label for="input-enquiry" class="nf-label">{{ entry_enquiry }}</label>
             
               <textarea name="enquiry" rows="10" id="input-enquiry" class="nf-input"></textarea>
               <div id="error-enquiry" class="invalid-feedback"></div>

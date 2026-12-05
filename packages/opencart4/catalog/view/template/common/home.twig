@@ -1,22 +1,19 @@
 {{ header }}
-<div id="common-home" class="nf-shell nf-page">
-  <div class="nf-layout">
-  {{ column_left }}
-    <div id="content">
-      {{ content_top }}
-      {% if not content_top %}
-      <section class="nf-hero">
-        <div class="nf-hero-copy">
-          <div class="nf-kicker">OpenCart 4 · Japandi</div>
-          <h1>{{ nf.brand|default(name) }}</h1>
-          <p class="nf-lead">{{ nf.tagline }}</p>
-        </div>
-        <div class="nf-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1400&q=80')"></div>
-      </section>
-      {% endif %}
-      {{ content_bottom }}
+<main id="common-home" class="nf-aero">
+  <div class="nf-home-stage">
+    <figure class="nf-aero-shot nf-aero-hero">
+      <div class="nf-home-photo" style="background-image:url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1400&q=80')"></div>
+      <figcaption><span>01 / {{ nf.tagline|default('Архитектурная мебель') }}</span><span>↗</span></figcaption>
+    </figure>
+    <div class="nf-home-copy">
+      <div>
+        <p class="nf-aero-kicker">Japandi</p>
+        <h1>{{ nf.brand|default(name) }}</h1>
+        <p class="nf-aero-lead">{{ nf.tagline }}</p>
+      </div>
+      <a class="nf-buy-go" href="index.php?route=product/special">Смотреть коллекцию</a>
     </div>
-    {{ column_right }}
   </div>
-</div>
+  <div id="content">{{ column_left }}{{ content_top }}{{ content_bottom }}{{ column_right }}</div>
+</main>
 {{ footer }}

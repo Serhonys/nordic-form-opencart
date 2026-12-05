@@ -63,7 +63,7 @@
         </a>
         {% endif %}
         {% if nf.show_compare %}<a class="nf-iconbtn nf-hide-sm" id="compare-total" href="{{ nf.compare_href }}" title="{{ text_compare|default('Compare') }}" aria-label="compare">⇄</a>{% endif %}
-        {% if nf.show_wishlist %}<a class="nf-iconbtn" id="wishlist-total" href="{{ wishlist }}" title="{{ text_wishlist }}" aria-label="{{ text_wishlist }}">♡</a>{% endif %}
+        {% if nf.show_wishlist %}<a class="nf-iconbtn" id="wishlist-total" href="{{ wishlist }}" title="{{ text_wishlist }}" aria-label="{{ text_wishlist }}">♡<span>{{ text_wishlist }}</span></a>{% endif %}
         {{ cart }}
       </div>
     </div>

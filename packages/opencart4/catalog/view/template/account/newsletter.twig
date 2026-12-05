@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-newsletter" class="nf-shell nf-page">
+<div id="account-newsletter" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -9,7 +9,7 @@
       <form id="form-newsletter" action="{{ save }}" method="post" data-oc-toggle="ajax">
         <fieldset>
           
-            <label class="col-md-3 col-form-label">{{ entry_newsletter }}</label>
+            <label class="nf-label">{{ entry_newsletter }}</label>
             
               <div class="form-check form-switch form-switch-lg">
                 <input type="hidden" name="newsletter" value="0"/>
@@ -22,7 +22,7 @@
           <div class="col">
             <a href="{{ back }}" class="btn btn-light">{{ button_back }}</a>
           </div>
-          <div class="col text-end">
+          <div class="col">
             <button type="submit" class="nf-btn nf-btn-accent btn">{{ button_continue }}</button>
           </div>
         

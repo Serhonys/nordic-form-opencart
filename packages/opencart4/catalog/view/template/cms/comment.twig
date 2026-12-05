@@ -10,21 +10,21 @@
   {% endif %}
 </div>
 <hr/>
-<div class="row mb-3">
+
   <div class="col">
     <h2 class="nf-display">{{ heading_title }}</h2>
   </div>
-  <div class="col-4">
-    <div class="input-group">
+  
+    
       <label for="input-sort" class="input-group-text">{{ text_sort }}</label>
       <select id="input-sort" class="nf-input">
         {% for sorts in sorts %}
           <option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected{% endif %}>{{ sorts.text }}</option>
         {% endfor %}
       </select>
-    </div>
-  </div>
-</div>
+    
+  
+
 <div id="comment">{{ list }}</div>
 <div id="modal-comment" class="modal">
   <div class="modal-dialog">

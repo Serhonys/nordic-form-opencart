@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-tracking" class="nf-shell nf-page">
+<div id="account-tracking" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -9,24 +9,24 @@
       <p>{{ text_description }}</p>
       <form>
         
-          <label for="input-code" class="col-md-2 col-form-label">{{ entry_code }}</label>
-          <div class="col-md-10">
+          <label for="input-code" class="nf-label">{{ entry_code }}</label>
+          
             <textarea cols="40" rows="5" placeholder="{{ entry_code }}" id="input-code" class="nf-input">{{ code }}</textarea>
-          </div>
+          
         
         
-          <label for="input-generator" class="col-md-2 col-form-label">{{ entry_generator }}</label>
-          <div class="col-md-10">
+          <label for="input-generator" class="nf-label">{{ entry_generator }}</label>
+          
             <input type="text" name="product" value="" placeholder="{{ entry_generator }}" id="input-generator" data-oc-target="autocomplete-generator" class="nf-input" autocomplete="off"/>
             <ul id="autocomplete-generator" class="dropdown-menu"></ul>
             <div class="text-muted">{{ help_generator }}</div>
-          </div>
+          
         
         
-          <label for="input-link" class="col-md-2 col-form-label">{{ entry_link }}</label>
-          <div class="col-md-10">
+          <label for="input-link" class="nf-label">{{ entry_link }}</label>
+          
             <textarea name="link" cols="40" rows="5" placeholder="{{ entry_link }}" id="input-link" class="nf-input"></textarea>
-          </div>
+          
         
       </form>
       <div class="text-end"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>

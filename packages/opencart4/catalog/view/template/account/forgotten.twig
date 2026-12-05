@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-forgotten" class="nf-shell nf-page">
+<div id="account-forgotten" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -11,7 +11,7 @@
         <fieldset>
           <legend class="nf-legend">{{ text_your_email }}</legend>
           
-            <label for="input-email" class="col-sm-2 col-form-label">{{ entry_email }}</label>
+            <label for="input-email" class="nf-label">{{ entry_email }}</label>
             
               <input type="text" name="email" value="" placeholder="{{ entry_email }}" id="input-email" class="nf-input"/>
               <div id="error-email" class="invalid-feedback"></div>
@@ -22,7 +22,7 @@
           <div class="col">
             <a href="{{ back }}" class="btn btn-light">{{ button_back }}</a>
           </div>
-          <div class="col text-end">
+          <div class="col">
             <button type="submit" class="nf-btn nf-btn-accent btn">{{ button_continue }}</button>
           </div>
         

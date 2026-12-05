@@ -1,63 +1,83 @@
 {{ header }}
-<div id="product-category" class="nf-shell nf-page">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">
-    {{ column_left }}
+<main id="product-category" class="nf-aero">
+  <div class="nf-aero-top">
+    <nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+    {% if compare %}<a class="nf-aero-pill" id="compare-total" href="{{ compare }}">{{ text_compare }}</a>{% endif %}
+  </div>
+  <header class="nf-index-head">
+    <p class="nf-aero-kicker">{{ nf.brand|default('NORDIC FORM') }}</p>
+    <h1>{{ heading_title }}</h1>
+  </header>
+  <div class="nf-index {{ column_left ? '' : 'is-wide' }}">
     <div id="content">
       {{ content_top }}
-      <h1 class="nf-display" style="font-size:32px">{{ heading_title }}</h1>
-      {% if thumb or description %}<div class="nf-panel" style="display:flex;gap:16px;margin:12px 0">{% if thumb %}<img src="{{ thumb }}" alt="{{ heading_title }}" style="width:120px;height:120px;object-fit:cover;border-radius:12px" />{% endif %}<div>{{ description }}</div></div>{% endif %}
-{% if categories %}<div class="nf-pills" style="margin:12px 0">{% for category in categories %}<a href="{{ category.href }}">{{ category.name }}</a>{% endfor %}</div>{% endif %}
+
+      {% if thumb or description %}
+      <figure class="nf-aero-shot nf-aero-wide">
+        {% if thumb %}<a href="#nf-index-grid"><img src="{{ thumb }}" alt="{{ heading_title }}" /></a>{% endif %}
+        {% if description %}<figcaption><span>{{ description }}</span><span class="nf-aero-zoomnote">01</span></figcaption>{% endif %}
+      </figure>
+      {% endif %}
+      {% if categories %}
+      <div class="nf-aero-filters">
+        <div class="nf-aero-filterset">
+          {% for category in categories %}<a href="{{ category.href }}">{{ category.name }}</a>{% endfor %}
+        </div>
+        <span class="nf-aero-zoomnote">{{ text_refine|default('') }}</span>
+      </div>
+      {% endif %}
+
       {% if products %}
-      <div class="nf-toolbar">
-  <div class="nf-cluster">
-    <button type="button" id="grid-view" class="nf-btn" title="{{ button_grid }}">Сетка</button>
-    <button type="button" id="list-view" class="nf-btn" title="{{ button_list }}">Список</button>
-    <a id="compare-total" href="{{ compare }}">{{ text_compare }}</a>
-  </div>
-  <div class="nf-cluster">
-    <select id="input-sort" class="nf-input" style="width:auto" onchange="location = this.value;">
-      {% for sorts in sorts %}
-      <option value="{{ sorts.href }}" {% if sorts.value == '%s-%s'|format(sort, order) %}selected="selected"{% endif %}>{{ sorts.text }}</option>
-      {% endfor %}
-    </select>
-    <select id="input-limit" class="nf-input" style="width:auto" onchange="location = this.value;">
-      {% for limits in limits %}
-      <option value="{{ limits.href }}" {% if limits.value == limit %}selected="selected"{% endif %}>{{ limits.text }}</option>
-      {% endfor %}
-    </select>
-  </div>
-</div>
-      <div id="nf-product-grid" class="nf-grid">{% for product in products %}<article class="nf-card">
-  <a class="nf-card-media" href="{{ product.href }}">
-    {% if product.special and nf.stickers|default(1) %}<span class="nf-badge">%</span>{% endif %}
-    {% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" />{% endif %}
+      {% if sorts %}
+      <div class="nf-aero-filters">
+        <div class="nf-aero-filterset">
+          {% for sorts in sorts %}<a href="{{ sorts.href }}" class="{{ sorts.value == '%s-%s'|format(sort, order) ? 'is-on' : '' }}">{{ sorts.text }}</a>{% endfor %}
+        </div>
+        {% if limits %}<div class="nf-aero-filterset">{% for limits in limits %}<a href="{{ limits.href }}" class="{{ limits.value == limit ? 'is-on' : '' }}">{{ limits.text }}</a>{% endfor %}</div>{% endif %}
+        {% if results %}<span class="nf-aero-zoomnote">{{ results }}</span>{% endif %}
+      </div>
+      {% endif %}
+      <div class="nf-aero-companion-grid">
+        {% for product in products %}
+        <article class="nf-aero-companion">
+  <a class="nf-aero-shotlink" href="{{ product.href }}">
+    {% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" />{% else %}<span class="nf-aero-ph"></span>{% endif %}
+    {% if product.special %}<span class="nf-aero-off nf-aero-off-abs">%</span>{% endif %}
+    <span class="nf-aero-cap"><span>{{ "%02d"|format(loop.index) }} / {{ product.name }}</span><span>↗</span></span>
   </a>
-  <div class="nf-card-body">
-    <a class="nf-card-title" href="{{ product.href }}">{{ product.name }}</a>
-    {% if product.description %}<p class="nf-card-desc">{{ product.description }}</p>{% endif %}
+  <div class="nf-aero-companion-body">
+    {% if product.description %}<p>{{ product.description }}</p>{% endif %}
     {% if product.price %}
-    <div>
-      {% if product.special %}<span class="nf-price">{{ product.special }}</span><span class="nf-price-old">{{ product.price }}</span>
-      {% else %}<span class="nf-price">{{ product.price }}</span>{% endif %}
+    <div class="nf-aero-priceline">
+      {% if product.special %}<span class="nf-aero-price">{{ product.special }}</span><span class="nf-aero-old">{{ product.price }}</span>
+      {% else %}<span class="nf-aero-price">{{ product.price }}</span>{% endif %}
     </div>
     {% endif %}
-    <div class="nf-card-actions">
-      <button type="button" class="nf-btn nf-btn-accent" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum|default(1) }}');">{{ button_cart }}</button>
-      <button type="button" class="nf-btn" title="{{ button_wishlist }}" onclick="wishlist.add('{{ product.product_id }}');">♡</button>
-      <button type="button" class="nf-btn" title="{{ button_compare }}" onclick="compare.add('{{ product.product_id }}');">⇄</button>
-      {% if nf.quickview|default(0) %}<button type="button" class="nf-btn" data-nf-quick="{{ product.product_id }}">Смотреть</button>{% endif %}
+    <div class="nf-aero-companion-actions">
+      <button type="button" class="nf-buy-go" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum|default(1) }}');">{{ button_cart }}</button>
+      <button type="button" class="nf-aero-heart" title="{{ button_wishlist }}" onclick="wishlist.add('{{ product.product_id }}');">♡</button>
+      <button type="button" class="nf-aero-heart" title="{{ button_compare }}" onclick="compare.add('{{ product.product_id }}');">⇄</button>
     </div>
   </div>
-</article>{% endfor %}</div>
-<div class="nf-toolbar"><div>{{ pagination }}</div><div class="nf-mono" style="color:#737373">{{ results }}</div></div>
+</article>
+        {% endfor %}
+      </div>
+      <div class="nf-index-pager">{{ pagination }}<span class="nf-aero-zoomnote">{{ results }}</span></div>
       {% endif %}
       {% if not products and not categories %}
-      <div class="nf-panel"><p>{{ text_empty }}</p><p><a class="nf-btn nf-btn-accent" href="{{ continue }}">{{ button_continue }}</a></p></div>
+      <div class="nf-aero-card nf-empty">
+        <p>{{ text_empty }}</p>
+        {% if continue %}<a class="nf-buy-go" href="{{ continue }}">{{ button_continue }}</a>{% endif %}
+      </div>
       {% endif %}
+
       {{ content_bottom }}
     </div>
-    {{ column_right }}
+    {% if column_left or column_right %}
+    <aside class="nf-index-side">
+      <div class="nf-aero-card">{{ column_left }}{{ column_right }}</div>
+    </aside>
+    {% endif %}
   </div>
-</div>
+</main>
 {{ footer }}

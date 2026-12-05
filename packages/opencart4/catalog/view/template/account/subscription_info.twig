@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-subscription" class="nf-shell nf-page">
+<div id="account-subscription" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -78,7 +78,7 @@
             {% for product in products %}
               <tr>
                 <td><a href="{{ product.product_edit }}" target="_blank">{{ product.name }}</a>
-                  <ul class="list-unstyled mb-0">
+                  <ul class="nf-links mb-0">
                     <li>
                       <small> - {{ text_model }}: {{ product.model }}</small>
                     </li>
@@ -101,7 +101,7 @@
           {% endif %}
         </tbody>
       </table>
-      <div class="form-control mb-3" style="min-height: 64px;">
+      <div class="nf-input mb-3" style="min-height: 64px;">
         <strong class="lead">{{ text_subscription_plan }}</strong>
         <br/>
         {{ description }}

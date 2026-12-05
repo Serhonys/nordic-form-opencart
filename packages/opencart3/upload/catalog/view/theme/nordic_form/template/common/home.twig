@@ -1,31 +1,29 @@
 {{ header }}
-<div id="common-home" class="nf-shell nf-page">
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">
-    {{ column_left }}
-    <div id="content">
-      {{ content_top }}
-      {% if not content_top %}
-      <section class="nf-hero">
-        <div class="nf-hero-copy">
-          <div class="nf-kicker">Japandi · {{ nf.city|default('Москва') }}</div>
-          <h1>{{ nf.brand|default(name) }}</h1>
-          <p class="nf-lead">{{ nf.tagline|default('Архитектурная мебель и предметный дизайн') }}. Назначьте модули «Рекомендуемые», «Последние» и слайдшоу в макете главной — они появятся здесь вместо этой витрины.</p>
-          <div class="nf-cluster">
-            <a class="nf-btn nf-btn-accent" href="{{ nf.special|default('#') }}" style="display:inline-flex;align-items:center">Смотреть коллекцию</a>
-            {% if nf.phone %}<span class="nf-mono">{{ nf.phone }}</span>{% endif %}
-          </div>
-        </div>
-        <div class="nf-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1400&q=80')"></div>
-      </section>
-      <div class="nf-facts">
-        <div class="nf-fact"><b>FSC</b>Массив и сертифицированное дерево</div>
-        <div class="nf-fact"><b>0%</b>{% if nf.installment|default(1) %}Рассрочка без переплат на карточке{% else %}Честная цена без скрытых наценок{% endif %}</div>
-        <div class="nf-fact"><b>14 дней</b>Возврат, если сохранён товарный вид</div>
+<main id="common-home" class="nf-aero">
+  <div class="nf-home-stage">
+    <figure class="nf-aero-shot nf-aero-hero">
+      <div class="nf-home-photo" style="background-image:url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1400&q=80')"></div>
+      <figcaption><span>01 / {{ nf.tagline|default('Архитектурная мебель') }}</span><span>↗</span></figcaption>
+    </figure>
+    <div class="nf-home-copy">
+      <div>
+        <p class="nf-aero-kicker">Japandi · {{ nf.city|default('Москва') }}</p>
+        <h1>{{ nf.brand|default(name) }}</h1>
+        <p class="nf-aero-lead">{{ nf.tagline|default('Архитектурная мебель и предметный дизайн') }}</p>
       </div>
-      {% endif %}
-      {{ content_bottom }}
+      <div class="nf-aero-facts">
+        <article><b>FSC</b><strong>Массив</strong><p>Сертифицированное дерево</p></article>
+        <article><b>0%</b><strong>Рассрочка</strong><p>Без скрытой наценки</p></article>
+        <article><b>14</b><strong>Дней</strong><p>Возврат в товарном виде</p></article>
+      </div>
+      <a class="nf-buy-go" href="{{ nf.special|default(home) }}">Смотреть коллекцию</a>
     </div>
+  </div>
+  <div id="content" class="nf-index is-wide">
+    {{ column_left }}
+    {{ content_top }}
+    {{ content_bottom }}
     {{ column_right }}
   </div>
-</div>
+</main>
 {{ footer }}

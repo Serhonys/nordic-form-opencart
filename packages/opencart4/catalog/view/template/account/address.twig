@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-address" class="nf-shell nf-page">
+<div id="account-address" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -14,7 +14,7 @@
         <div class="col">
           <a href="{{ back }}" class="btn btn-light">{{ button_back }}</a>
         </div>
-        <div class="col text-end">
+        <div class="col">
           <a href="{{ add }}" class="nf-btn nf-btn-accent btn">{{ button_new_address }}</a>
         </div>
       

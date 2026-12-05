@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-voucher" class="nf-shell nf-page">
+<div id="account-voucher" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -11,7 +11,7 @@
     {{ content_top }}
       <h1 class="nf-display">{{ heading_title }}</h1>
       <p>{{ text_description }}</p>
-      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="nf-form">
         <div class="nf-field form-group required">
           <label class="nf-label" for="input-to-name">{{ entry_to_name }}</label>
           
@@ -53,17 +53,17 @@
           
            {% for voucher_theme in voucher_themes %}
             {% if voucher_theme.voucher_theme_id == voucher_theme_id %}
-            <div class="radio">
+            
               <label>
                 <input type="radio" name="voucher_theme_id" value="{{ voucher_theme.voucher_theme_id }}" checked="checked" />
                 {{ voucher_theme.name }}</label>
-            </div>
+            
             {% else %}
-            <div class="radio">
+            
               <label>
                 <input type="radio" name="voucher_theme_id" value="{{ voucher_theme.voucher_theme_id }}" />
                 {{ voucher_theme.name }}</label>
-            </div>
+            
             {% endif %}
             {% endfor %}
             {% if error_theme %}
@@ -86,8 +86,8 @@
             {% endif %}
           
         </div>
-        <div class="buttons clearfix">
-          <div class="pull-right"> {{ text_agree }}
+        
+          <div class=""> {{ text_agree }}
             {% if agree %}
             <input type="checkbox" name="agree" value="1" checked="checked" />
             {% else %}
@@ -96,7 +96,7 @@
             &nbsp;
             <input type="submit" value="{{ button_continue }}" class="nf-btn nf-btn-accent btn" />
           </div>
-        </div>
+        
       </form>
       {{ content_bottom }}</div>
     {{ column_right }}</div>

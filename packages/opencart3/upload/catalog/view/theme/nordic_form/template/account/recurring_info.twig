@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-recurring" class="nf-shell nf-page">
+<div id="account-recurring" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -7,7 +7,7 @@
     
     {{ content_top }}
       <h2 class="nf-display">{{ heading_title }}</h2>
-      <div class="table-responsive">
+      
         <table class="nf-table">
           <thead>
             <tr>
@@ -40,9 +40,9 @@
             </tr>
           </tbody>
         </table>
-      </div>
+      
       <h3 class="nf-display">{{ text_transaction }}</h3>
-      <div class="table-responsive">
+      
         <table class="nf-table">
           <thead>
             <tr>
@@ -69,7 +69,7 @@
             </tbody>
           
         </table>
-      </div>
+      
       {{ recurring }}{{ content_bottom }}</div>
     {{ column_right }}</div>
 </div>

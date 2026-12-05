@@ -1,47 +1,19 @@
 {{ header }}
-<div id="account-recurring" class="nf-shell nf-page">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
-    <div id="content">
-  
-    
-    {{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      {% if recurrings %}
-      <div class="table-responsive">
-        <table class="nf-table">
-          <thead>
-            <tr>
-              <td class="text-right">{{ column_order_recurring_id }}</td>
-              <td class="text-left">{{ column_product }}</td>
-              <td class="text-left">{{ column_status }}</td>
-              <td class="text-left">{{ column_date_added }}</td>
-              <td class="text-right"></td>
-            </tr>
-          </thead>
-          <tbody>
-          
-          {% for recurring in recurrings %}
-          <tr>
-            <td class="text-right">#{{ recurring.order_recurring_id }}</td>
-            <td class="text-left">{{ recurring.product }}</td>
-            <td class="text-left">{{ recurring.status }}</td>
-            <td class="text-left">{{ recurring.date_added }}</td>
-            <td class="text-right"><a href="{{ recurring.view }}" data-toggle="tooltip" title="{{ button_view }}" class="btn btn-info"><i class="fa fa-eye"></i></a></td>
-          </tr>
-          {% endfor %}
-          
-          </tbody>
-        </table>
-      </div>
-      <div class="text-right">{{ pagination }}</div>
-      {% else %}
-      <p>{{ text_empty }}</p>
-      {% endif %}
-      <div class="buttons clearfix">
-        <div class="pull-right"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
-      </div>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
-</div>
+<main id="account-recurring" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1></header>
+  <div id="content">{{ content_top }}
+    {% if recurrings %}
+    <div class="nf-lines">{% for recurring in recurrings %}
+      <article class="nf-line">
+        <div class="nf-order-no"><b>#{{ recurring.order_recurring_id }}</b></div>
+        <div><p class="nf-line-name"><a href="{{ recurring.view }}">{{ recurring.product }}</a></p><p class="nf-quiet">{{ recurring.status }} · {{ recurring.date_added }}</p></div>
+      </article>
+    {% endfor %}</div>
+    <div class="nf-index-pager">{{ pagination }}</div>
+    {% else %}<div class="nf-aero-card"><p>{{ text_empty }}</p></div>{% endif %}
+    <p><a class="nf-aero-pill" href="{{ continue }}">{{ button_continue }}</a></p>
+    {{ content_bottom }}{{ column_left }}{{ column_right }}
+  </div>
+</main>
 {{ footer }}

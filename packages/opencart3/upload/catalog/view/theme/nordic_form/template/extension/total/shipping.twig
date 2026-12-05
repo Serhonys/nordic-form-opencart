@@ -1,11 +1,11 @@
 <div class="panel panel-default">
-  <div class="panel-heading">
+  <div class="panel-heading nf-step">
     <h4 class="panel-title"><a href="#collapse-shipping" class="accordion-toggle" data-toggle="collapse" data-parent="#accordion">{{ heading_title }} <i class="fa fa-caret-down"></i></a></h4>
   </div>
   <div id="collapse-shipping" class="panel-collapse collapse">
-    <div class="panel-body">
+    
       <p>{{ text_shipping }}</p>
-      <div class="form-horizontal">
+      
         <div class="nf-field form-group required">
           <label class="nf-label" for="input-country">{{ entry_country }}</label>
           
@@ -35,7 +35,7 @@
           
         </div>
         <button type="button" id="button-quote" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn">{{ button_quote }}</button>
-      </div>
+      
       <script type="text/javascript"><!--
 $('#button-quote').on('click', function() {
 	$.ajax({
@@ -88,7 +88,7 @@ $('#button-quote').on('click', function() {
 
 					if (!json['shipping_method'][i]['error']) {
 						for (j in json['shipping_method'][i]['quote']) {
-							html += '<div class="radio">';
+							html += '';
 							html += '  <label>';
 
 							if (json['shipping_method'][i]['quote'][j]['code'] == '{{ shipping_method }}') {
@@ -97,7 +97,7 @@ $('#button-quote').on('click', function() {
 								html += '<input type="radio" name="shipping_method" value="' + json['shipping_method'][i]['quote'][j]['code'] + '" />';
 							}
 
-							html += json['shipping_method'][i]['quote'][j]['title'] + ' - ' + json['shipping_method'][i]['quote'][j]['text'] + '</label></div>';
+							html += json['shipping_method'][i]['quote'][j]['title'] + ' - ' + json['shipping_method'][i]['quote'][j]['text'] + '</label>';
 						}
 					} else {
 						html += '<div class="alert alert-danger alert-dismissible">' + json['shipping_method'][i]['error'] + '</div>';
@@ -209,6 +209,6 @@ $('select[name=\'country_id\']').on('change', function() {
 
 $('select[name=\'country_id\']').trigger('change');
 //--></script>
-    </div>
+    
   </div>
 </div>

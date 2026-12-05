@@ -533,3 +533,94 @@ textarea.nf-input { height: auto; min-height: 120px; padding: 10px 12px; }
 @media (max-width: 980px) {
   .nf-aero-facts, .nf-aero-companion-grid, .nf-aero-choices.is-3 { grid-template-columns: 1fr; }
 }
+
+/* Index documents — same gallery language as the AERO product page */
+.nf-index { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start; }
+.nf-index.is-wide { grid-template-columns: 1fr; }
+.nf-index-head { margin: 0 0 22px; }
+.nf-index-head h1, .nf-account-board h1, .nf-home-copy h1, .nf-aero-grid > section > h1 {
+  font-family: var(--nf-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  font-size: clamp(36px, 4.4vw, 60px);
+  margin: 6px 0 10px;
+}
+.nf-aero-filterset a {
+  color: #737373;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.nf-aero-filterset a.is-on, .nf-aero-tabbar span.is-on {
+  background: #111;
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.nf-aero-shotlink { display: block; position: relative; background: #f5f5f4; color: inherit; text-decoration: none; }
+.nf-aero-shotlink img, .nf-aero-ph { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #f5f5f4; }
+.nf-aero-cap { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; border-top: 1px solid #e5e5e5; font-size: 12px; color: #737373; }
+.nf-aero-off-abs { position: absolute; top: 12px; right: 12px; }
+.nf-aero-companion-body { display: flex; flex-direction: column; gap: 8px; }
+.nf-aero-companion-body p { margin: 0; color: #737373; font-size: 12px; line-height: 1.45; }
+.nf-aero-companion .nf-aero-price { font-size: 16px; }
+.nf-aero-companion-actions { display: flex; gap: 8px; margin-top: auto; align-items: center; }
+.nf-aero-companion-actions .nf-buy-go, .nf-line-sum .nf-buy-go, .nf-empty .nf-buy-go, .nf-home-copy .nf-buy-go, .nf-search-sheet .nf-buy-go, .nf-aero-card > .nf-buy-go, .nf-spec-body .nf-buy-go {
+  flex: 1; height: 40px; border: 0; border-radius: 10px; background: #111; color: #fff; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none; padding: 0 12px;
+}
+.nf-index .nf-aero-companion-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.nf-index.is-wide .nf-aero-companion-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.nf-index-side { position: sticky; top: 24px; }
+.nf-index-side .nf-aero-card { position: static; }
+.nf-search-sheet { margin-bottom: 22px; position: static; display: flex; flex-direction: column; gap: 8px; }
+.nf-side-nav { display: flex; flex-direction: column; gap: 6px; }
+.nf-side-nav a, .nf-filter label.nf-aero-check {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; font-size: 12px; text-decoration: none; color: #111;
+}
+.nf-side-nav a.is-on { border-color: #111; background: #fafafa; }
+.nf-side-nav a.is-child { margin-left: 12px; }
+.nf-index-pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding-top: 16px; border-top: 1px solid #e5e5e5; }
+.nf-index-pager .pagination { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.nf-index-pager .pagination a, .nf-index-pager .pagination span { display: inline-flex; min-width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 999px; border: 1px solid #e5e5e5; background: #fff; color: #111; text-decoration: none; font-size: 12px; }
+.nf-account-board { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .8fr); gap: 32px; align-items: start; }
+.nf-account-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 22px; }
+.nf-account-links a, .nf-account-links article {
+  display: flex; flex-direction: column; gap: 6px; min-height: 96px; padding: 16px; background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; text-decoration: none; color: #111; font-weight: 600;
+}
+.nf-account-links small, .nf-order-no .nf-aero-kicker { font-family: var(--nf-mono); font-size: 10px; letter-spacing: .14em; color: #a3a3a3; font-weight: 500; }
+.nf-account-links p { margin: 0; font-weight: 500; font-size: 13px; line-height: 1.45; }
+.nf-spec-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.nf-spec-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; overflow: hidden; }
+.nf-spec-card > a img, .nf-spec-card > img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #f5f5f4; }
+.nf-spec-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.nf-spec-body h2 { font-family: var(--nf-display); font-size: 22px; letter-spacing: -0.03em; margin: 0; }
+.nf-spec-body h2 a { color: inherit; text-decoration: none; }
+.nf-home-stage { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; margin-bottom: 28px; }
+.nf-home-photo { width: 100%; aspect-ratio: 16/11; background: #f5f5f4 center/cover no-repeat; }
+.nf-home-copy { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.nf-home-copy .nf-aero-facts { grid-template-columns: 1fr; }
+.nf-order-no { min-width: 72px; }
+.nf-aero-grid > form.nf-aero-card, .nf-aero-card.nf-search-sheet, #content > form.nf-aero-card { position: static; }
+.nf-aero-card legend, .nf-aero-card .nf-legend { font-size: 12px; font-weight: 600; margin: 16px 0 8px; }
+.nf-aero-card .nf-field { margin-top: 12px; }
+.nf-aero-card input.nf-buy-go, .nf-aero-card button.nf-btn, .nf-aero-card input.nf-btn {
+  width: 100%; height: 48px; margin-top: 16px; border: 0; border-radius: 10px; background: #111; color: #fff;
+}
+.nf-lines { display: flex; flex-direction: column; gap: 10px; }
+.nf-aero-wide img { width: 100%; display: block; }
+@media (max-width: 980px) {
+  .nf-index, .nf-account-board, .nf-home-stage, .nf-aero-grid { grid-template-columns: 1fr; }
+  .nf-index .nf-aero-companion-grid, .nf-index.is-wide .nf-aero-companion-grid { grid-template-columns: 1fr 1fr; }
+  .nf-account-links { grid-template-columns: 1fr; }
+  .nf-index-side { position: static; }
+}
+
+#wishlist-total span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
+
+.nf-aero fieldset, .nf-aero-card fieldset { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; }
+.nf-aero legend, .nf-aero-card legend { float: none; width: auto; padding: 0; font-size: 12px; font-weight: 600; }
+.nf-aero .form-group, .nf-aero-card .form-group { margin-bottom: 0; }

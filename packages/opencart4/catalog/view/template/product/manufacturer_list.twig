@@ -1,34 +1,18 @@
 {{ header }}
-<div id="product-manufacturer" class="nf-shell nf-page">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
-    <div id="content">
-  
-    {{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      {% if categories %}
-        <p><strong>{{ text_index }}</strong>
-          {% for category in categories %}
-            &nbsp;&nbsp;&nbsp;<a href="{{ category.href }}#{{ category.name }}">{{ category.name }}</a>
-          {% endfor %}
-        </p>
-        {% for category in categories %}
-          <h2 id="{{ category.name }}">{{ category.name }}</h2>
-          {% if category.manufacturer %}
-            {% for manufacturers in category.manufacturer|batch(4) %}
-              
-                {% for manufacturer in manufacturers %}
-                  <a href="{{ manufacturer.href }}">{{ manufacturer.name }}</a>
-                {% endfor %}
-              
-            {% endfor %}
-          {% endif %}
-        {% endfor %}
-      {% else %}
-        <p>{{ text_no_results }}</p>
-        <div class="text-end"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
-      {% endif %}
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
-</div>
+<main id="product-manufacturer" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1></header>
+  <div id="content">{{ content_top }}
+    {% if categories %}
+    <div class="nf-aero-filters"><div class="nf-aero-filterset">{% for category in categories %}<a href="#{{ category.name }}">{{ category.name }}</a>{% endfor %}</div></div>
+    {% for category in categories %}
+    <section class="nf-aero-companions" id="{{ category.name }}">
+      <p class="nf-aero-kicker">{{ category.name }}</p>
+      <div class="nf-account-links">{% for manufacturer in category.manufacturer %}<a href="{{ manufacturer.href }}"><small>{{ category.name }}</small>{{ manufacturer.name }}</a>{% endfor %}</div>
+    </section>
+    {% endfor %}
+    {% else %}<div class="nf-aero-card"><p>{{ text_no_results }}</p><a class="nf-buy-go" href="{{ continue }}">{{ button_continue }}</a></div>{% endif %}
+    {{ content_bottom }}
+  </div>
+</main>
 {{ footer }}

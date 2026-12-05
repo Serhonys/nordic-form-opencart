@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-return" class="nf-shell nf-page">
+<div id="account-return" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -38,7 +38,7 @@
           </div>
         </div>
       
-      <div class="table-responsive">
+      
         <table class="nf-table">
           <thead>
             <tr>
@@ -55,7 +55,7 @@
             </tr>
           </tbody>
         </table>
-      </div>
+      
       
         <div class="col mb-3">
           <div class="nf-input" style="min-height: 64px;">
@@ -80,7 +80,7 @@
         </div>
       
       {% if comment %}
-        <div class="form-control mb-3" style="min-height: 64px;">
+        <div class="nf-input mb-3" style="min-height: 64px;">
           <strong class="lead">{{ text_comment }}</strong>
           <br/>
           {{ comment }}

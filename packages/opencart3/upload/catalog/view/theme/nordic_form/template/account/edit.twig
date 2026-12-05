@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-edit" class="nf-shell nf-page">
+<div id="account-edit" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -10,7 +10,7 @@
     
     {{ content_top }}
       <h1 class="nf-display">{{ heading_title }}</h1>
-      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="nf-form">
         <fieldset>
           <legend class="nf-legend">{{ text_your_details }}</legend>
           <div class="nf-field form-group required">
@@ -76,7 +76,7 @@
             
               <div>
                 {% for custom_field_value in custom_field.custom_field_value %}
-                <div class="radio">
+                
                   {% if account_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == account_custom_field[custom_field.custom_field_id] %}
                   <label>
                     <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" checked="checked" />
@@ -86,7 +86,7 @@
                     <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" />
                     {{ custom_field_value.name }}</label>
                   {% endif %}
-                </div>
+                
                 {% endfor %}
               </div>
               {% if error_custom_field[custom_field.custom_field_id] %}
@@ -101,7 +101,7 @@
             
               <div>
                 {% for custom_field_value in custom_field.custom_field_value %}
-                <div class="checkbox">
+                
                   {% if account_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id in account_custom_field[custom_field.custom_field_id] %}
                   <label>
                     <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" checked="checked" />
@@ -111,7 +111,7 @@
                     <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" />
                     {{ custom_field_value.name }}</label>
                   {% endif %}
-                </div>
+                
                 {% endfor %}
               </div>
               {% if error_custom_field[custom_field.custom_field_id] %}
@@ -202,12 +202,12 @@
           {% endif %}
           {% endfor %}
         </fieldset>
-        <div class="buttons clearfix">
-          <div class="pull-left"><a href="{{ back }}" class="nf-btn">{{ button_back }}</a></div>
-          <div class="pull-right">
+        
+          <div class=""><a href="{{ back }}" class="nf-btn">{{ button_back }}</a></div>
+          <div class="">
             <input type="submit" value="{{ button_continue }}" class="nf-btn nf-btn-accent btn" />
           </div>
-        </div>
+        
       </form>
       {{ content_bottom }}</div>
     {{ column_right }}</div>

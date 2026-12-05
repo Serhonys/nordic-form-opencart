@@ -1,5 +1,5 @@
 {% if addresses %}
-  <div class="table-responsive">
+  
     <table class="nf-table">
       {% for address in addresses %}
         <tr>
@@ -9,7 +9,7 @@
         </tr>
       {% endfor %}
     </table>
-  </div>
+  
 {% else %}
   <p>{{ text_no_results }}</p>
 {% endif %}

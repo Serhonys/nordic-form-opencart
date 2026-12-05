@@ -6,17 +6,17 @@
         <label class="nf-label">{{ entry_customer_group }}</label>
         {% for customer_group in customer_groups %}
         {% if customer_group.customer_group_id == customer_group_id %}
-        <div class="radio">
+        
           <label>
             <input type="radio" name="customer_group_id" value="{{ customer_group.customer_group_id }}" checked="checked" />
             {{ customer_group.name }}</label>
-        </div>
+        
         {% else %}
-        <div class="radio">
+        
           <label>
             <input type="radio" name="customer_group_id" value="{{ customer_group.customer_group_id }}" />
             {{ customer_group.name }}</label>
-        </div>
+        
         {% endif %}
         {% endfor %}</div>
       <div class="nf-field form-group required">
@@ -67,11 +67,11 @@
       <div id="payment-custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
         <label class="nf-label">{{ custom_field.name }}</label>
         <div id="input-payment-custom-field{{ custom_field.custom_field_id }}"> {% for custom_field_value in custom_field.custom_field_value %}
-          <div class="radio">
+          
             <label>
               <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" />
               {{ custom_field_value.name }}</label>
-          </div>
+          
           {% endfor %} </div>
       </div>
       {% endif %}
@@ -80,11 +80,11 @@
       <div id="payment-custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
         <label class="nf-label">{{ custom_field.name }}</label>
         <div id="input-payment-custom-field{{ custom_field.custom_field_id }}"> {% for custom_field_value in custom_field.custom_field_value %}
-          <div class="checkbox">
+          
             <label>
               <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" />
               {{ custom_field_value.name }}</label>
-          </div>
+          
           {% endfor %} </div>
       </div>
       {% endif %}
@@ -252,11 +252,11 @@
       <div id="payment-custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
         <label class="nf-label">{{ custom_field.name }}</label>
         <div id="input-payment-custom-field{{ custom_field.custom_field_id }}"> {% for custom_field_value in custom_field.custom_field_value %}
-          <div class="radio">
+          
             <label>
               <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" />
               {{ custom_field_value.name }}</label>
-          </div>
+          
           {% endfor %} </div>
       </div>
       {% endif %}
@@ -265,11 +265,11 @@
       <div id="payment-custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
         <label class="nf-label">{{ custom_field.name }}</label>
         <div id="input-payment-custom-field{{ custom_field.custom_field_id }}"> {% for custom_field_value in custom_field.custom_field_value %}
-          <div class="checkbox">
+          
             <label>
               <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" />
               {{ custom_field_value.name }}</label>
-          </div>
+          
           {% endfor %} </div>
       </div>
       {% endif %}
@@ -336,32 +336,32 @@
 
     {{ captcha }}
 
-<div class="checkbox">
+
   <label for="newsletter">
     <input type="checkbox" name="newsletter" value="1" id="newsletter" />
     {{ entry_newsletter }}</label>
-</div>
+
 {% if shipping_required %}
-<div class="checkbox">
+
   <label>
     <input type="checkbox" name="shipping_address" value="1" checked="checked" />
     {{ entry_shipping }}</label>
-</div>
+
 {% endif %}
 {% if text_agree %}
-<div class="buttons clearfix">
-  <div class="pull-right">{{ text_agree }} 
+
+  <div class="">{{ text_agree }} 
     &nbsp;
     <input type="checkbox" name="agree" value="1" />
     <input type="button" value="{{ button_continue }}" id="button-register" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn" />
   </div>
-</div>
+
 {% else %}
-<div class="buttons clearfix">
-  <div class="pull-right">
+
+  <div class="">
     <input type="button" value="{{ button_continue }}" id="button-register" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn" />
   </div>
-</div>
+
 {% endif %} 
 <script type="text/javascript"><!--
 // Sort the custom fields

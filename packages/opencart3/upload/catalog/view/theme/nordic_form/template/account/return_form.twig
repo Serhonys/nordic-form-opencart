@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-return" class="nf-shell nf-page">
+<div id="account-return" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -11,7 +11,7 @@
      {{ content_top }}
       <h1 class="nf-display">{{ heading_title }}</h1>
       <p>{{ text_description }}</p>
-      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="nf-form">
         <fieldset>
           <legend class="nf-legend">{{ text_order }}</legend>
           <div class="nf-field form-group required">
@@ -94,17 +94,17 @@
             <label class="nf-label">{{ entry_reason }}</label>
              {% for return_reason in return_reasons %}
               {% if return_reason.return_reason_id == return_reason_id %}
-              <div class="radio">
+              
                 <label>
                   <input type="radio" name="return_reason_id" value="{{ return_reason.return_reason_id }}" checked="checked" />
                   {{ return_reason.name }}</label>
-              </div>
+              
               {% else %}
-              <div class="radio">
+              
                 <label>
                   <input type="radio" name="return_reason_id" value="{{ return_reason.return_reason_id }}" />
                   {{ return_reason.name }}</label>
-              </div>
+              
               {% endif %}
               {% endfor %}
               {% if error_reason %}
@@ -137,9 +137,9 @@
           {{ captcha }}
         </fieldset>
         {% if text_agree %}
-        <div class="buttons clearfix">
-          <div class="pull-left"><a href="{{ back }}" class="nf-btn">{{ button_back }}</a></div>
-          <div class="pull-right">{{ text_agree }}
+        
+          <div class=""><a href="{{ back }}" class="nf-btn">{{ button_back }}</a></div>
+          <div class="">{{ text_agree }}
             {% if agree %}
             <input type="checkbox" name="agree" value="1" checked="checked" />
             {% else %}
@@ -147,14 +147,14 @@
             {% endif %}
             <input type="submit" value="{{ button_submit }}" class="nf-btn nf-btn-accent btn" />
           </div>
-        </div>
+        
         {% else %}
-        <div class="buttons clearfix">
-          <div class="pull-left"><a href="{{ back }}" class="nf-btn">{{ button_back }}</a></div>
-          <div class="pull-right">
+        
+          <div class=""><a href="{{ back }}" class="nf-btn">{{ button_back }}</a></div>
+          <div class="">
             <input type="submit" value="{{ button_submit }}" class="nf-btn nf-btn-accent btn" />
           </div>
-        </div>
+        
         {% endif %}
       </form>
       {{ content_bottom }}</div>

@@ -1,18 +1,18 @@
 <div class="nf-filter">
-  <div class="nf-col-title">{{ heading_title }}</div>
+  <p class="nf-aero-kicker">{{ heading_title }}</p>
   {% for filter_group in filter_groups %}
-  <div style="margin-top:10px"><strong>{{ filter_group.name }}</strong>
-    <div id="filter-group{{ filter_group.filter_group_id }}">
+  <div class="nf-aero-opt">
+    <div class="nf-aero-opt-h"><strong>{{ filter_group.name }}</strong></div>
+    <div class="nf-aero-checks" id="filter-group{{ filter_group.filter_group_id }}">
       {% for filter in filter_group.filter %}
-      <label class="nf-radio" style="display:flex;gap:8px;margin:6px 0">
-        <input type="checkbox" name="filter[]" value="{{ filter.filter_id }}" {% if filter.filter_id in filter_category %}checked="checked"{% endif %} />
-        {{ filter.name }}
+      <label class="nf-aero-check">
+        <span><input type="checkbox" name="filter[]" value="{{ filter.filter_id }}" {% if filter.filter_id in filter_category %}checked="checked"{% endif %} /> {{ filter.name }}</span>
       </label>
       {% endfor %}
     </div>
   </div>
   {% endfor %}
-  <button type="button" id="button-filter" class="nf-btn nf-btn-accent" style="margin-top:10px">{{ button_filter }}</button>
+  <button type="button" id="button-filter" class="nf-buy-go">{{ button_filter }}</button>
 </div>
 <script>
 $('#button-filter').on('click', function() {

@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-affiliate" class="nf-shell nf-page">
+<div id="account-affiliate" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -11,13 +11,13 @@
         <fieldset>
           <legend class="nf-legend">{{ text_my_affiliate }}</legend>
           
-            <label for="input-company" class="col-sm-2 col-form-label">{{ entry_company }}</label>
+            <label for="input-company" class="nf-label">{{ entry_company }}</label>
             
               <input type="text" name="company" value="{{ company }}" placeholder="{{ entry_company }}" id="input-company" class="nf-input"/>
             
           
           
-            <label for="input-website" class="col-sm-2 col-form-label">{{ entry_website }}</label>
+            <label for="input-website" class="nf-label">{{ entry_website }}</label>
             
               <input type="text" name="website" value="{{ website }}" placeholder="{{ entry_website }}" id="input-website" class="nf-input"/>
             
@@ -26,13 +26,13 @@
         <fieldset>
           <legend class="nf-legend">{{ text_payment }}</legend>
           
-            <label for="input-tax" class="col-sm-2 col-form-label">{{ entry_tax }}</label>
+            <label for="input-tax" class="nf-label">{{ entry_tax }}</label>
             
               <input type="text" name="tax" value="{{ tax }}" placeholder="{{ entry_tax }}" id="input-tax" class="nf-input"/>
             
           
           
-            <label class="col-sm-2 col-form-label">{{ entry_payment_method }}</label>
+            <label class="nf-label">{{ entry_payment_method }}</label>
             
               <div class="form-check">
                 <input type="radio" name="payment_method" value="cheque" id="input-payment-cheque" class="form-check-input"{% if payment_method == 'cheque' %} checked{% endif %}/>
@@ -50,14 +50,14 @@
             
           
           
-            <label for="input-cheque" class="col-sm-2 col-form-label">{{ entry_cheque }}</label>
+            <label for="input-cheque" class="nf-label">{{ entry_cheque }}</label>
             
               <input type="text" name="cheque" value="{{ cheque }}" placeholder="{{ entry_cheque }}" id="input-cheque" class="nf-input"/>
               <div id="error-cheque" class="invalid-feedback"></div>
             
           
           
-            <label for="input-paypal" class="col-sm-2 col-form-label">{{ entry_paypal }}</label>
+            <label for="input-paypal" class="nf-label">{{ entry_paypal }}</label>
             
               <input type="text" name="paypal" value="{{ paypal }}" placeholder="{{ entry_paypal }}" id="input-paypal" class="nf-input"/>
               <div id="error-paypal" class="invalid-feedback"></div>
@@ -65,32 +65,32 @@
           
           <div id="payment-bank" class="payment">
             
-              <label for="input-bank-name" class="col-sm-2 col-form-label">{{ entry_bank_name }}</label>
+              <label for="input-bank-name" class="nf-label">{{ entry_bank_name }}</label>
               
                 <input type="text" name="bank_name" value="{{ bank_name }}" placeholder="{{ entry_bank_name }}" id="input-bank-name" class="nf-input"/>
               
             
             
-              <label for="input-bank-branch-number" class="col-sm-2 col-form-label">{{ entry_bank_branch_number }}</label>
+              <label for="input-bank-branch-number" class="nf-label">{{ entry_bank_branch_number }}</label>
               
                 <input type="text" name="bank_branch_number" value="{{ bank_branch_number }}" placeholder="{{ entry_bank_branch_number }}" id="input-bank-branch-number" class="nf-input"/>
               
             
             
-              <label for="input-bank-swift-code" class="col-sm-2 col-form-label">{{ entry_bank_swift_code }}</label>
+              <label for="input-bank-swift-code" class="nf-label">{{ entry_bank_swift_code }}</label>
               
                 <input type="text" name="bank_swift_code" value="{{ bank_swift_code }}" placeholder="{{ entry_bank_swift_code }}" id="input-bank-swift-code" class="nf-input"/>
               
             
             
-              <label for="input-bank-account-name" class="col-sm-2 col-form-label">{{ entry_bank_account_name }}</label>
+              <label for="input-bank-account-name" class="nf-label">{{ entry_bank_account_name }}</label>
               
                 <input type="text" name="bank_account_name" value="{{ bank_account_name }}" placeholder="{{ entry_bank_account_name }}" id="input-bank-account-name" class="nf-input"/>
                 <div id="error-bank-account-name" class="invalid-feedback"></div>
               
             
             
-              <label for="input-bank-account-number" class="col-sm-2 col-form-label">{{ entry_bank_account_number }}</label>
+              <label for="input-bank-account-number" class="nf-label">{{ entry_bank_account_number }}</label>
               
                 <input type="text" name="bank_account_number" value="{{ bank_account_number }}" placeholder="{{ entry_bank_account_number }}" id="input-bank-account-number" class="nf-input"/>
                 <div id="error-bank-account-number" class="invalid-feedback"></div>
@@ -102,7 +102,7 @@
 
               {% if custom_field.type == 'select' %}
                 
-                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                   
                     <select name="custom_field[{{ custom_field.custom_field_id }}]" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input">
                       <option value="">{{ text_select }}</option>
@@ -117,7 +117,7 @@
 
               {% if custom_field.type == 'radio' %}
                 
-                  <label class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                  <label class="nf-label">{{ custom_field.name }}</label>
                   
                     <div id="input-custom-field-{{ custom_field.custom_field_id }}">
                       {% for custom_field_value in custom_field.custom_field_value %}
@@ -133,7 +133,7 @@
 
               {% if custom_field.type == 'checkbox' %}
                 
-                  <label class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                  <label class="nf-label">{{ custom_field.name }}</label>
                   
                     <div id="input-custom-field-{{ custom_field.custom_field_id }}">
                       {% for custom_field_value in custom_field.custom_field_value %}
@@ -149,7 +149,7 @@
 
               {% if custom_field.type == 'text' %}
                 
-                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                   
                     <input type="text" name="custom_field[{{ custom_field.custom_field_id }}]" value="{% if affiliate_custom_field[custom_field.custom_field_id] %}{{ affiliate_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input"/>
                     <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>
@@ -159,7 +159,7 @@
 
               {% if custom_field.type == 'textarea' %}
                 
-                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                   
                     <textarea name="custom_field[{{ custom_field.custom_field_id }}]" rows="5" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input">{% if affiliate_custom_field[custom_field.custom_field_id] %}{{ affiliate_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}</textarea>
                     <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>
@@ -169,7 +169,7 @@
 
               {% if custom_field.type == 'file' %}
                 
-                  <label class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                  <label class="nf-label">{{ custom_field.name }}</label>
                   
                     <div>
                       <button type="button" data-oc-toggle="upload" data-oc-url="{{ upload }}" data-oc-size-max="{{ config_file_max_size }}" data-oc-size-error="{{ error_upload_size }}" data-oc-target="#input-custom-field-{{ custom_field.custom_field_id }}" class="btn btn-light"><i class="fa-solid fa-upload"></i> {{ button_upload }}</button>
@@ -182,7 +182,7 @@
 
               {% if custom_field.type == 'date' %}
                 
-                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                   
                     <input type="date" name="custom_field[{{ custom_field.custom_field_id }}]" value="{% if affiliate_custom_field[custom_field.custom_field_id] %}{{ affiliate_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input"/>
                     <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>
@@ -192,7 +192,7 @@
 
               {% if custom_field.type == 'time' %}
                 
-                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                   
                     <input type="time" name="custom_field[{{ custom_field.custom_field_id }}]" value="{% if affiliate_custom_field[custom_field.custom_field_id] %}{{ affiliate_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input"/>
                     <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>
@@ -202,7 +202,7 @@
 
               {% if custom_field.type == 'datetime' %}
                 
-                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                  <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                   
                     <input type="datetime-local" name="custom_field[{{ custom_field.custom_field_id }}]" value="{% if affiliate_custom_field[custom_field.custom_field_id] %}{{ affiliate_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input"/>
                     <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>

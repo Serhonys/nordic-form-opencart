@@ -1,50 +1,22 @@
 {{ header }}
-<div id="account-download" class="nf-shell nf-page">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
-    <div id="content">
-  
-    
-    {{ content_top }}
-      <h2 class="nf-display">{{ heading_title }}</h2>
-      {% if downloads %}
-      <div class="table-responsive">
-        <table class="nf-table">
-          <thead>
-            <tr>
-              <td class="text-right">{{ column_order_id }}</td>
-              <td class="text-left">{{ column_name }}</td>
-              <td class="text-left">{{ column_size }}</td>
-              <td class="text-left">{{ column_date_added }}</td>
-              <td></td>
-            </tr>
-          </thead>
-          <tbody>
-          
-          {% for download in downloads %}
-          <tr>
-            <td class="text-right">{{ download.order_id }}</td>
-            <td class="text-left">{{ download.name }}</td>
-            <td class="text-left">{{ download.size }}</td>
-            <td class="text-left">{{ download.date_added }}</td>
-            <td><a href="{{ download.href }}" data-toggle="tooltip" title="{{ button_download }}" class="nf-btn nf-btn-accent btn"><i class="fa fa-cloud-download"></i></a></td>
-          </tr>
-          {% endfor %}
-          </tbody>
-          
-        </table>
-      </div>
-      
-        {{ pagination }}
-        {{ results }}
-      
-      {% else %}
-      <p>{{ text_empty }}</p>
-      {% endif %}
-      <div class="buttons clearfix">
-        <div class="pull-right"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
-      </div>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
-</div>
+<main id="account-download" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1></header>
+  <div id="content">{{ content_top }}
+    {% if downloads %}
+    <div class="nf-lines">
+      {% for download in downloads %}
+      <article class="nf-line">
+        <div class="nf-order-no"><span class="nf-aero-kicker">{{ column_order_id }}</span><b>{{ download.order_id }}</b></div>
+        <div><p class="nf-line-name">{{ download.name }}</p><p class="nf-quiet">{{ download.size }} · {{ download.date_added }}</p></div>
+        <div class="nf-line-sum"><a class="nf-buy-go" href="{{ download.href }}">{{ button_download }}</a></div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="nf-index-pager">{{ pagination }}<span>{{ results }}</span></div>
+    {% else %}<div class="nf-aero-card"><p>{{ text_empty }}</p></div>{% endif %}
+    <p><a class="nf-aero-pill" href="{{ continue }}">{{ button_continue }}</a></p>
+    {{ content_bottom }}{{ column_left }}{{ column_right }}
+  </div>
+</main>
 {{ footer }}

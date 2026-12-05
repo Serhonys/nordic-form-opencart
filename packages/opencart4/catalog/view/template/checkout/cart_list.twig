@@ -28,7 +28,7 @@
           <tr>
             <td class="text-center">{% if product.thumb %}<a href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}" title="{{ product.name }}" class="img-thumbnail"/></a>{% endif %}</td>
             <td class="text-start text-wrap"><a href="{{ product.href }}">{{ product.name }}</a>{% if not product.stock %} <span class="text-danger">***</span>{% endif %}
-              <ul class="list-unstyled mb-0">
+              <ul class="nf-links mb-0">
                 <li>
                   <small> - {{ text_model }}: {{ product.model }}</small>
                 </li>
@@ -51,12 +51,12 @@
             </td>
             <td>
               <form method="post" data-oc-target="#shopping-cart">
-                <div class="input-group">
-                  <input type="text" name="quantity" value="{{ product.quantity }}" size="1" class="form-control{% if product.minimum %} is-invalid{% endif %}"/>
+                
+                  <input type="text" name="quantity" value="{{ product.quantity }}" size="1" class="nf-input{% if product.minimum %} is-invalid{% endif %}"/>
                   <input type="hidden" name="key" value="{{ product.cart_id }}"/>
                   <button type="submit" formaction="{{ edit }}" data-bs-toggle="tooltip" title="{{ button_update }}" class="nf-btn nf-btn-accent btn"><i class="fa-solid fa-rotate"></i></button>
                   <a href="{{ product.remove }}" data-bs-toggle="tooltip" title="{{ button_remove }}" class="nf-btn"><i class="fa-solid fa-circle-xmark"></i></a>
-                </div>
+                
               </form>
               {% if product.minimum %}
                 <small class="invalid-feedback d-block">{{ product.minimum }}</small>
@@ -90,7 +90,7 @@
   <br/>
   
     <div class="col"><a href="{{ continue }}" class="btn btn-light">{{ button_shopping }}</a></div>
-    <div class="col text-end"><a href="{{ checkout }}" class="nf-btn nf-btn-accent btn">{{ button_checkout }}</a></div>
+    <div class="col"><a href="{{ checkout }}" class="nf-btn nf-btn-accent btn">{{ button_checkout }}</a></div>
   
 {% else %}
   <h1 class="nf-display">{{ heading_title }}</h1>

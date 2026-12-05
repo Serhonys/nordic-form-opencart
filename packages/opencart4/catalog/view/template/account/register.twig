@@ -1,18 +1,20 @@
 {{ header }}
-<div id="account-register" class="nf-shell nf-page">
+<main id="account-register" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
+  <div class="nf-aero-grid">
+    <section>
+      <p class="nf-aero-kicker">NORDIC FORM</p>
+      <h1>{{ heading_title }}</h1>
+      <div class="nf-aero-prose">{{ text_account_already }}</div>
+    </section>
     <div id="content">
-  
     {{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      <p>{{ text_account_already }}</p>
-      <form id="form-register" action="{{ register }}" method="post" data-oc-toggle="ajax">
+      <form id="form-register" action="{{ register }}" method="post" data-oc-toggle="ajax" class="nf-aero-card">
         <fieldset id="account">
           <legend class="nf-legend">{{ text_your_details }}</legend>
           {% if customer_groups|length > 1 %}
             
-              <label class="col-sm-2 col-form-label">{{ entry_customer_group }}</label>
+              <label class="nf-label">{{ entry_customer_group }}</label>
               
                 <select name="customer_group_id" id="input-customer-group" class="nf-input">
                   {% for customer_group in customer_groups %}
@@ -23,21 +25,21 @@
             
           {% endif %}
           
-            <label for="input-firstname" class="col-sm-2 col-form-label">{{ entry_firstname }}</label>
+            <label for="input-firstname" class="nf-label">{{ entry_firstname }}</label>
             
               <input type="text" name="firstname" value="" placeholder="{{ entry_firstname }}" id="input-firstname" class="nf-input"/>
               <div id="error-firstname" class="invalid-feedback"></div>
             
           
           
-            <label for="input-lastname" class="col-sm-2 col-form-label">{{ entry_lastname }}</label>
+            <label for="input-lastname" class="nf-label">{{ entry_lastname }}</label>
             
               <input type="text" name="lastname" value="" placeholder="{{ entry_lastname }}" id="input-lastname" class="nf-input"/>
               <div id="error-lastname" class="invalid-feedback"></div>
             
           
           
-            <label for="input-email" class="col-sm-2 col-form-label">{{ entry_email }}</label>
+            <label for="input-email" class="nf-label">{{ entry_email }}</label>
             
               <input type="email" name="email" value="" placeholder="{{ entry_email }}" id="input-email" class="nf-input"/>
               <div id="error-email" class="invalid-feedback"></div>
@@ -46,7 +48,7 @@
 
           {% if config_telephone_display %}
             
-              <label for="input-telephone" class="col-sm-2 col-form-label">{{ entry_telephone }}</label>
+              <label for="input-telephone" class="nf-label">{{ entry_telephone }}</label>
               
                 <input type="tel" name="telephone" value="" placeholder="{{ entry_telephone }}" id="input-telephone" class="nf-input"/>
                 <div id="error-telephone" class="invalid-feedback"></div>
@@ -58,7 +60,7 @@
 
             {% if custom_field.type == 'select' %}
               
-                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                 
                   <select name="custom_field[{{ custom_field.custom_field_id }}]" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input">
                     <option value="">{{ text_select }}</option>
@@ -73,7 +75,7 @@
 
             {% if custom_field.type == 'radio' %}
               
-                <label class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                <label class="nf-label">{{ custom_field.name }}</label>
                 
                   <div id="input-custom-field-{{ custom_field.custom_field_id }}">
                     {% for custom_field_value in custom_field.custom_field_value %}
@@ -89,7 +91,7 @@
 
             {% if custom_field.type == 'checkbox' %}
               
-                <label class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                <label class="nf-label">{{ custom_field.name }}</label>
                 
                   <div id="input-custom-field-{{ custom_field.custom_field_id }}">
                     {% for custom_field_value in custom_field.custom_field_value %}
@@ -105,7 +107,7 @@
 
             {% if custom_field.type == 'text' %}
               
-                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                 
                   <input type="text" name="custom_field[{{ custom_field.custom_field_id }}]" value="{{ custom_field.value }}" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input"/>
                   <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>
@@ -115,7 +117,7 @@
 
             {% if custom_field.type == 'textarea' %}
               
-                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                 
                   <textarea name="custom_field[{{ custom_field.custom_field_id }}]" rows="5" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input">{{ custom_field.value }}</textarea>
                   <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>
@@ -125,7 +127,7 @@
 
             {% if custom_field.type == 'file' %}
               
-                <label class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                <label class="nf-label">{{ custom_field.name }}</label>
                 
                   <div>
                     <button type="button" data-oc-toggle="upload" data-oc-url="{{ upload }}" data-oc-size-max="{{ config_file_max_size }}" data-oc-size-error="{{ error_upload_size }}" data-oc-target="#input-custom-field-{{ custom_field.custom_field_id }}" class="btn btn-light"><i class="fa-solid fa-upload"></i> {{ button_upload }}</button>
@@ -138,7 +140,7 @@
 
             {% if custom_field.type == 'date' %}
               
-                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                 
                   <input type="date" name="custom_field[{{ custom_field.custom_field_id }}]" value="{{ custom_field.value }}" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input"/>
                   <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>
@@ -148,7 +150,7 @@
 
             {% if custom_field.type == 'time' %}
               
-                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                 
                   <input type="time" name="custom_field[{{ custom_field.custom_field_id }}]" value="{{ custom_field.value }}" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input"/>
                   <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>
@@ -158,7 +160,7 @@
 
             {% if custom_field.type == 'datetime' %}
               
-                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="col-sm-2 col-form-label">{{ custom_field.name }}</label>
+                <label for="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-label">{{ custom_field.name }}</label>
                 
                   <input type="datetime-local" name="custom_field[{{ custom_field.custom_field_id }}]" value="{{ custom_field.value }}" placeholder="{{ custom_field.name }}" id="input-custom-field-{{ custom_field.custom_field_id }}" class="nf-input"/>
                   <div id="error-custom-field-{{ custom_field.custom_field_id }}" class="invalid-feedback"></div>
@@ -172,7 +174,7 @@
         <fieldset>
           <legend class="nf-legend">{{ text_your_password }}</legend>
           
-            <label for="input-password" class="col-sm-2 col-form-label">{{ entry_password }}</label>
+            <label for="input-password" class="nf-label">{{ entry_password }}</label>
             
               <input type="password" name="password" value="" placeholder="{{ entry_password }}" id="input-password" class="nf-input"/>
               <div id="error-password" class="invalid-feedback"></div>
@@ -183,7 +185,7 @@
         <fieldset>
           <legend class="nf-legend">{{ text_newsletter }}</legend>
           
-            <label class="col-sm-2 col-form-label">{{ entry_newsletter }}</label>
+            <label class="nf-label">{{ entry_newsletter }}</label>
             
               <div class="form-check form-switch form-switch-lg">
                 <input type="hidden" name="newsletter" value="0"/>
@@ -204,9 +206,9 @@
       </form>
       {{ content_bottom }}
     </div>
-    {{ column_right }}
   </div>
-</div>
+  {{ column_left }}{{ column_right }}
+</main>
 <script type="text/javascript"><!--
 $('#input-customer-group').on('change', function() {
     $.ajax({

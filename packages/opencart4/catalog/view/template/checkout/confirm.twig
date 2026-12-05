@@ -1,4 +1,4 @@
-<div class="table-responsive">
+
   <table class="nf-table">
     <thead>
       <tr>
@@ -11,7 +11,7 @@
         <tr>
           <td>{{ product.quantity }}x <a href="{{ product.href }}">{{ product.name }}</a>
 
-            <ul class="list-unstyled mb-0">
+            <ul class="nf-links mb-0">
               <li>
                 <small> - {{ text_model }}: {{ product.model }}</small>
               </li>
@@ -48,7 +48,7 @@
       {% endfor %}
     </tfoot>
   </table>
-</div>
+
 <div id="checkout-payment">
   {% if payment %}
     {{ payment }}

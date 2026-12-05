@@ -1,18 +1,12 @@
 {{ header }}
-<div class="nf-shell nf-page" id="information-sitemap">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div id="content" class="nf-panel">
-    <h1 class="nf-display">{{ heading_title }}</h1>
-    <div class="nf-links">
-      {% for category in categories %}
-      <a href="{{ category.href }}">{{ category.name }}</a>
-      {% endfor %}
-    </div>
-    <div class="nf-links" style="margin-top:12px">
-      <a href="{{ special }}">{{ text_special }}</a>
-      <a href="{{ account }}">{{ text_account }}</a>
-      <a href="{{ contact }}">{{ text_contact }}</a>
-    </div>
+<main id="information-sitemap" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1></header>
+  <div id="content" class="nf-account-links">
+    {% for category in categories %}<a href="{{ category.href }}"><small>01</small>{{ category.name }}</a>{% endfor %}
+    <a href="{{ special }}"><small>02</small>{{ text_special }}</a>
+    <a href="{{ account }}"><small>03</small>{{ text_account }}</a>
+    <a href="{{ contact }}"><small>04</small>{{ text_contact }}</a>
   </div>
-</div>
+</main>
 {{ footer }}

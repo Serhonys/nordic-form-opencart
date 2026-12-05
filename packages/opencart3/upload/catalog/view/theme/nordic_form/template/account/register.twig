@@ -1,34 +1,39 @@
 {{ header }}
-<div id="account-register" class="nf-shell nf-page">
+<main id="account-register" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
+  {% if error_warning %}<div class="alert alert-danger">{{ error_warning }}</div>{% endif %}
+  <div class="nf-aero-grid">
+    <section>
+      <p class="nf-aero-kicker">NORDIC FORM</p>
+      <h1>{{ heading_title }}</h1>
+      <div class="nf-aero-prose">{{ text_account_already }}</div>
+      <div class="nf-aero-facts">
+        <article><b>01</b><strong>{{ text_your_details }}</strong></article>
+        <article><b>02</b><strong>{{ text_your_password }}</strong></article>
+        <article><b>03</b><strong>{{ text_newsletter }}</strong></article>
+      </div>
+      {{ column_left }}
+    </section>
     <div id="content">
-  {% if error_warning %}
-  <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
-  {% endif %}
-  
-    
     {{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      <p>{{ text_account_already }}</p>
-      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="form-horizontal">
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="nf-aero-card">
         <fieldset id="account">
           <legend class="nf-legend">{{ text_your_details }}</legend>
           <div class="nf-field form-group required" style="display: {% if customer_groups|length > 1 %} block {% else %} none {% endif %};">
             <label class="nf-label">{{ entry_customer_group }}</label>
             {% for customer_group in customer_groups %}
               {% if customer_group.customer_group_id == customer_group_id %}
-              <div class="radio">
+              
                 <label>
                   <input type="radio" name="customer_group_id" value="{{ customer_group.customer_group_id }}" checked="checked" />
                   {{ customer_group.name }}</label>
-              </div>
+              
               {% else %}
-              <div class="radio">
+              
                 <label>
                   <input type="radio" name="customer_group_id" value="{{ customer_group.customer_group_id }}" />
                   {{ customer_group.name }}</label>
-              </div>
+              
               {% endif %}
               {% endfor %}
           </div>
@@ -118,7 +123,7 @@
             <label class="nf-label">{{ custom_field.name }}</label>
             
               <div> {% for custom_field_value in custom_field.custom_field_value %}
-                <div class="radio">{% if register_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == register_custom_field[custom_field.custom_field_id] %}
+                {% if register_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == register_custom_field[custom_field.custom_field_id] %}
                   <label>
                     <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" checked="checked" />
                     {{ custom_field_value.name }}</label>
@@ -126,7 +131,7 @@
                   <label>
                     <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" />
                     {{ custom_field_value.name }}</label>
-                  {% endif %} </div>
+                  {% endif %} 
                 {% endfor %}</div>
               {% if error_custom_field[custom_field.custom_field_id] %}
               <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
@@ -138,7 +143,7 @@
             <label class="nf-label">{{ custom_field.name }}</label>
             
               <div> {% for custom_field_value in custom_field.custom_field_value %}
-                <div class="checkbox">{% if register_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id in register_custom_field[custom_field.custom_field_id] %}
+                {% if register_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id in register_custom_field[custom_field.custom_field_id] %}
                   <label>
                     <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" checked="checked" />
                     {{ custom_field_value.name }}</label>
@@ -146,7 +151,7 @@
                   <label>
                     <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" />
                     {{ custom_field_value.name }}</label>
-                  {% endif %} </div>
+                  {% endif %} 
                 {% endfor %} </div>
               {% if error_custom_field[custom_field.custom_field_id] %}
               <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
@@ -270,8 +275,8 @@
         </fieldset>
         {{ captcha }}
         {% if text_agree %}
-        <div class="buttons">
-          <div class="pull-right">{{ text_agree }}
+        
+          <div class="">{{ text_agree }}
             {% if agree %}
             <input type="checkbox" name="agree" value="1" checked="checked" />
             {% else %}
@@ -280,18 +285,19 @@
             &nbsp;
             <input type="submit" value="{{ button_continue }}" class="nf-btn nf-btn-accent btn" />
           </div>
-        </div>
+        
         {% else %}
-        <div class="buttons">
-          <div class="pull-right">
+        
+          <div class="">
             <input type="submit" value="{{ button_continue }}" class="nf-btn nf-btn-accent btn" />
           </div>
-        </div>
+        
         {% endif %}
       </form>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
-</div>
+      {{ content_bottom }}
+    </div>
+  </div>
+</main>
 <script type="text/javascript"><!--
 // Sort the custom fields
 $('#account .form-group[data-sort]').detach().each(function() {

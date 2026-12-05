@@ -1,4 +1,4 @@
-<form class="form-horizontal">
+<form class="nf-form">
   <div class="nf-field form-group required">
     <label class="nf-label" for="input-shipping-firstname">{{ entry_firstname }}</label>
     
@@ -89,7 +89,7 @@
     <label class="nf-label">{{ custom_field.name }}</label>
     
       <div id="input-shipping-custom-field{{ custom_field.custom_field_id }}"> {% for custom_field_value in custom_field.custom_field_value %}
-        <div class="radio"> {% if address_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == address_custom_field[custom_field.custom_field_id] %}
+         {% if address_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == address_custom_field[custom_field.custom_field_id] %}
           <label>
             <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" checked="checked" />
             {{ custom_field_value.name }}</label>
@@ -97,7 +97,7 @@
           <label>
             <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" />
             {{ custom_field_value.name }}</label>
-          {% endif %} </div>
+          {% endif %} 
         {% endfor %} </div>
     
   </div>
@@ -108,7 +108,7 @@
     <label class="nf-label">{{ custom_field.name }}</label>
     
       <div id="input-shipping-custom-field{{ custom_field.custom_field_id }}"> {% for custom_field_value in custom_field.custom_field_value %}
-        <div class="checkbox"> {% if address_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id in address_custom_field[custom_field.custom_field_id] %}
+         {% if address_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id in address_custom_field[custom_field.custom_field_id] %}
           <label>
             <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" checked="checked" />
             {{ custom_field_value.name }}</label>
@@ -116,7 +116,7 @@
           <label>
             <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" />
             {{ custom_field_value.name }}</label>
-          {% endif %} </div>
+          {% endif %} 
         {% endfor %} </div>
     
   </div>
@@ -191,11 +191,11 @@
   
   {% endif %}
   {% endfor %}
-  <div class="buttons">
-    <div class="pull-right">
+  
+    <div class="">
       <input type="button" value="{{ button_continue }}" id="button-guest-shipping" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn" />
     </div>
-  </div>
+  
 </form>
 <script type="text/javascript"><!--
 // Sort the custom fields

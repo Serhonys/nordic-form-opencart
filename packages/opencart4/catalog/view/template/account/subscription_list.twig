@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-subscription" class="nf-shell nf-page">
+<div id="account-subscription" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -8,7 +8,7 @@
       {{ content_top }}
       <h1 class="nf-display">{{ heading_title }}</h1>
       {% if subscriptions %}
-        <div class="table-responsive">
+        
           <table class="nf-table">
             <thead>
               <tr>
@@ -33,7 +33,7 @@
               {% endfor %}
             </tbody>
           </table>
-        </div>
+        
         
           {{ pagination }}
           {{ results }}

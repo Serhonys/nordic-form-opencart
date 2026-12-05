@@ -1,5 +1,5 @@
 {{ header }}
-<div id="account-return" class="nf-shell nf-page">
+<div id="account-return" class="nf-aero">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
     <div id="content">
@@ -23,7 +23,7 @@
         </tbody>
       </table>
       <h3 class="nf-display">{{ text_product }}</h3>
-      <div class="table-responsive">
+      
         <table class="nf-table">
           <thead>
             <tr>
@@ -40,9 +40,9 @@
             </tr>
           </tbody>
         </table>
-      </div>
+      
       <h3 class="nf-display">{{ text_reason }}</h3>
-      <div class="table-responsive">
+      
         <table class="list table table-bordered table-hover">
           <thead>
             <tr>
@@ -59,9 +59,9 @@
             </tr>
           </tbody>
         </table>
-      </div>
+      
       {% if comment %}
-      <div class="table-responsive">
+      
         <table class="nf-table">
           <thead>
             <tr>
@@ -74,10 +74,10 @@
             </tr>
           </tbody>
         </table>
-      </div>
+      
       {% endif %}
       <h3 class="nf-display">{{ text_history }}</h3>
-      <div class="table-responsive">
+      
         <table class="nf-table">
           <thead>
             <tr>
@@ -104,10 +104,10 @@
             </tbody>
           
         </table>
-      </div>
-      <div class="buttons clearfix">
-        <div class="pull-right"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
-      </div>
+      
+      
+        <div class=""><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
+      
       {{ content_bottom }}</div>
     {{ column_right }}</div>
 </div>

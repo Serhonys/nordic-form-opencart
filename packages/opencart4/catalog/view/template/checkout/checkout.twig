@@ -8,7 +8,7 @@
       <h1 class="nf-display">{{ heading_title }}</h1>
       
         {% if register or payment_address or shipping_address %}
-          <div class="col-md-7 mb-3">
+          
             {% if register %}
               <div id="checkout-register">{{ register }}</div>
             {% endif %}
@@ -18,7 +18,7 @@
             {% if shipping_address %}
               <div id="checkout-shipping-address">{{ shipping_address }}</div>
             {% endif %}
-          </div>
+          
         {% endif %}
         <div class="col">
           {% if shipping_method %}
