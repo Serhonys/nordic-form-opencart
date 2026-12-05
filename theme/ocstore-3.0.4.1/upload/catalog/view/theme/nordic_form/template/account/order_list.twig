@@ -1,0 +1,28 @@
+{{ header }}
+<main id="account-order" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1></header>
+  <div id="content">{{ content_top }}
+    {% if orders %}
+    <div class="nf-lines">
+      {% for order in orders %}
+      <article class="nf-line">
+        <div class="nf-order-no"><span class="nf-aero-kicker">{{ column_order_id }}</span><b>#{{ order.order_id }}</b></div>
+        <div>
+          <p class="nf-line-name">{{ order.name }}</p>
+          <p class="nf-quiet">{{ order.status }} · {{ order.products }} · {{ order.date_added }}</p>
+        </div>
+        <div class="nf-line-sum">
+          <b>{{ order.total }}</b>
+          <a class="nf-buy-go" href="{{ order.view }}">{{ button_view }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="nf-index-pager">{{ pagination }}<span class="nf-aero-zoomnote">{{ results }}</span></div>
+    {% else %}<div class="nf-aero-card"><p>{{ text_empty }}</p></div>{% endif %}
+    <p><a class="nf-aero-pill" href="{{ continue }}">{{ button_continue }}</a></p>
+    {{ content_bottom }}{{ column_left }}{{ column_right }}
+  </div>
+</main>
+{{ footer }}

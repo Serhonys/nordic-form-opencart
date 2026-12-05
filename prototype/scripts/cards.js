@@ -40,8 +40,16 @@
               ${p.oldPrice ? `<span class="nf-price__old">${NFStore.formatMoney(p.oldPrice)}</span>` : ""}
             </div>
             <div class="nf-row">
-              <button type="button" class="nf-btn nf-btn--sm nf-btn--ghost" data-compare="${esc(p.id)}">Cmp</button>
-              <button type="button" class="nf-btn nf-btn--sm nf-btn--accent" data-quick-add="${esc(p.id)}" ${p.stock ? "" : "disabled"}>Add</button>
+              ${
+                NFStore.settings.catalogShowCompareOnCard === false
+                  ? ""
+                  : `<button type="button" class="nf-btn nf-btn--sm nf-btn--ghost" data-compare="${esc(p.id)}">Cmp</button>`
+              }
+              ${
+                NFStore.settings.catalogShowQuickAdd === false
+                  ? ""
+                  : `<button type="button" class="nf-btn nf-btn--sm nf-btn--accent" data-quick-add="${esc(p.id)}" ${p.stock ? "" : "disabled"}>Add</button>`
+              }
             </div>
           </div>
         </div>
@@ -52,7 +60,9 @@
       const node = typeof target === "string" ? document.querySelector(target) : target;
       if (!node) return;
       if (!products || !products.length) {
-        node.innerHTML = `<div class="nf-empty"><p class="nf-title">No products</p><p class="nf-lede">Try clearing filters.</p><a class="nf-btn nf-btn--accent" href="category.html">Browse catalog</a></div>`;
+        const title = (NFStore.settings && NFStore.settings.catalogEmptyTitle) || "No products";
+        const body = (NFStore.settings && NFStore.settings.catalogEmptyBody) || "Try clearing filters.";
+        node.innerHTML = `<div class="nf-empty"><p class="nf-title">${title}</p><p class="nf-lede">${body}</p><a class="nf-btn nf-btn--accent" href="category.html">Browse catalog</a></div>`;
         return;
       }
       node.innerHTML = products.map((p) => this.productCard(p, opts)).join("");

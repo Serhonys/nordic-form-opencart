@@ -1,0 +1,51 @@
+{{ header }}
+<main id="product-compare" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1></header>
+  <div id="content">
+    {{ content_top }}
+    {% if products %}
+    <div class="nf-spec-row">
+      {% for product in products %}
+      <article class="nf-spec-card">
+        {% if product.thumb %}<a href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}" /></a>{% endif %}
+        <div class="nf-spec-body">
+          <p class="nf-aero-kicker">{{ product.model }}</p>
+          <h2><a href="{{ product.href }}">{{ product.name }}</a></h2>
+          <div class="nf-aero-priceline">
+            {% if product.special %}<span class="nf-aero-price">{{ product.special }}</span><span class="nf-aero-old">{{ product.price }}</span>
+            {% else %}<span class="nf-aero-price">{{ product.price }}</span>{% endif %}
+          </div>
+          <dl class="nf-aero-spec">
+            <div><dt>{{ text_manufacturer }}</dt><dd>{{ product.manufacturer }}</dd></div>
+            <div><dt>{{ text_availability }}</dt><dd>{{ product.availability }}</dd></div>
+            <div><dt>{{ text_weight }}</dt><dd>{{ product.weight }}</dd></div>
+            <div><dt>{{ text_dimension }}</dt><dd>{{ product.length }} × {{ product.width }} × {{ product.height }}</dd></div>
+            {% if review_status %}<div><dt>{{ text_rating }}</dt><dd>{{ product.rating }} · {{ product.reviews }}</dd></div>{% endif %}
+          </dl>
+          {% for attribute_group in attribute_groups %}
+          <p class="nf-aero-kicker">{{ attribute_group.name }}</p>
+          <dl class="nf-aero-spec">
+            {% for key, attribute in attribute_group.attribute %}
+            <div><dt>{{ attribute.name }}</dt><dd>{{ product.attribute[key]|default('—') }}</dd></div>
+            {% endfor %}
+          </dl>
+          {% endfor %}
+          <p class="nf-aero-prose">{{ product.description }}</p>
+          <div class="nf-aero-companion-actions">
+            <button type="button" class="nf-buy-go" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum }}');">{{ button_cart }}</button>
+            <a class="nf-aero-heart" href="{{ product.remove }}">×</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="nf-aero-card"><p>{{ text_empty }}</p><a class="nf-buy-go" href="{{ continue }}">{{ button_continue }}</a></div>
+    {% endif %}
+    {{ content_bottom }}
+    {{ column_left }}{{ column_right }}
+  </div>
+</main>
+{{ footer }}

@@ -1,0 +1,60 @@
+{{ header }}
+<main id="information-contact" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1></header>
+  <div class="nf-aero-grid">
+    <section id="content">
+      {{ content_top }}
+      {% if image %}
+      <figure class="nf-aero-shot">
+        <img src="{{ image }}" alt="{{ store }}" />
+        <figcaption><span>{{ store }}</span><span class="nf-aero-zoomnote">{{ text_location }}</span></figcaption>
+      </figure>
+      {% endif %}
+      <dl class="nf-aero-spec">
+        <div><dt>{{ text_location }}</dt><dd>{{ address }}</dd></div>
+        <div><dt>{{ text_telephone }}</dt><dd>{{ telephone }}</dd></div>
+        {% if fax %}<div><dt>{{ text_fax }}</dt><dd>{{ fax }}</dd></div>{% endif %}
+        {% if open %}<div><dt>{{ text_open }}</dt><dd>{{ open }}</dd></div>{% endif %}
+        {% if comment %}<div><dt>{{ text_comment }}</dt><dd>{{ comment }}</dd></div>{% endif %}
+      </dl>
+      {% if geocode %}<p><a class="nf-aero-pill" href="https://maps.google.com/maps?q={{ geocode|url_encode }}&hl={{ geocode_hl }}&t=m&z=15" target="_blank" rel="noopener">{{ button_map }}</a></p>{% endif %}
+      {% if locations %}
+      <div class="nf-account-links">
+        {% for location in locations %}
+        <article id="collapse-location{{ location.location_id }}">
+          <small>{{ location.name }}</small>
+          {% if location.image %}<img src="{{ location.image }}" alt="{{ location.name }}" />{% endif %}
+          <p>{{ location.address }}</p>
+          <p class="nf-quiet">{{ location.telephone }} {% if location.open %}· {{ location.open }}{% endif %}</p>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+      {{ content_bottom }}
+    </section>
+    <form class="nf-aero-card" action="{{ action }}" method="post" enctype="multipart/form-data">
+      <p class="nf-aero-kicker">{{ text_contact }}</p>
+      <h2>{{ text_contact }}</h2>
+      <div class="nf-field form-group required">
+        <label class="nf-label" for="input-name">{{ entry_name }}</label>
+        <input type="text" name="name" value="{{ name }}" id="input-name" class="nf-input" />
+        {% if error_name %}<div class="text-danger">{{ error_name }}</div>{% endif %}
+      </div>
+      <div class="nf-field form-group required">
+        <label class="nf-label" for="input-email">{{ entry_email }}</label>
+        <input type="text" name="email" value="{{ email }}" id="input-email" class="nf-input" />
+        {% if error_email %}<div class="text-danger">{{ error_email }}</div>{% endif %}
+      </div>
+      <div class="nf-field form-group required">
+        <label class="nf-label" for="input-enquiry">{{ entry_enquiry }}</label>
+        <textarea name="enquiry" rows="8" id="input-enquiry" class="nf-input">{{ enquiry }}</textarea>
+        {% if error_enquiry %}<div class="text-danger">{{ error_enquiry }}</div>{% endif %}
+      </div>
+      {{ captcha }}
+      <input class="nf-buy-go" type="submit" value="{{ button_submit }}" />
+    </form>
+  </div>
+  {{ column_left }}{{ column_right }}
+</main>
+{{ footer }}

@@ -70,3 +70,21 @@ Copied unchanged to repo `references/`:
 | `PAGE_REGISTRY.md` | Route → controller → Twig |
 | `DATA_CONTRACTS.md` | View `$data` shapes |
 | `PLAN.md` / `PROGRESS.md` / `DECISIONS.md` | Process |
+
+## Stages 7–9 — Theme package (ocStore 3.0.4.1)
+
+Canonical installable theme: **`theme/ocstore-3.0.4.1/`** (also mirrored under `packages/opencart3/`).
+
+Integration plan: `docs/INTEGRATION_PLAN_STAGES7-9.md`.
+
+### Layers
+
+1. Design System (bundled CSS) → 2. Prototype reference → 3. Theme zip tree → 4. Independent Twig → 5. Catalog event (`nf` + cards) → 6. Core commerce JS contracts → 7. Admin `oc_setting` draft/publish → 8. Default Twig fallback.
+
+### Settings
+
+Published Architects document: `theme_nordic_form_config` (JSON). Draft: `theme_nordic_form_draft`. Flat `theme_nordic_form_*` keys remain for image sizes / toggles required by core.
+
+### Languages
+
+Theme chrome strings: `catalog/language/{en-gb,uk-ua,ru-ru,pl-pl}/extension/theme/nordic_form.php`.

@@ -207,25 +207,97 @@
                 {% endfor %}
               </div>
             </div>
-            <div style="padding:0 18px 18px"><button class="nf-save" type="submit">Сохранить</button></div>
+            <div style="padding:0 18px 18px"><button class="nf-save" type="submit">{{ button_save }}</button></div>
           </div>
           <aside class="nf-preview">
-            <div class="nf-preview-h">LIVE · ШАПКА</div>
+            <div class="nf-preview-h">LIVE · HEADER</div>
             <div id="nf-admin-preview"></div>
-            <div style="padding:12px 14px"><a href="{{ store_url }}" target="_blank">Открыть витрину</a></div>
+            <div style="padding:12px 14px"><a href="{{ store_url }}" target="_blank">{{ button_open_store }}</a></div>
           </aside>
         </div>
       </form>
+
+      <link rel="stylesheet" href="view/stylesheet/nordic_architects.css" />
+      <div id="nf-architects-studio">
+        <header class="nf-arch__top">
+          <div class="nf-arch__brand">
+            <div>
+              <div class="nf-arch__brand-title">{{ text_architects }}</div>
+              <div class="nf-arch__brand-sub">{{ text_architects_help }}</div>
+            </div>
+            <span class="nf-arch__badge">{{ text_server_authority_short }}</span>
+            <span class="nf-arch__dirty" id="nf-arch-dirty" hidden>{{ text_unsaved }}</span>
+            <span class="nf-arch__diff">Δ <span id="nf-arch-diff">0</span></span>
+          </div>
+          <div class="nf-arch__actions">
+            <a class="nf-arch__btn nf-arch__btn--quiet" href="{{ store_url }}" target="_blank" rel="noopener">{{ button_open_store }}</a>
+            <button type="button" class="nf-arch__btn" id="nf-arch-draft">{{ text_save_draft }}</button>
+            <button type="button" class="nf-arch__btn nf-arch__btn--publish" id="nf-arch-publish">{{ text_publish }}</button>
+          </div>
+        </header>
+        <div class="nf-arch__workspace">
+          <aside class="nf-arch__sidebar">
+            <div class="nf-arch__tabs">
+              <button type="button" class="nf-arch__tab is-on" data-nf-arch="global">Global</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="header">Header</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="product">Product</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="catalog">Catalog</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="footer">Footer</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="checkout">Checkout</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="json">JSON</button>
+            </div>
+            <div class="nf-arch__panel">
+              <div id="nf-arch-fields" class="nf-arch__fields"></div>
+              <label class="nf-arch__json-wrap" style="display:none" id="nf-arch-json-wrap">
+                <span style="display:block;margin-bottom:6px;font-size:12px;font-weight:600">Document JSON</span>
+                <textarea id="nf-arch-json" rows="18"></textarea>
+              </label>
+              <p class="nf-arch__status" id="nf-arch-status" style="margin-top:12px"></p>
+            </div>
+          </aside>
+          <section class="nf-arch__preview-wrap">
+            <div class="nf-arch__preview-bar">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <span class="nf-arch__preview-label">{{ text_live_preview }}</span>
+                <div class="nf-arch__vp">
+                  <button type="button" class="is-on" data-vp-btn="desktop">{{ text_vp_desktop }}</button>
+                  <button type="button" data-vp-btn="tablet">{{ text_vp_tablet }}</button>
+                  <button type="button" data-vp-btn="mobile">{{ text_vp_mobile }}</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <label class="nf-arch__preview-label" for="nf-arch-page-select">{{ text_preview_page }}</label>
+                <select id="nf-arch-page-select" class="nf-arch__page-select">
+                  {% for page in preview_pages %}
+                  <option value="{{ page.key }}">{{ page.label }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+            <div class="nf-arch__preview-stage">
+              <div class="nf-arch__frame-shell" id="nf-arch-frame-shell" data-vp="desktop">
+                <iframe id="nf-arch-preview-frame" title="Storefront preview"></iframe>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
   </div>
 </div>
+<script type="application/json" id="nf-draft-boot">{{ nf_draft_json|raw }}</script>
+<script type="application/json" id="nf-config-boot">{{ nf_config_json|raw }}</script>
+<script type="application/json" id="nf-arch-boot">{{ nf_arch_boot_json|raw }}</script>
 <script>
 (function () {
   document.querySelectorAll('#nf-settings .nf-tabs button').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('#nf-settings .nf-tabs button, #nf-settings .nf-pane').forEach(function (el) { el.classList.remove('is-on'); });
+      var tab = btn.getAttribute('data-nf-tab');
+      if (!tab) return;
+      document.querySelectorAll('#nf-settings .nf-sheet .nf-tabs button, #nf-settings .nf-pane').forEach(function (el) { el.classList.remove('is-on'); });
       btn.classList.add('is-on');
-      document.getElementById('nf-tab-' + btn.getAttribute('data-nf-tab')).classList.add('is-on');
+      var pane = document.getElementById('nf-tab-' + tab);
+      if (pane) pane.classList.add('is-on');
     });
   });
   function val(name) {
@@ -242,9 +314,9 @@
     var accent = val('theme_nordic_form_accent') || '#111';
     var brand = val('theme_nordic_form_brand') || 'NORDIC FORM';
     var capsule = val('theme_nordic_form_shell') === 'capsule';
-    host.innerHTML = (hidden ? '' : '<div style="padding:8px 14px;font-size:11px;display:flex;justify-content:space-between;background:' + (dark ? '#111' : '#fafafa') + ';color:' + (dark ? '#fff' : '#737373') + '"><span>Москва · Доставка</span><span>+7 · RUB</span></div>')
-      + '<div style="margin:' + (capsule ? '8px' : '0') + ';border:' + (capsule ? '1px solid #e5e5e5' : '0') + ';border-radius:' + (capsule ? '14px' : '0') + ';padding:12px;display:flex;gap:8px;align-items:center"><b style="letter-spacing:.14em;font-size:12px">' + brand.replace(/[<>]/g, '') + '</b><span style="background:' + accent + ';color:#fff;border-radius:10px;padding:6px 10px;font-size:11px">Каталог</span><span style="flex:1;border:1px solid #e5e5e5;border-radius:12px;height:32px"></span></div>'
-      + '<div style="padding:8px 14px;border-top:1px solid #eee;font-size:12px;color:#525252">Кресла · Диваны · Столы · Свет</div>';
+    host.innerHTML = (hidden ? '' : '<div style="padding:8px 14px;font-size:11px;display:flex;justify-content:space-between;background:' + (dark ? '#111' : '#fafafa') + ';color:' + (dark ? '#fff' : '#737373') + '"><span>City · Delivery</span><span>Phone · Locale</span></div>')
+      + '<div style="margin:' + (capsule ? '8px' : '0') + ';border:' + (capsule ? '1px solid #e5e5e5' : '0') + ';border-radius:' + (capsule ? '14px' : '0') + ';padding:12px;display:flex;gap:8px;align-items:center"><b style="letter-spacing:.14em;font-size:12px">' + brand.replace(/[<>]/g, '') + '</b><span style="background:' + accent + ';color:#fff;border-radius:10px;padding:6px 10px;font-size:11px">Catalog</span><span style="flex:1;border:1px solid #e5e5e5;border-radius:12px;height:32px"></span></div>'
+      + '<div style="padding:8px 14px;border-top:1px solid #eee;font-size:12px;color:#525252">Nav · Mega · Cart</div>';
   }
   document.querySelectorAll('#form-nordic .nf-live, #form-nordic input, #form-nordic select').forEach(function (el) {
     el.addEventListener('input', draw);
@@ -253,4 +325,6 @@
   draw();
 })();
 </script>
+<script src="view/javascript/nordic_architects.js"></script>
 {{ footer }}
+

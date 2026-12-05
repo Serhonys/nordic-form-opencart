@@ -1,0 +1,9 @@
+{% if languages|length > 1 %}
+<form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-language" class="nf-locale">
+  {% for language in languages %}
+  <button type="button" class="language-select nf-btn" name="{{ language.code }}" style="height:28px;padding:0 8px;{{ language.code == code ? 'background:#111;color:#fff;border-color:#111' : '' }}">{{ language.name }}</button>
+  {% endfor %}
+  <input type="hidden" name="code" value="" />
+  <input type="hidden" name="redirect" value="{{ redirect }}" />
+</form>
+{% endif %}

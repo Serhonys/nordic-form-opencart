@@ -1,0 +1,26 @@
+{{ header }}
+<main id="account-address" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+  {% if error_warning %}<div class="alert alert-danger">{{ error_warning }}</div>{% endif %}
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ text_address_book }}</h1></header>
+  <div id="content">{{ content_top }}
+    {% if addresses %}
+    <div class="nf-account-links">
+      {% for result in addresses %}
+      <article>
+        <small>#{{ result.address_id }}</small>
+        <p>{{ result.address }}</p>
+        <p class="nf-aero-companion-actions">
+          <a class="nf-buy-go" href="{{ result.update }}">{{ button_edit }}</a>
+          <a class="nf-aero-heart" href="{{ result.delete }}" onclick="return confirm('{{ text_confirm }}');">×</a>
+        </p>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}<div class="nf-aero-card"><p>{{ text_empty }}</p></div>{% endif %}
+    <p class="nf-aero-companion-actions"><a class="nf-buy-go" href="{{ add }}">{{ button_new_address|default(button_add|default(button_continue)) }}</a><a class="nf-aero-pill" href="{{ back }}">{{ button_back }}</a></p>
+    {{ content_bottom }}{{ column_left }}{{ column_right }}
+  </div>
+</main>
+{{ footer }}

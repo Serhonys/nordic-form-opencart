@@ -1,81 +1,147 @@
 {{ header }}
-<div id="checkout-checkout" class="nf-shell nf-page nf-checkout">
+{# NF checkout composition from prototype steps; keep #accordion / .panel-body / collapse-* for OC JS #}
+<main id="checkout-checkout" class="nf-shell nf-page nf-checkout">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   {% if error_warning %}
   <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
     <button type="button" class="close" data-dismiss="alert">&times;</button>
   </div>
   {% endif %}
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
-    <div id="content">{{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      <div class="panel-group" id="accordion">
-        <div class="panel panel-default">
-          <div class="panel-heading nf-step">
-            <h4 class="panel-title">{{ text_checkout_option }}</h4>
+  <div class="nf-page-head">
+    <h1>{{ heading_title }}</h1>
+  </div>
+  <div class="nf-catalog-layout nf-checkout-layout">
+    <div id="content">
+      {{ content_top }}
+      <div class="panel-group nf-checkout-steps" id="accordion">
+        <div class="panel panel-default nf-checkout-step" data-step="1">
+          <div class="panel-heading nf-step nf-checkout-step__head">
+            <h4 class="panel-title"><span class="nf-checkout-step__n" aria-hidden="true">1</span><span class="nf-checkout-step__label">{{ text_checkout_option }}</span></h4>
           </div>
-          <div class="panel-collapse collapse" id="collapse-checkout-option">
-            
+          <div class="panel-collapse collapse nf-checkout-step__body" id="collapse-checkout-option">
+            <div class="panel-body"></div>
           </div>
         </div>
         {% if not logged and account != 'guest' %}
-        <div class="panel panel-default">
-          <div class="panel-heading nf-step">
-            <h4 class="panel-title">{{ text_checkout_account }}</h4>
+        <div class="panel panel-default nf-checkout-step" data-step="2">
+          <div class="panel-heading nf-step nf-checkout-step__head">
+            <h4 class="panel-title"><span class="nf-checkout-step__n" aria-hidden="true">2</span><span class="nf-checkout-step__label">{{ text_checkout_account }}</span></h4>
           </div>
-          <div class="panel-collapse collapse" id="collapse-payment-address">
-            
+          <div class="panel-collapse collapse nf-checkout-step__body" id="collapse-payment-address">
+            <div class="panel-body"></div>
           </div>
         </div>
         {% else %}
-        <div class="panel panel-default">
-          <div class="panel-heading nf-step">
-            <h4 class="panel-title">{{ text_checkout_payment_address }}</h4>
+        <div class="panel panel-default nf-checkout-step" data-step="2">
+          <div class="panel-heading nf-step nf-checkout-step__head">
+            <h4 class="panel-title"><span class="nf-checkout-step__n" aria-hidden="true">2</span><span class="nf-checkout-step__label">{{ text_checkout_payment_address }}</span></h4>
           </div>
-          <div class="panel-collapse collapse" id="collapse-payment-address">
-            
+          <div class="panel-collapse collapse nf-checkout-step__body" id="collapse-payment-address">
+            <div class="panel-body"></div>
           </div>
         </div>
         {% endif %}
         {% if shipping_required %}
-        <div class="panel panel-default">
-          <div class="panel-heading nf-step">
-            <h4 class="panel-title">{{ text_checkout_shipping_address }}</h4>
+        <div class="panel panel-default nf-checkout-step" data-step="3">
+          <div class="panel-heading nf-step nf-checkout-step__head">
+            <h4 class="panel-title"><span class="nf-checkout-step__n" aria-hidden="true">3</span><span class="nf-checkout-step__label">{{ text_checkout_shipping_address }}</span></h4>
           </div>
-          <div class="panel-collapse collapse" id="collapse-shipping-address">
-            
+          <div class="panel-collapse collapse nf-checkout-step__body" id="collapse-shipping-address">
+            <div class="panel-body"></div>
           </div>
         </div>
-        <div class="panel panel-default">
-          <div class="panel-heading nf-step">
-            <h4 class="panel-title">{{ text_checkout_shipping_method }}</h4>
+        <div class="panel panel-default nf-checkout-step" data-step="4">
+          <div class="panel-heading nf-step nf-checkout-step__head">
+            <h4 class="panel-title"><span class="nf-checkout-step__n" aria-hidden="true">4</span><span class="nf-checkout-step__label">{{ text_checkout_shipping_method }}</span></h4>
           </div>
-          <div class="panel-collapse collapse" id="collapse-shipping-method">
-            
+          <div class="panel-collapse collapse nf-checkout-step__body" id="collapse-shipping-method">
+            <div class="panel-body"></div>
           </div>
         </div>
         {% endif %}
-        <div class="panel panel-default">
-          <div class="panel-heading nf-step">
-            <h4 class="panel-title">{{ text_checkout_payment_method }}</h4>
+        <div class="panel panel-default nf-checkout-step" data-step="{% if shipping_required %}5{% else %}3{% endif %}">
+          <div class="panel-heading nf-step nf-checkout-step__head">
+            <h4 class="panel-title"><span class="nf-checkout-step__n" aria-hidden="true">{% if shipping_required %}5{% else %}3{% endif %}</span><span class="nf-checkout-step__label">{{ text_checkout_payment_method }}</span></h4>
           </div>
-          <div class="panel-collapse collapse" id="collapse-payment-method">
-            
+          <div class="panel-collapse collapse nf-checkout-step__body" id="collapse-payment-method">
+            <div class="panel-body"></div>
           </div>
         </div>
-        <div class="panel panel-default">
-          <div class="panel-heading nf-step">
-            <h4 class="panel-title">{{ text_checkout_confirm }}</h4>
+        <div class="panel panel-default nf-checkout-step" data-step="{% if shipping_required %}6{% else %}4{% endif %}">
+          <div class="panel-heading nf-step nf-checkout-step__head">
+            <h4 class="panel-title"><span class="nf-checkout-step__n" aria-hidden="true">{% if shipping_required %}6{% else %}4{% endif %}</span><span class="nf-checkout-step__label">{{ text_checkout_confirm }}</span></h4>
           </div>
-          <div class="panel-collapse collapse" id="collapse-checkout-confirm">
-            
+          <div class="panel-collapse collapse nf-checkout-step__body" id="collapse-checkout-confirm">
+            <div class="panel-body"></div>
           </div>
         </div>
       </div>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
-</div>
+      {{ content_bottom }}
+    </div>
+    <aside class="nf-plane nf-checkout-aside" aria-label="{{ text_checkout_confirm }}">
+      {% if nf_checkout_summary is defined %}
+        {% if nf_checkout_summary.empty %}
+        <p class="nf-lede nf-checkout-aside__empty">{{ text_cart_empty }}</p>
+        {% else %}
+        <div class="nf-checkout-aside__lines">
+          {% for product in nf_checkout_summary.products %}
+          <article class="nf-checkout-aside__line">
+            {% if product.thumb %}<img src="{{ product.thumb }}" alt="" width="48" height="48" />{% endif %}
+            <div>
+              <a href="{{ product.href }}">{{ product.name }}</a>
+              <p class="nf-quiet">× {{ product.quantity }} · {{ product.price }}</p>
+            </div>
+            <b class="nf-mono">{{ product.total }}</b>
+          </article>
+          {% endfor %}
+          {% for total in nf_checkout_summary.totals %}
+          <p class="nf-checkout-aside__total"><span>{{ total.title }}</span><b class="nf-mono">{{ total.text }}</b></p>
+          {% endfor %}
+          <a class="nf-quiet" href="{{ nf_checkout_summary.cart }}">{{ text_cart_drawer|default('Cart') }}</a>
+        </div>
+        {% endif %}
+      {% endif %}
+      {{ column_left }}{{ column_right }}
+    </aside>
+  </div>
+</main>
 <script type="text/javascript"><!--
+/* Sync Stage 6 is-open card state with Bootstrap collapse (keep OC accordion contracts) */
+$('#accordion').on('show.bs.collapse', function(e) {
+	$(e.target).closest('.nf-checkout-step').addClass('is-open');
+}).on('hide.bs.collapse', function(e) {
+	$(e.target).closest('.nf-checkout-step').removeClass('is-open');
+});
+/* After OC AJAX rewrites panel titles, restore prototype "N · label" heads */
+function nfStripStepLabel(s) {
+	return String(s || '').replace(/^(Step|Крок|Шаг)\s*\d+\s*[:.\-–—]\s*/i, '').trim();
+}
+function nfCheckoutRetitle($step) {
+	var n = $step.attr('data-step') || '';
+	var $title = $step.find('> .panel-heading .panel-title');
+	if (!$title.length) return;
+	var $existing = $title.find('.nf-checkout-step__label');
+	var label = $existing.length ? $existing.first().text() : nfStripStepLabel($title.text());
+	label = nfStripStepLabel(label);
+	var collapseId = $step.find('> .panel-collapse').attr('id');
+	var hadLink = $title.find('a').length > 0;
+	var safe = $('<div>').text(label).html();
+	var inner = '<span class="nf-checkout-step__n" aria-hidden="true">' + n + '</span><span class="nf-checkout-step__label">' + safe + '</span>';
+	if (hadLink && collapseId) {
+		$title.html('<a href="#' + collapseId + '" data-toggle="collapse" data-parent="#accordion" class="accordion-toggle">' + inner + '</a>');
+	} else {
+		$title.html(inner);
+	}
+}
+function nfCheckoutRetitleAll() {
+	$('#accordion > .nf-checkout-step').each(function() { nfCheckoutRetitle($(this)); });
+}
+$(document).ajaxComplete(function() {
+	clearTimeout(window.__nfCoTitleT);
+	window.__nfCoTitleT = setTimeout(nfCheckoutRetitleAll, 0);
+});
+$(function() { nfCheckoutRetitleAll(); });
+
 $(document).on('change', 'input[name=\'account\']', function() {
 	if ($('#collapse-payment-address').parent().find('.panel-heading .panel-title > *').is('a')) {
 		if (this.value == 'register') {

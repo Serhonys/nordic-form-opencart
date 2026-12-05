@@ -5,13 +5,13 @@
     {% for category in categories %}
     <a href="{{ category.href }}">{{ category.name }}</a>
     {% endfor %}
-    {% if nf.show_sale|default(1) %}<a class="is-sale" href="{{ nf.special }}">Архив %</a>{% endif %}
+    {% if nf.show_sale|default(1) %}<a class="is-sale" href="{{ nf.special }}">{{ text_archive|default('Archive %') }}</a>{% endif %}
   </div>
 </nav>
 {% else %}
 <nav id="menu" class="nf-hidden" aria-hidden="true"></nav>
 {% endif %}
-<div id="nf-mega" class="nf-mega" data-variant="{{ nf.mega|default('06') }}">
+<div id="nf-mega" class="nf-mega" data-variant="{{ nf.mega|default('06') }}" hidden>
   <div class="nf-mega-in">
     <div class="nf-mega-head"><span>КАТАЛОГ · {{ nf.mega|default('06') }}</span><button type="button" data-nf-close-mega class="nf-x">×</button></div>
     {% set mega = nf.mega|default('06') %}
@@ -60,7 +60,7 @@
     <a href="{{ category.href }}"><span>{{ category.name }}</span><span>→</span></a>
     {% if category.children %}{% for child in category.children %}<a href="{{ child.href }}" style="padding-left:28px"><span>{{ child.name }}</span></a>{% endfor %}{% endif %}
     {% endfor %}
-    {% if nf.show_sale|default(1) %}<a href="{{ nf.special }}" style="color:#DC2626">Архив %</a>{% endif %}
+    {% if nf.show_sale|default(1) %}<a href="{{ nf.special }}" style="color:#DC2626">{{ text_archive|default('Archive %') }}</a>{% endif %}
     <div style="padding:16px" class="nf-mono">{{ nf.city }} · {{ nf.phone }}</div>
   </div>
 </div>

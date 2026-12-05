@@ -2,43 +2,39 @@
 
 ## 2026-12-05 (Europe/Warsaw)
 
-### Done — Stage 1–3
+### Done — Stage 1–6
 
-- ocStore 3.0.4.1 research; prototype audits; design system tokens/components/docs.
-- Accent **D6** unified palette.
+Research, design system, HTML store, Stage 5 contracts, Stage 6 visual baseline **LOCKED**.
 
-### Done — Stage 4 HTML store (~22:45 Europe/Warsaw)
-
-Independent multi-page store under `prototype/` (no Twig, no server settings persistence).
-
-### Done — Stage 6 visual baseline (~23:00 Europe/Warsaw)
-
-Playwright audit across 1920→320; critical overflow / blank-card / overlay / cookie fixes applied.
+### Done — Stages 7–9 (PR #7, PRE-RELEASE)
 
 | Deliverable | Path |
 |---|---|
-| Audit report (user-facing) | `/cursor/stores/bc-0f10f417-48fa-4521-97eb-c07f23618729/docs/VISUAL_AUDIT_STAGE6.md` |
-| Screenshots | `/agent/repos/nordic-form-opencart/screenshots/stage6/` |
-| Key media | `/cursor/stores/bc-0f10f417-48fa-4521-97eb-c07f23618729/media/stage6/` |
-| Audit runner | `/agent/repos/nordic-form-opencart/screenshots/stage6/audit.mjs` |
+| Theme | `theme/ocstore-3.0.4.1/` |
+| Zip | `dist/nordic_form.ocmod.zip` |
+| PR | https://github.com/Serhonys/nordic-form-opencart/pull/7 |
 
-**Visual baseline: LOCKED** for HTML store → Twig parity target. No Twig started.
+#### Latest (~22:30 Europe/Warsaw)
 
-### Serve locally
+- Merged **PR #8 tip** (TR-03/04/06/07) into #7.
+- **TR-05:** checkout aside empty/filled summary; step cards/`nf-radio`; COD/free_checkout NF confirm twigs; residual Bootstrap accordion + other payment modules documented as blocking full Stage 6 PASS.
+- **Installer UI:** admin Marketplace upload of `nordic_form.ocmod.zip` PASS.
+- **Order smoke:** guest COD → `checkout/success`, `oc_order` #1. Mail engine `mail` — delivery not verified.
+- **Still PRE-RELEASE — not 1.0.0.**
 
-```bash
-cd /agent/repos/nordic-form-opencart
-python3 -m http.server 8765 --bind 127.0.0.1
-# http://127.0.0.1:8765/prototype/pages/home.html
-```
+#### Still blocks 1.0.0
 
-### Shipped
+1. TR-05 full Stage 6 screenshot gate  
+2. Architects Stage 5 control-surface parity  
+3. Core pl/ru language packs  
+4. Mail delivery proof  
+5. Broader payment-module visual QA  
 
-- Stage 1: https://github.com/Serhonys/nordic-form-opencart/pull/1
-- Stage 3: https://github.com/Serhonys/nordic-form-opencart/pull/2
-- Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3
-- Stage 6: https://github.com/Serhonys/nordic-form-opencart/pull/6 (`cursor/visual-audit-stage6-5f07` → Stage 4)
+### Shipped PRs
+
+- #1–#6 prior stages  
+- #7 Stages 7–9 PRE-RELEASE (stacked #8 tip merged in)  
 
 ### Next
 
-- Stage 5: Twig theme + `oc_setting` persistence — match locked Stage 6 baseline.
+Either accept PRE-RELEASE with TR-05 residual documented, or theme remaining payment modules + decide accordion contract tradeoffs for a claimed TR-05 PASS.

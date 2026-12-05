@@ -1,0 +1,12 @@
+{% if reviews %}
+{% for review in reviews %}
+<article class="nf-panel" style="margin-bottom:10px">
+  <div style="display:flex;justify-content:space-between;font-size:12px"><strong>{{ review.author }}</strong><span class="nf-mono" style="color:#737373">{{ review.date_added }}</span></div>
+  <div style="color:#525252;margin:6px 0">{{ review.text }}</div>
+  <div class="nf-mono" style="font-size:12px">{% for i in 1..5 %}{% if review.rating < i %}☆{% else %}★{% endif %}{% endfor %}</div>
+</article>
+{% endfor %}
+<div class="nf-toolbar"><div>{{ pagination }}</div><div>{{ results }}</div></div>
+{% else %}
+<p>{{ text_no_reviews }}</p>
+{% endif %}

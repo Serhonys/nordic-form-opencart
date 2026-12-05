@@ -1,0 +1,1 @@
+<div class="nf-grid" style="margin-bottom:16px">{% for banner in banners %}<a class="nf-card" href="{{ banner.link }}"><span class="nf-card-media">{% if banner.image %}<img src="{{ banner.image }}" alt="{{ banner.title }}" />{% endif %}</span><span class="nf-card-body">{{ banner.title }}</span></a>{% endfor %}</div>

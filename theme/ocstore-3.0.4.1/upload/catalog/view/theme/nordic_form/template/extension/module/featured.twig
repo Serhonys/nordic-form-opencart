@@ -1,0 +1,11 @@
+<section class="nf-section">
+  <div class="nf-section__head">
+    <h2>{{ heading_title|default(text_featured) }}</h2>
+    <a href="{{ nf.home|default('index.php?route=common/home') }}">{{ text_shop|default('Shop') }}</a>
+  </div>
+  <div class="nf-product-grid">
+    {% for product in products %}
+    {{ product.nf_card|default('') }}
+    {% endfor %}
+  </div>
+</section>

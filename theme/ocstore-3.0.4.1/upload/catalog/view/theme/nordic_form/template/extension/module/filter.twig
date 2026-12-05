@@ -1,0 +1,25 @@
+<div class="nf-filters__group">
+  <h3 class="nf-filters__title">{{ heading_title }}</h3>
+  {% for filter_group in filter_groups %}
+  <div class="nf-filters__group" style="padding-top:8px">
+    <h3 class="nf-filters__title">{{ filter_group.name }}</h3>
+    <div class="nf-stack-sm" id="filter-group{{ filter_group.filter_group_id }}">
+      {% for filter in filter_group.filter %}
+      <label class="nf-check">
+        <input type="checkbox" name="filter[]" value="{{ filter.filter_id }}" {% if filter.filter_id in filter_category %}checked="checked"{% endif %} />
+        <span class="nf-check__box"></span>
+        <span>{{ filter.name }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <button type="button" id="button-filter" class="nf-btn nf-btn--accent" style="margin-top:12px;width:100%">{{ button_filter }}</button>
+</div>
+<script>
+$('#button-filter').on('click', function() {
+  var filter = [];
+  $('input[name^=\'filter\']:checked').each(function() { filter.push(this.value); });
+  location = '{{ action }}&filter=' + filter.join(',');
+});
+</script>

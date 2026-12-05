@@ -1,0 +1,45 @@
+{{ header }}
+<main id="account-recurring" class="nf-aero">
+  <nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <header class="nf-index-head">
+    <p class="nf-aero-kicker">NORDIC FORM</p>
+    <h1>{{ heading_title }}</h1>
+  </header>
+  <div class="nf-index {{ column_left ? '' : 'is-wide' }}">
+    <div id="content">
+      {{ content_top }}
+      
+<div class="nf-aero-facts">
+  <article><b>{{ text_order_recurring_id }}</b><strong>#{{ order_recurring_id }}</strong><p>{{ text_date_added }} {{ date_added }} · {{ status }}</p></article>
+  <article><b>{{ text_order_id }}</b><strong><a href="{{ order }}">#{{ order_id }}</a></strong><p>{{ text_payment_method }} {{ payment_method }}</p></article>
+  <article><b>{{ text_product }}</b><strong><a href="{{ product }}">{{ product_name }}</a></strong><p>{{ text_quantity }} {{ product_quantity }}</p></article>
+</div>
+<div class="nf-aero-card">
+  <p class="nf-aero-kicker">{{ text_description }}</p>
+  <p>{{ recurring_description }}</p>
+  <p class="nf-quiet">{{ text_reference }} {{ reference }}</p>
+</div>
+<h2>{{ text_transaction }}</h2>
+<div class="nf-lines">
+  {% if transactions %}
+    {% for transaction in transactions %}
+    <article class="nf-line is-meta">
+      <div><b>{{ transaction.type }}</b><p class="nf-quiet">{{ transaction.date_added }}</p></div>
+      <div class="nf-line-sum"><b>{{ transaction.amount }}</b></div>
+    </article>
+    {% endfor %}
+  {% else %}
+    <p class="nf-quiet">{{ text_no_results }}</p>
+  {% endif %}
+</div>
+{{ recurring }}
+
+      {{ content_bottom }}
+    </div>
+    {% if column_left or column_right %}
+    <aside class="nf-index-side"><div class="nf-aero-card">{{ column_left }}{{ column_right }}</div></aside>
+    {% endif %}
+  </div>
+</main>
+
+{{ footer }}

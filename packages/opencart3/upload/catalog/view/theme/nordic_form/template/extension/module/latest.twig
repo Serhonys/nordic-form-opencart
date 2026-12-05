@@ -1,29 +1,8 @@
-<section class="nf-aero-companions">
-  <p class="nf-aero-kicker">NORDIC FORM</p>
-  <h2>{{ heading_title }}</h2>
-  <div class="nf-aero-companion-grid">
-    {% for product in products %}
-    <article class="nf-aero-companion">
-  <a class="nf-aero-shotlink" href="{{ product.href }}">
-    {% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" />{% else %}<span class="nf-aero-ph"></span>{% endif %}
-    {% if product.special %}<span class="nf-aero-off nf-aero-off-abs">%</span>{% endif %}
-    <span class="nf-aero-cap"><span>{{ "%02d"|format(loop.index) }} / {{ product.name }}</span><span>↗</span></span>
-  </a>
-  <div class="nf-aero-companion-body">
-    {% if product.description %}<p>{{ product.description }}</p>{% endif %}
-    {% if product.price %}
-    <div class="nf-aero-priceline">
-      {% if product.special %}<span class="nf-aero-price">{{ product.special }}</span><span class="nf-aero-old">{{ product.price }}</span>
-      {% else %}<span class="nf-aero-price">{{ product.price }}</span>{% endif %}
-    </div>
-    {% endif %}
-    <div class="nf-aero-companion-actions">
-      <button type="button" class="nf-buy-go" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum|default(1) }}');">{{ button_cart }}</button>
-      <button type="button" class="nf-aero-heart" title="{{ button_wishlist }}" onclick="wishlist.add('{{ product.product_id }}');">♡</button>
-      <button type="button" class="nf-aero-heart" title="{{ button_compare }}" onclick="compare.add('{{ product.product_id }}');">⇄</button>
-    </div>
+<section class="nf-section">
+  <div class="nf-section__head">
+    <h2>{{ heading_title|default(text_new) }}</h2>
   </div>
-</article>
-    {% endfor %}
+  <div class="nf-product-grid">
+    {% for product in products %}{{ product.nf_card|default('') }}{% endfor %}
   </div>
 </section>

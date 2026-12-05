@@ -1,0 +1,67 @@
+{% if categories %}
+{% if nf.nav_bar|default('bottom') != 'hidden' %}
+<nav id="menu" class="nf-nav" aria-label="{{ text_category }}">
+  <div class="nf-nav-in">
+    {% for category in categories %}
+    <a href="{{ category.href }}">{{ category.name }}</a>
+    {% endfor %}
+    {% if nf.show_sale|default(1) %}<a class="is-sale" href="{{ nf.special }}">{{ text_archive|default('Archive %') }}</a>{% endif %}
+  </div>
+</nav>
+{% else %}
+<nav id="menu" class="nf-hidden" aria-hidden="true"></nav>
+{% endif %}
+<div id="nf-mega" class="nf-mega" data-variant="{{ nf.mega|default('06') }}" hidden>
+  <div class="nf-mega-in">
+    <div class="nf-mega-head"><span>КАТАЛОГ · {{ nf.mega|default('06') }}</span><button type="button" data-nf-close-mega class="nf-x">×</button></div>
+    {% set mega = nf.mega|default('06') %}
+    {% if mega == '01' %}
+      <div>{% for category in categories %}<a class="nf-mitem" href="{{ category.href }}"><span>{{ category.name }}</span></a>{% endfor %}</div>
+    {% elseif mega == '02' %}
+      <div class="nf-cols">
+        <div>{% for category in categories|slice(0, (categories|length / 2)|round(0, 'ceil')) %}<a class="nf-mitem" href="{{ category.href }}">{{ category.name }}</a>{% endfor %}</div>
+        <div>{% for category in categories|slice((categories|length / 2)|round(0, 'ceil')) %}<a class="nf-mitem" href="{{ category.href }}">{{ category.name }}</a>{% endfor %}</div>
+      </div>
+    {% elseif mega == '03' or mega == '04' %}
+      <div class="nf-pills">{% for category in categories %}<a href="{{ category.href }}">{{ category.name }}</a>{% endfor %}</div>
+    {% elseif mega == '05' %}
+      <div class="nf-cols">
+        <div>{% for category in categories %}<button type="button" class="nf-btn" data-room="{{ loop.index }}" style="width:100%;margin-bottom:6px;justify-content:space-between">{{ category.name }}</button>{% endfor %}</div>
+        <div>{% for category in categories %}<div data-room-pane="{{ loop.index }}" style="{{ loop.first ? '' : 'display:none' }}">{% if category.children %}{% for child in category.children %}<a class="nf-mitem" href="{{ child.href }}">{{ child.name }}</a>{% endfor %}{% else %}<a class="nf-mitem" href="{{ category.href }}">{{ text_all }} {{ category.name }}</a>{% endif %}</div>{% endfor %}</div>
+      </div>
+    {% elseif mega == '07' %}
+      <div class="nf-pills" style="margin-bottom:8px">{% for category in categories %}<button type="button" data-room="{{ loop.index }}" class="{{ loop.first ? 'is-on' : '' }}">{{ category.name }}</button>{% endfor %}</div>
+      {% for category in categories %}
+      <div data-room-pane="{{ loop.index }}" class="nf-cols nf-cols-4" style="{{ loop.first ? '' : 'display:none' }}">
+        {% if category.children %}{% for child in category.children %}<a class="nf-mitem" href="{{ child.href }}">{{ child.name }}</a>{% endfor %}{% else %}<a class="nf-mitem" href="{{ category.href }}">{{ text_all }} {{ category.name }}</a>{% endif %}
+      </div>
+      {% endfor %}
+    {% elseif mega == '08' %}
+      <div class="nf-alpha nf-pills">{% for letter in ['*','А','Б','В','Г','Д','Е','Ж','З','И','К','Л','М','Н','О','П','Р','С','Т','У','Ф','Х','Ц','Ч','Ш','Э','Ю','Я','A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'] %}<button type="button" data-nf-alpha="{{ letter }}" class="{{ letter == '*' ? 'is-on' : '' }}">{{ letter == '*' ? 'Все' : letter }}</button>{% endfor %}</div>
+      <div>{% for category in categories %}<a class="nf-mitem" data-alpha-row="{{ category.name|slice(0,1)|upper }}" href="{{ category.href }}"><span>{{ category.name }}</span></a>{% endfor %}</div>
+    {% else %}
+      <div class="nf-cols nf-cols-4">
+        {% for category in categories %}
+        <div>
+          <div class="nf-col-title"><a href="{{ category.href }}">{{ category.name }}</a></div>
+          {% if category.children %}{% for child in category.children %}<a class="nf-mitem" href="{{ child.href }}">{{ child.name }}</a>{% endfor %}{% endif %}
+          <a class="nf-mitem" href="{{ category.href }}"><span>{{ text_all }} {{ category.name }}</span></a>
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+<div id="nf-mob" class="nf-drawer">
+  <div class="nf-mobnav">
+    <div class="nf-drawer-h"><span>{{ nf.brand|default(text_category) }}</span><button type="button" class="nf-x" data-nf-mob-close>×</button></div>
+    <div style="padding:12px"><div class="nf-search" style="display:block;max-width:none"><div class="nf-search-field"><input type="text" placeholder="{{ text_category }}" onkeydown="if(event.key==='Enter'){location='index.php?route=product/search&search='+encodeURIComponent(this.value);}" /></div></div></div>
+    {% for category in categories %}
+    <a href="{{ category.href }}"><span>{{ category.name }}</span><span>→</span></a>
+    {% if category.children %}{% for child in category.children %}<a href="{{ child.href }}" style="padding-left:28px"><span>{{ child.name }}</span></a>{% endfor %}{% endif %}
+    {% endfor %}
+    {% if nf.show_sale|default(1) %}<a href="{{ nf.special }}" style="color:#DC2626">{{ text_archive|default('Archive %') }}</a>{% endif %}
+    <div style="padding:16px" class="nf-mono">{{ nf.city }} · {{ nf.phone }}</div>
+  </div>
+</div>
+{% endif %}

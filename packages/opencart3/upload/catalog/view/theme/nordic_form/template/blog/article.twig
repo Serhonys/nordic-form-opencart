@@ -1,0 +1,84 @@
+{{ header }}
+<main id="blog-article" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-layout {{ column_left or column_right ? 'has-side' : '' }}">
+    {{ column_left }}
+    <div id="content">
+      {{ content_top }}
+      <article class="nf-doc">
+        <header class="nf-section__head" style="flex-direction:column;align-items:flex-start;gap:8px">
+          <h1>{{ heading_title }}</h1>
+          {% if review_status %}
+          <p class="nf-muted">
+            {% for i in 1..5 %}{% if rating < i %}☆{% else %}★{% endif %}{% endfor %}
+            <a href="#review">{{ reviews }}</a>
+          </p>
+          {% endif %}
+        </header>
+        {% if thumb %}
+        <figure class="nf-aero-shot nf-aero-wide" style="margin-bottom:1.5rem">
+          <a href="{{ popup }}"><img src="{{ thumb }}" alt="{{ heading_title }}" /></a>
+        </figure>
+        {% endif %}
+        {% if images %}
+        <div class="nf-row-wrap" style="gap:8px;margin-bottom:1.5rem">
+          {% for image in images %}
+          <a href="{{ image.popup }}"><img src="{{ image.thumb }}" alt="{{ heading_title }}" style="width:96px;height:72px;object-fit:cover;border-radius:8px" /></a>
+          {% endfor %}
+        </div>
+        {% endif %}
+        <div class="nf-lede" id="tab-description">{{ description }}</div>
+        {% if download_status and downloads %}
+        <div class="nf-section" style="margin-top:1.5rem">
+          {% for download in downloads %}<p><a class="nf-btn nf-btn--ghost nf-btn--sm" href="{{ download.href }}">{{ download.name }} {{ download.size }}</a></p>{% endfor %}
+        </div>
+        {% endif %}
+        {% if review_status %}
+        <section id="review" class="nf-section" style="margin-top:2rem">
+          <div class="nf-section__head"><h2>{{ text_write }}</h2></div>
+          <div id="review">{{ text_no_reviews }}</div>
+          <form class="nf-form" style="margin-top:1rem;display:flex;flex-direction:column;gap:10px;max-width:36rem">
+            <input type="text" name="name" value="{{ customer_name }}" class="nf-input" placeholder="{{ entry_name }}" />
+            <textarea name="text" rows="5" class="nf-input" placeholder="{{ entry_review }}"></textarea>
+            <div class="nf-row">{% for i in 1..5 %}<label><input type="radio" name="rating" value="{{ i }}" /> {{ i }}</label>{% endfor %}</div>
+            {{ captcha }}
+            <button type="button" id="button-review" class="nf-btn nf-btn--accent">{{ button_continue }}</button>
+          </form>
+        </section>
+        {% endif %}
+      </article>
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</main>
+{{ footer }}
+<script type="text/javascript"><!--
+$('#review').delegate('.pagination a', 'click', function(e) {
+  e.preventDefault();
+  $('#review').fadeOut('slow');
+  $('#review').load(this.href);
+  $('#review').fadeIn('slow');
+});
+$('#review').load('index.php?route=blog/article/review&article_id={{ article_id }}');
+$('#button-review').on('click', function() {
+  $.ajax({
+    url: 'index.php?route=blog/article/write&article_id={{ article_id }}',
+    type: 'post',
+    dataType: 'json',
+    data: $("#content input[type='text'], #content textarea, #content input[type='radio']:checked"),
+    success: function(json) {
+      $('.alert-dismissible').remove();
+      if (json['error']) {
+        $('#content').prepend('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + '</div>');
+      }
+      if (json['success']) {
+        $('#content').prepend('<div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> ' + json['success'] + '</div>');
+        $('input[name=\'name\']').val('');
+        $('textarea[name=\'text\']').val('');
+        $('input[name=\'rating\']:checked').prop('checked', false);
+      }
+    }
+  });
+});
+//--></script>

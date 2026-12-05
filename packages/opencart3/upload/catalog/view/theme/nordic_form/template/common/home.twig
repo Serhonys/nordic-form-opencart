@@ -1,29 +1,70 @@
 {{ header }}
-<main id="common-home" class="nf-aero">
-  <div class="nf-home-stage">
-    <figure class="nf-aero-shot nf-aero-hero">
-      <div class="nf-home-photo" style="background-image:url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1400&q=80')"></div>
-      <figcaption><span>01 / {{ nf.tagline|default('Архитектурная мебель') }}</span><span>↗</span></figcaption>
-    </figure>
-    <div class="nf-home-copy">
-      <div>
-        <p class="nf-aero-kicker">Japandi · {{ nf.city|default('Москва') }}</p>
-        <h1>{{ nf.brand|default(name) }}</h1>
-        <p class="nf-aero-lead">{{ nf.tagline|default('Архитектурная мебель и предметный дизайн') }}</p>
+<main id="common-home" class="nf-home">
+  <div class="nf-hero">
+    <div class="nf-hero__inner">
+      <div class="nf-brand">{{ nf.brand|default(name) }}</div>
+      <h1>{{ heading_title|default(text_hero_fallback) }}</h1>
+      <p>{{ nf.tagline|default(text_hero_lede) }}</p>
+      <div class="nf-row-wrap">
+        <a class="nf-btn nf-btn--accent nf-btn--pill" href="{{ nf.special|default(home) }}" style="background:#fff;color:#111;border-color:#fff">{{ text_shop }}</a>
+        <a class="nf-btn nf-btn--ghost nf-btn--pill" href="{{ nf_home_links.categories|default(nf.home|default(home)) }}" style="border-color:rgba(255,255,255,.5);color:#fff;background:transparent">{{ text_catalog }}</a>
       </div>
-      <div class="nf-aero-facts">
-        <article><b>FSC</b><strong>Массив</strong><p>Сертифицированное дерево</p></article>
-        <article><b>0%</b><strong>Рассрочка</strong><p>Без скрытой наценки</p></article>
-        <article><b>14</b><strong>Дней</strong><p>Возврат в товарном виде</p></article>
-      </div>
-      <a class="nf-buy-go" href="{{ nf.special|default(home) }}">Смотреть коллекцию</a>
     </div>
   </div>
-  <div id="content" class="nf-index is-wide">
+  <div class="nf-shell" id="content">
+    {% if nf_banners %}
+    <section class="nf-section">
+      <div class="nf-banner-row">
+        {% for banner in nf_banners %}
+        <a class="nf-banner{% if banner.dark %} nf-banner--dark{% endif %}" href="{{ banner.href }}">
+          <h3>{{ banner.title }}</h3>
+          {% if banner.meta %}<span class="nf-mono" style="font-size:11px">{{ banner.meta }}</span>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if nf_home_categories %}
+    <section class="nf-section">
+      <div class="nf-section__head">
+        <h2>{{ text_categories }}</h2>
+        <a href="{{ nf_home_links.categories|default('#') }}">{{ text_all }}</a>
+      </div>
+      <div class="nf-cat-tiles">
+        {% for cat in nf_home_categories %}
+        <a class="nf-cat-tile" href="{{ cat.href }}"><div class="nf-cat-tile__media"></div><span>{{ cat.name }}</span></a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
     {{ column_left }}
     {{ content_top }}
     {{ content_bottom }}
     {{ column_right }}
+
+    {% if nf_manufacturers %}
+    <section class="nf-section">
+      <div class="nf-section__head">
+        <h2>{{ text_manufacturers }}</h2>
+        <a href="{{ nf_home_links.manufacturers|default('#') }}">{{ text_brands_all }}</a>
+      </div>
+      <div class="nf-man-row">
+        {% for man in nf_manufacturers %}
+        <a href="{{ man.href }}">{{ man.name }}</a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if nf_usps %}
+    <section class="nf-usp-row">
+      {% for usp in nf_usps %}
+      <div class="nf-usp"><h3>{{ usp.title }}</h3><p>{{ usp.text }}</p></div>
+      {% endfor %}
+    </section>
+    {% endif %}
   </div>
 </main>
 {{ footer }}

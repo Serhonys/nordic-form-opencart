@@ -1,0 +1,562 @@
+{{ header }}
+<main id="product-product" class="nf-aero">
+  <div class="nf-aero-top">
+    <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+    <div class="nf-aero-utils">
+      <button type="button" class="nf-aero-pill" onclick="wishlist.add('{{ product_id }}');">♡ {{ button_wishlist }}</button>
+      <button type="button" class="nf-aero-pill" onclick="compare.add('{{ product_id }}');">{{ button_compare }}</button>
+    </div>
+  </div>
+  {{ content_top }}
+  <div class="nf-aero-grid">
+    <section class="nf-aero-stage">
+      <div class="nf-aero-filters">
+        <div class="nf-aero-filterset">
+          <button type="button" class="is-on" data-nf-filter="all">{{ text_all_photos }} ({{ (thumb ? 1 : 0) + images|length }})</button>
+          <button type="button" data-nf-filter="studio">{{ text_studio }}</button>
+          <button type="button" data-nf-filter="detail">{{ text_detail }}</button>
+          <button type="button" data-nf-filter="interior">{{ text_interior }}</button>
+        </div>
+        <span class="nf-aero-zoomnote">{{ text_zoom_note }}</span>
+      </div>
+      <div class="thumbnails nf-aero-gallery">
+        {% if thumb %}
+        <figure class="nf-aero-shot nf-aero-hero" data-cat="studio">
+          <a href="{{ popup }}">
+            <img src="{{ popup }}" alt="{{ heading_title }}" />
+            <span class="nf-aero-badge"><i id="nf-swatch-dot"></i><b id="nf-fabric-badge">{{ heading_title }}</b></span>
+          </a>
+          <figcaption><span>01 / {{ heading_title }}</span><span>↗</span></figcaption>
+        </figure>
+        {% endif %}
+        {% if images|length > 1 %}
+        <div class="nf-aero-pair">
+          {% for image in images|slice(0, 2) %}
+          {% set cat = loop.index == 1 ? 'detail' : 'interior' %}
+          <figure class="nf-aero-shot" data-cat="{{ cat }}">
+            <a href="{{ image.popup }}"><img src="{{ image.popup }}" alt="{{ heading_title }}" /></a>
+            <figcaption><span>0{{ loop.index + 1 }} / {{ heading_title }}</span><span>↗</span></figcaption>
+          </figure>
+          {% endfor %}
+        </div>
+        {% for image in images|slice(2) %}
+        {% set cat = loop.index is odd ? 'interior' : 'detail' %}
+        <figure class="nf-aero-shot nf-aero-wide" data-cat="{{ cat }}">
+          <a href="{{ image.popup }}"><img src="{{ image.popup }}" alt="{{ heading_title }}" /></a>
+          <figcaption><span>0{{ loop.index + 3 }} / {{ heading_title }}</span><span>↗</span></figcaption>
+        </figure>
+        {% endfor %}
+        {% elseif images|length == 1 %}
+        {% for image in images %}
+        <figure class="nf-aero-shot nf-aero-wide" data-cat="interior">
+          <a href="{{ image.popup }}"><img src="{{ image.popup }}" alt="" /></a>
+          <figcaption><span>02 / {{ heading_title }}</span><span>↗</span></figcaption>
+        </figure>
+        {% endfor %}
+        {% endif %}
+      </div>
+
+      <section class="nf-aero-tabs">
+        <div class="nf-aero-tabbar">
+          <button type="button" class="is-on" data-nf-tab="desc">{{ text_tab_desc|default('Description & concept') }}</button>
+          <button type="button" data-nf-tab="spec">{{ text_tab_spec|default('Specifications') }}</button>
+          <button type="button" data-nf-tab="plan">{{ text_tab_plan|default('Blueprint 1:1') }}</button>
+          {% if review_status %}<button type="button" data-nf-tab="rev">{{ text_tab_rev|default('Reviews') }}</button>{% endif %}
+          <button type="button" data-nf-tab="ship">{{ text_tab_ship }}</button>
+        </div>
+        <div class="nf-aero-pane" data-nf-pane="desc">
+          <div class="nf-aero-prose">{{ description }}</div>
+          <div class="nf-aero-facts">
+            <article><b>{{ text_fact_1_kicker }}</b><strong>{{ text_fact_1_title }}</strong><p>{{ text_fact_1_text }}</p></article>
+            <article><b>{{ text_fact_2_kicker }}</b><strong>{{ text_fact_2_title }}</strong><p>{{ text_fact_2_text }}</p></article>
+            <article><b>{{ text_fact_3_kicker }}</b><strong>{{ text_fact_3_title }}</strong><p>{{ text_fact_3_text }}</p></article>
+          </div>
+        </div>
+        <div class="nf-aero-pane" data-nf-pane="spec" hidden>
+          {% if attribute_groups %}
+          <dl class="nf-aero-spec">
+            {% for attribute_group in attribute_groups %}{% for attribute in attribute_group.attribute %}
+            <div><dt>{{ attribute.name }}</dt><dd>{{ attribute.text }}</dd></div>
+            {% endfor %}{% endfor %}
+          </dl>
+          {% else %}<p class="nf-aero-lead">{{ text_spec_empty|default('Specifications appear when they are filled in on the product.') }}</p>{% endif %}
+        </div>
+        <div class="nf-aero-pane" data-nf-pane="plan" hidden>
+          <div class="nf-aero-planhead"><b>{{ text_plan_head }}</b><span>{{ text_unit_cm }}</span></div>
+          <div class="nf-aero-plan">
+            <svg viewBox="0 0 420 220" class="nf-aero-svg">
+              <path d="M55 45 L78 135 L175 135" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M66 90 L165 108" stroke="#737373" stroke-dasharray="3 3"/>
+              <line x1="82" y1="135" x2="66" y2="178" stroke-width="2"/>
+              <line x1="162" y1="135" x2="178" y2="178" stroke-width="2"/>
+              <line x1="34" y1="45" x2="34" y2="178" stroke="#DC2626"/>
+              <text x="6" y="115" fill="#DC2626" stroke="none">{{ text_unit_cm }}</text>
+              <line x1="66" y1="195" x2="178" y2="195" stroke="#DC2626"/>
+              <text x="100" y="212" fill="#DC2626" stroke="none">{{ text_dim_depth }}</text>
+              <rect x="245" y="55" width="125" height="80" rx="12" stroke-width="2"/>
+              <line x1="245" y1="195" x2="370" y2="195" stroke="#DC2626"/>
+              <text x="285" y="212" fill="#DC2626" stroke="none">{{ text_dim_width }}</text>
+            </svg>
+            {% if attribute_groups %}
+            <div class="nf-aero-dims">
+              {% for attribute_group in attribute_groups %}{% for attribute in attribute_group.attribute %}{% if loop.index <= 3 and loop.parent.loop.first %}
+              <div><small>{{ attribute.name }}</small><b>{{ attribute.text }}</b></div>
+              {% endif %}{% endfor %}{% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% if review_status %}
+        <div class="nf-aero-pane" data-nf-pane="rev" hidden>
+          <div id="review"></div>
+          {% if review_guest %}
+          <form id="form-review" class="nf-review">
+            <h2>{{ text_write }}</h2>
+            <label class="nf-label" for="input-name">{{ entry_name }}</label>
+            <input class="nf-input" type="text" name="name" value="{{ customer_name }}" id="input-name" />
+            <label class="nf-label" for="input-review">{{ entry_review }}</label>
+            <textarea class="nf-input" name="text" rows="4" id="input-review"></textarea>
+            <div class="nf-rating form-group"><span>{{ entry_rating }}</span> {{ entry_bad }}
+              <input type="radio" name="rating" value="1" /><input type="radio" name="rating" value="2" /><input type="radio" name="rating" value="3" /><input type="radio" name="rating" value="4" /><input type="radio" name="rating" value="5" />
+              {{ entry_good }}
+            </div>
+            {{ captcha }}
+            <button type="button" id="button-review" data-loading-text="{{ text_loading }}" class="nf-buy-go btn">{{ button_continue }}</button>
+          </form>
+          {% else %}<p>{{ text_login }}</p>{% endif %}
+        </div>
+        {% endif %}
+        <div class="nf-aero-pane" data-nf-pane="ship" hidden>
+          <div class="nf-aero-shipnote">{{ text_ship_threshold }}</div>
+          <p>{{ text_ship_body }}</p>
+          <p>{{ text_return_body }}</p>
+        </div>
+      </section>
+    </section>
+
+    <aside class="nf-aero-buy">
+      <div class="nf-aero-card">
+        <div class="nf-aero-meta">
+          <span class="nf-aero-sku">SKU · {{ model }}</span>
+          <span class="nf-stock-pill"><i></i>{{ stock }} · {{ text_ships_today }}</span>
+        </div>
+        <h1>{{ heading_title }}</h1>
+        <p class="nf-aero-lead">{{ description|striptags|replace({"\n":" "})|slice(0, 160) }}</p>
+        {% if price %}
+        <div class="nf-aero-pricebox">
+          <div class="nf-aero-priceline">
+            {% if special %}
+            <span class="nf-aero-price">{{ special }}</span>
+            <span class="nf-aero-old">{{ price }}</span>
+            {% else %}<span class="nf-aero-price">{{ price }}</span>{% endif %}
+          </div>
+          {% if nf.installment|default(1) %}<div class="nf-aero-strip"><span>{{ text_installment }}</span><b>{{ text_installment_parts }}</b></div>{% endif %}
+          {% if nf.urgency|default(0) %}<div class="nf-aero-limit"><span></span>{{ text_urgency }}</div>{% endif %}
+        </div>
+        {% endif %}
+        <div id="product">
+          {% set choice_opts = [] %}
+          {% set field_opts = [] %}
+          {% set check_opts = [] %}
+          {% for option in options %}
+            {% if option.type == 'radio' or option.type == 'select' %}{% set choice_opts = choice_opts|merge([option]) %}{% endif %}
+            {% if option.type == 'text' or option.type == 'textarea' or option.type == 'file' or option.type == 'date' or option.type == 'datetime' or option.type == 'time' %}{% set field_opts = field_opts|merge([option]) %}{% endif %}
+            {% if option.type == 'checkbox' %}{% set check_opts = check_opts|merge([option]) %}{% endif %}
+          {% endfor %}
+          {% for option in choice_opts %}
+          {% set img_hits = [] %}
+          {% for ov in option.product_option_value %}
+            {% if ov.image %}{% set img_hits = img_hits|merge(['1']) %}{% endif %}
+          {% endfor %}
+          {% set use_swatch = (option.type == 'radio' and img_hits|length > 0) %}
+          {% set use_pills = (not use_swatch) and (option.type == 'radio' or (option.type == 'select' and option.product_option_value|length <= 8)) %}
+          <div class="nf-options form-group{% if option.required %} required{% endif %}">
+            <div class="nf-options__head">
+              <h3 class="nf-options__title">{{ loop.index }}. {{ option.name }}</h3>
+              {% if use_swatch or use_pills %}
+              <span class="nf-options__value">{{ text_option_selected }} <strong data-nf-opt-label="{{ option.product_option_id }}"></strong></span>
+              {% endif %}
+            </div>
+            {% if use_swatch %}
+            <div class="nf-swatches" id="input-option{{ option.product_option_id }}">
+              {% for option_value in option.product_option_value %}
+              <label class="nf-swatch" title="{{ option_value.name }}{% if option_value.price %} · {{ option_value.price_prefix }}{{ option_value.price }}{% endif %}">
+                <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" data-nf-opt-name="{{ option_value.name }}" />
+                {% if option_value.image %}<img src="{{ option_value.image }}" alt="{{ option_value.name }}" />{% else %}<span></span>{% endif %}
+              </label>
+              {% endfor %}
+            </div>
+            {% elseif use_pills %}
+            <div class="nf-option-grid nf-option-grid--2" id="input-option{{ option.product_option_id }}">
+              {% for option_value in option.product_option_value %}
+              <label class="nf-option">
+                <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" data-nf-opt-name="{{ option_value.name }}" />
+                <span class="nf-option__name">{{ option_value.name }}</span>
+                <span class="nf-option__meta">{% if option_value.price %}{{ option_value.price_prefix }}{{ option_value.price }}{% else %}{{ text_option_base }}{% endif %}</span>
+              </label>
+              {% endfor %}
+            </div>
+            {% else %}
+            <select name="option[{{ option.product_option_id }}]" id="input-option{{ option.product_option_id }}" class="nf-input">
+              <option value="">{{ text_select }}</option>
+              {% for option_value in option.product_option_value %}
+              <option value="{{ option_value.product_option_value_id }}">{{ option_value.name }}{% if option_value.price %} ({{ option_value.price_prefix }}{{ option_value.price }}){% endif %}</option>
+              {% endfor %}
+            </select>
+            {% endif %}
+          </div>
+          {% endfor %}
+          {% for option in field_opts %}
+          <div class="nf-field form-group{% if option.required %} required{% endif %}">
+            <label class="nf-field__label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+            {% if option.type == 'text' %}<input class="nf-input" type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option{{ option.product_option_id }}" />{% endif %}
+            {% if option.type == 'textarea' %}<textarea class="nf-input" name="option[{{ option.product_option_id }}]" rows="3" id="input-option{{ option.product_option_id }}">{{ option.value }}</textarea>{% endif %}
+            {% if option.type == 'file' %}
+            <button type="button" id="button-upload{{ option.product_option_id }}" data-loading-text="{{ text_loading }}" class="nf-aero-pill">{{ button_upload }}</button>
+            <input type="hidden" name="option[{{ option.product_option_id }}]" id="input-option{{ option.product_option_id }}" value="" />
+            {% endif %}
+            {% if option.type == 'date' or option.type == 'datetime' or option.type == 'time' %}
+            <input class="nf-input {{ option.type }}" type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option{{ option.product_option_id }}" />
+            {% endif %}
+          </div>
+          {% endfor %}
+          {% if check_opts %}
+          <div class="nf-accordion" data-nf-acc-wrap>
+            <div class="nf-accordion__item">
+              <button type="button" class="nf-accordion__trigger" data-nf-acc aria-expanded="false">{{ choice_opts|length + 1 }}. {{ text_option_extras }} <span class="nf-accordion__icon">+</span></button>
+              <div class="nf-accordion__panel" hidden>
+                {% for option in check_opts %}
+                <div class="nf-options form-group{% if option.required %} required{% endif %}">
+                  <div class="nf-options__head"><h3 class="nf-options__title">{{ option.name }}</h3></div>
+                  <div class="nf-extra-list" id="input-option{{ option.product_option_id }}">
+                    {% for option_value in option.product_option_value %}
+                    <div class="nf-extra">
+                      <label class="nf-check">
+                        <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" />
+                        <span class="nf-check__box"></span>
+                        <span>{{ option_value.name }}</span>
+                      </label>
+                      <span class="nf-option__meta">{% if option_value.price %}{{ option_value.price_prefix }}{{ option_value.price }}{% endif %}</span>
+                    </div>
+                    {% endfor %}
+                  </div>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+          {% endif %}
+          {% if attribute_groups %}
+          <div class="nf-aero-blueprint">
+            <svg viewBox="0 0 120 80" class="nf-aero-minisvg"><path d="M24 16 L36 50 L88 50" stroke-width="2"/><line x1="38" y1="50" x2="30" y2="68"/><line x1="80" y1="50" x2="88" y2="68"/><line x1="14" y1="16" x2="14" y2="68" stroke="#DC2626"/><line x1="30" y1="74" x2="88" y2="74" stroke="#DC2626"/></svg>
+            <div class="nf-aero-dims">
+              {% for attribute_group in attribute_groups %}{% for attribute in attribute_group.attribute %}{% if loop.index <= 3 and loop.parent.loop.first %}
+              <div><small>{{ attribute.name }}</small><b>{{ attribute.text }}</b></div>
+              {% endif %}{% endfor %}{% endfor %}
+            </div>
+          </div>
+          {% endif %}
+          <div class="nf-aero-ship"><span>{{ text_free_ship }}</span><b>100%</b><i></i></div>
+          {% if recurrings %}
+          <div class="nf-aero-opt form-group required">
+            <select class="nf-input" name="recurring_id"><option value="">{{ text_select }}</option>{% for recurring in recurrings %}<option value="{{ recurring.recurring_id }}">{{ recurring.name }}</option>{% endfor %}</select>
+            <div id="recurring-description"></div>
+          </div>
+          {% endif %}
+          <div class="nf-aero-actions">
+            <div class="nf-qty">
+              <button type="button" data-nf-qty="-1">−</button>
+              <input type="text" name="quantity" value="{{ minimum }}" id="input-quantity" />
+              <button type="button" data-nf-qty="1">+</button>
+            </div>
+            <button type="button" id="button-cart" data-loading-text="{{ text_loading }}" class="nf-buy-go btn">{{ button_cart }}{% if special %} · {{ special }}{% elseif price %} · {{ price }}{% endif %}</button>
+            <button type="button" class="nf-aero-heart" onclick="wishlist.add('{{ product_id }}');" aria-label="{{ button_wishlist }}">♡</button>
+          </div>
+          <input type="hidden" name="product_id" value="{{ product_id }}" />
+          {% if nf.oneclick|default(1) %}<button type="button" class="nf-aero-one" id="oneClickBtn" data-nf-oneclick="{{ product_id }}">{{ text_oneclick }}</button>{% endif %}
+        </div>
+      </div>
+    </aside>
+  </div>
+  {% if products %}
+  <section class="nf-aero-companions">
+    <p class="nf-aero-kicker">{{ text_kit }}</p>
+    <h2>{{ text_add_interior }}</h2>
+    <div class="nf-aero-companion-grid">
+      {% for product in products %}
+      <article class="nf-aero-companion">
+        <a href="{{ product.href }}">{% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" />{% endif %}</a>
+        <b>{{ product.name }}</b>
+        {% if product.price %}<span>{% if product.special %}{{ product.special }}{% else %}{{ product.price }}{% endif %}</span>{% endif %}
+        <button type="button" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum|default(1) }}');">+ {{ button_cart }}</button>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {{ content_bottom }}
+</main>
+<script>
+document.querySelectorAll('[data-nf-filter]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var v = btn.getAttribute('data-nf-filter');
+    document.querySelectorAll('[data-nf-filter]').forEach(function (b) { b.classList.toggle('is-on', b === btn); });
+    document.querySelectorAll('[data-cat]').forEach(function (fig) { fig.hidden = v !== 'all' && fig.getAttribute('data-cat') !== v; });
+  });
+});
+document.querySelectorAll('[data-nf-acc]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var item = btn.closest('.nf-accordion__item');
+    var body = btn.nextElementSibling;
+    var open = body.hasAttribute('hidden');
+    if (open) {
+      body.removeAttribute('hidden');
+      if (item) item.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      body.setAttribute('hidden', '');
+      if (item) item.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+(function () {
+  function syncLabel(inp) {
+    if (!inp) return;
+    var name = inp.getAttribute('data-nf-opt-name') || '';
+    var wrap = inp.closest('.nf-options');
+    if (wrap) {
+      var label = wrap.querySelector('[data-nf-opt-label]');
+      if (label) label.textContent = name;
+    }
+    var group = inp.closest('.nf-swatches, .nf-option-grid');
+    if (group) {
+      group.querySelectorAll('.nf-swatch, .nf-option').forEach(function (el) {
+        var on = el.contains(inp) && inp.checked;
+        el.classList.toggle('is-active', on);
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  }
+  var badge = document.getElementById('nf-fabric-badge');
+  var firstGroup = document.querySelector('#product .nf-options');
+  document.querySelectorAll('#product .nf-swatch input, #product .nf-option input').forEach(function (inp, idx) {
+    inp.addEventListener('change', function () {
+      syncLabel(inp);
+      if (badge && firstGroup && inp.closest('.nf-options') === firstGroup) {
+        badge.textContent = inp.getAttribute('data-nf-opt-name') || badge.textContent;
+      }
+    });
+    if (idx === 0 && !document.querySelector('#product .nf-swatch input:checked, #product .nf-option input:checked')) {
+      /* leave unselected — server validates required options */
+    }
+    if (inp.checked) syncLabel(inp);
+  });
+  var firstName = document.querySelector('#product .nf-swatch input, #product .nf-option input');
+  if (firstName && badge) badge.textContent = firstName.getAttribute('data-nf-opt-name') || badge.textContent;
+})();
+</script>
+<script type="text/javascript"><!--
+$('select[name=\'recurring_id\'], input[name="quantity"]').change(function(){
+	$.ajax({
+		url: 'index.php?route=product/product/getRecurringDescription',
+		type: 'post',
+		data: $('input[name=\'product_id\'], input[name=\'quantity\'], select[name=\'recurring_id\']'),
+		dataType: 'json',
+		beforeSend: function() {
+			$('#recurring-description').html('');
+		},
+		success: function(json) {
+			$('.alert-dismissible, .text-danger').remove();
+
+			if (json['success']) {
+				$('#recurring-description').html(json['success']);
+			}
+		}
+	});
+});
+//--></script> 
+<script type="text/javascript"><!--
+$(document).on('click', '[data-nf-qty]', function () {
+	var input = $(this).siblings('input');
+	var next = Math.max(1, (parseInt(input.val(), 10) || 1) + parseInt($(this).attr('data-nf-qty'), 10));
+	input.val(next);
+});
+$('#button-cart').on('click', function() {
+	$.ajax({
+		url: 'index.php?route=checkout/cart/add',
+		type: 'post',
+		data: $('#product input[type=\'text\'], #product input[type=\'hidden\'], #product input[type=\'radio\']:checked, #product input[type=\'checkbox\']:checked, #product select, #product textarea'),
+		dataType: 'json',
+		beforeSend: function() {
+			$('#button-cart').button('loading');
+		},
+		complete: function() {
+			$('#button-cart').button('reset');
+		},
+		success: function(json) {
+			$('.alert-dismissible, .text-danger').remove();
+			$('.form-group').removeClass('has-error');
+
+			if (json['error']) {
+				if (json['error']['option']) {
+					for (i in json['error']['option']) {
+						var element = $('#input-option' + i.replace('_', '-'));
+
+						if (element.parent().hasClass('input-group')) {
+							element.parent().after('<div class="text-danger">' + json['error']['option'][i] + '</div>');
+						} else {
+							element.after('<div class="text-danger">' + json['error']['option'][i] + '</div>');
+						}
+					}
+				}
+
+				if (json['error']['recurring']) {
+					$('select[name=\'recurring_id\']').after('<div class="text-danger">' + json['error']['recurring'] + '</div>');
+				}
+
+				// Highlight any found errors
+				$('.text-danger').parent().addClass('has-error');
+			}
+
+			if (json['success']) {
+				($('.nf-crumbs').length ? $('.nf-crumbs') : $('.breadcrumb')).after('<div class="alert alert-success alert-dismissible">' + json['success'] + '<button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+
+				$('#cart > button').html('<span id="cart-total"><i class="fa fa-shopping-cart"></i> ' + json['total'] + '</span>');
+
+				$('html, body').animate({ scrollTop: 0 }, 'slow');
+
+				$('#cart > ul').load('index.php?route=common/cart/info ul li');
+			}
+		},
+        error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+	});
+});
+//--></script> 
+<script type="text/javascript"><!--
+$('.date').datetimepicker({
+	language: '{{ datepicker }}',
+	pickTime: false
+});
+
+$('.datetime').datetimepicker({
+	language: '{{ datepicker }}',
+	pickDate: true,
+	pickTime: true
+});
+
+$('.time').datetimepicker({
+	language: '{{ datepicker }}',
+	pickDate: false
+});
+
+$('button[id^=\'button-upload\']').on('click', function() {
+	var node = this;
+
+	$('#form-upload').remove();
+
+	$('body').prepend('<form enctype="multipart/form-data" id="form-upload" style="display: none;"><input type="file" name="file" /></form>');
+
+	$('#form-upload input[name=\'file\']').trigger('click');
+
+	if (typeof timer != 'undefined') {
+    	clearInterval(timer);
+	}
+
+	timer = setInterval(function() {
+		if ($('#form-upload input[name=\'file\']').val() != '') {
+			clearInterval(timer);
+
+			$.ajax({
+				url: 'index.php?route=tool/upload',
+				type: 'post',
+				dataType: 'json',
+				data: new FormData($('#form-upload')[0]),
+				cache: false,
+				contentType: false,
+				processData: false,
+				beforeSend: function() {
+					$(node).button('loading');
+				},
+				complete: function() {
+					$(node).button('reset');
+				},
+				success: function(json) {
+					$('.text-danger').remove();
+
+					if (json['error']) {
+						$(node).parent().find('input').after('<div class="text-danger">' + json['error'] + '</div>');
+					}
+
+					if (json['success']) {
+						alert(json['success']);
+
+						$(node).parent().find('input').val(json['code']);
+					}
+				},
+				error: function(xhr, ajaxOptions, thrownError) {
+					alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+				}
+			});
+		}
+	}, 500);
+});
+//--></script> 
+<script type="text/javascript"><!--
+$('#review').delegate('.pagination a', 'click', function(e) {
+    e.preventDefault();
+
+    $('#review').fadeOut('slow');
+
+    $('#review').load(this.href);
+
+    $('#review').fadeIn('slow');
+});
+
+$('#review').load('index.php?route=product/product/review&product_id={{ product_id }}');
+
+$('#button-review').on('click', function() {
+	$.ajax({
+		url: 'index.php?route=product/product/write&product_id={{ product_id }}',
+		type: 'post',
+		dataType: 'json',
+		data: $("#form-review").serialize(),
+		beforeSend: function() {
+			$('#button-review').button('loading');
+		},
+		complete: function() {
+			$('#button-review').button('reset');
+		},
+		success: function(json) {
+			$('.alert-dismissible').remove();
+
+			if (json['error']) {
+				$('#review').after('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + '</div>');
+			}
+
+			if (json['success']) {
+				$('#review').after('<div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> ' + json['success'] + '</div>');
+
+				$('input[name=\'name\']').val('');
+				$('textarea[name=\'text\']').val('');
+				$('input[name=\'rating\']:checked').prop('checked', false);
+			}
+		}
+	});
+});
+
+$(document).ready(function() {
+	$('.thumbnails').magnificPopup({
+		type:'image',
+		delegate: 'a',
+		gallery: {
+			enabled: true
+		}
+	});
+});
+//--></script>
+{{ footer }}
+ 
+

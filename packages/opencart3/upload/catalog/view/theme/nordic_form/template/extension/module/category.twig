@@ -1,11 +1,13 @@
-<nav class="nf-side-nav" aria-label="{{ heading_title }}">
-  <p class="nf-aero-kicker">{{ heading_title }}</p>
-  {% for category in categories %}
-  <a class="{{ category.category_id == category_id ? 'is-on' : '' }}" href="{{ category.href }}">{{ category.name }}</a>
-  {% if category.children and category.category_id == category_id %}
-    {% for child in category.children %}
-    <a class="is-child {{ child.category_id == child_id ? 'is-on' : '' }}" href="{{ child.href }}">{{ child.name }}</a>
+<div class="nf-filters__group">
+  <h3 class="nf-filters__title">{{ heading_title }}</h3>
+  <div class="nf-stack-sm">
+    {% for category in categories %}
+    <a class="{{ category.category_id == category_id ? 'is-on' : '' }}" href="{{ category.href }}">{{ category.name }}</a>
+    {% if category.children and category.category_id == category_id %}
+      {% for child in category.children %}
+      <a class="is-child {{ child.category_id == child_id ? 'is-on' : '' }}" href="{{ child.href }}" style="padding-left:12px">{{ child.name }}</a>
+      {% endfor %}
+    {% endif %}
     {% endfor %}
-  {% endif %}
-  {% endfor %}
-</nav>
+  </div>
+</div>

@@ -1,0 +1,63 @@
+{{ header }}
+<main id="account-order" class="nf-aero">
+  <nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <header class="nf-index-head">
+    <p class="nf-aero-kicker">NORDIC FORM</p>
+    <h1>{{ heading_title }}</h1>
+  </header>
+  <div class="nf-index {{ column_left ? '' : 'is-wide' }}">
+    <div id="content">
+      {{ content_top }}
+      
+{% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+{% if error_warning %}<div class="alert alert-danger">{{ error_warning }}</div>{% endif %}
+<div class="nf-aero-facts">
+  <article><b>{{ text_order_id }}</b><strong>#{{ order_id }}</strong><p>{{ text_date_added }} {{ date_added }}{% if invoice_no %} · {{ text_invoice_no }} {{ invoice_no }}{% endif %}</p></article>
+  <article><b>{{ text_payment_method }}</b><strong>{{ payment_method }}</strong>{% if shipping_method %}<p>{{ text_shipping_method }} {{ shipping_method }}</p>{% endif %}</article>
+  <article><b>{{ text_payment_address }}</b><p>{{ payment_address }}</p>{% if shipping_address %}<p>{{ text_shipping_address }} {{ shipping_address }}</p>{% endif %}</article>
+</div>
+<div class="nf-lines">
+  {% for product in products %}
+  <article class="nf-line is-meta">
+    <div>
+      <b>{{ product.name }}</b>
+      {% for option in product.option %}<p class="nf-quiet">{{ option.name }} · {{ option.value }}</p>{% endfor %}
+      <p class="nf-quiet">{{ product.model }} · × {{ product.quantity }} · {{ product.price }}</p>
+    </div>
+    <div class="nf-line-sum">
+      <b>{{ product.total }}</b>
+      {% if product.reorder %}<a class="nf-pill" href="{{ product.reorder }}">{{ button_reorder }}</a>{% endif %}
+      <a class="nf-pill" href="{{ product.return }}">{{ button_return }}</a>
+    </div>
+  </article>
+  {% endfor %}
+  {% for voucher in vouchers %}
+  <article class="nf-line is-meta">
+    <div><b>{{ voucher.description }}</b></div>
+    <div class="nf-line-sum"><b>{{ voucher.amount }}</b></div>
+  </article>
+  {% endfor %}
+  {% for total in totals %}<p class="nf-total"><span>{{ total.title }}</span><b>{{ total.text }}</b></p>{% endfor %}
+</div>
+{% if comment %}<div class="nf-aero-card"><p class="nf-aero-kicker">{{ text_comment }}</p><p>{{ comment }}</p></div>{% endif %}
+{% if histories %}
+<h2>{{ text_history }}</h2>
+<div class="nf-lines">
+  {% for history in histories %}
+  <article class="nf-line is-meta">
+    <div><b>{{ history.status }}</b><p class="nf-quiet">{{ history.date_added }}</p><p>{{ history.comment }}</p></div>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+<p><a class="nf-pill" href="{{ continue }}">{{ button_continue }}</a></p>
+
+      {{ content_bottom }}
+    </div>
+    {% if column_left or column_right %}
+    <aside class="nf-index-side"><div class="nf-aero-card">{{ column_left }}{{ column_right }}</div></aside>
+    {% endif %}
+  </div>
+</main>
+
+{{ footer }}

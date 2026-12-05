@@ -33,53 +33,53 @@
         {% if affiliate %}<a href="{{ affiliate }}">{{ text_affiliate }}</a>{% endif %}
       </div>
     </div>
-    <div class="nf-copy"><span>{{ powered }}</span><span class="nf-mono">NORDIC FORM</span></div>
+    <div class="nf-copy"><span>{{ powered }}</span><span class="nf-mono">{{ nf.brand|default('NORDIC FORM') }}</span></div>
   </div>
 </footer>
 {% if nf.tabbar|default(1) %}
-<nav class="nf-tabbar" aria-label="Мобильная навигация">
-  <a href="{{ home }}"><span>⌂</span>Главная</a>
-  <button type="button" data-nf-mob><span>▦</span>Каталог</button>
-  <button type="button" data-nf-search-toggle><span>⌕</span>Поиск</button>
-  <a href="{{ wishlist }}"><span>♡</span>Избранное</a>
-  <button type="button" data-nf-tab-cart><span>◻</span>Корзина</button>
+<nav class="nf-tabbar" aria-label="{{ text_mobile_nav }}">
+  <a href="{{ home }}"><span>⌂</span>{{ text_home_nav }}</a>
+  <button type="button" data-nf-mob><span>▦</span>{{ text_catalog }}</button>
+  <button type="button" data-nf-search-toggle><span>⌕</span>{{ text_search }}</button>
+  <a href="{{ wishlist }}"><span>♡</span>{{ text_wishlist_short }}</a>
+  <button type="button" data-nf-tab-cart><span>◻</span>{{ text_cart_drawer }}</button>
 </nav>
 {% endif %}
-<div id="nf-cart-drawer" class="nf-drawer" role="dialog" aria-label="Корзина">
+<div id="nf-cart-drawer" class="nf-drawer" role="dialog" aria-label="{{ text_cart_drawer }}">
   <div class="nf-drawer-panel">
-    <div class="nf-drawer-h"><span>Корзина</span><button type="button" class="nf-x" data-nf-close>×</button></div>
-    {% if nf.freeship|default(1) %}<div class="nf-note" style="margin:12px 16px">Бесплатная доставка от порога магазина</div>{% endif %}
+    <div class="nf-drawer-h"><span>{{ text_cart_drawer }}</span><button type="button" class="nf-x" data-nf-close>×</button></div>
+    {% if nf.freeship|default(1) %}<div class="nf-note" style="margin:12px 16px">{{ text_free_ship_note }}</div>{% endif %}
     <div id="nf-cart-drawer-body" style="overflow:auto;flex:1;padding:8px 16px"></div>
-    <div style="padding:16px;border-top:1px solid var(--nf-line)"><a class="nf-btn nf-btn-accent nf-btn-block" href="index.php?route=checkout/checkout" style="display:flex;align-items:center;justify-content:center">Оформить заказ</a></div>
+    <div style="padding:16px;border-top:1px solid var(--nf-line)"><a class="nf-btn nf-btn-accent nf-btn-block" href="index.php?route=checkout/checkout" style="display:flex;align-items:center;justify-content:center">{{ text_checkout_go }}</a></div>
   </div>
 </div>
 <div id="nf-oneclick" class="nf-modal">
   <div class="nf-modal-panel">
-    <div class="nf-modal-h"><span>Купить в 1 клик</span><button type="button" class="nf-x" data-nf-close>×</button></div>
+    <div class="nf-modal-h"><span>{{ text_oneclick }}</span><button type="button" class="nf-x" data-nf-close>×</button></div>
     <form id="nf-oneclick-form" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-      <input class="nf-input" name="name" placeholder="Имя" />
-      <input class="nf-input" name="phone" required placeholder="+7 (___) ___-__-__" />
-      <button class="nf-btn nf-btn-accent nf-btn-block" type="submit">Подтвердить</button>
+      <input class="nf-input" name="name" placeholder="{{ text_oneclick_name }}" />
+      <input class="nf-input" name="phone" required placeholder="{{ text_oneclick_phone }}" />
+      <button class="nf-btn nf-btn-accent nf-btn-block" type="submit">{{ text_oneclick_submit }}</button>
     </form>
   </div>
 </div>
 <div id="nf-callback" class="nf-modal">
   <div class="nf-modal-panel">
-    <div class="nf-modal-h"><span>Обратный звонок</span><button type="button" class="nf-x" data-nf-close>×</button></div>
+    <div class="nf-modal-h"><span>{{ text_callback }}</span><button type="button" class="nf-x" data-nf-close>×</button></div>
     <form id="nf-callback-form" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
-      <input class="nf-input" name="name" placeholder="Имя" />
-      <input class="nf-input" name="phone" required placeholder="Телефон" />
-      <textarea class="nf-input" name="comment" rows="3" placeholder="Комментарий"></textarea>
-      <button class="nf-btn nf-btn-accent nf-btn-block" type="submit">Заказать звонок</button>
+      <input class="nf-input" name="name" placeholder="{{ text_oneclick_name }}" />
+      <input class="nf-input" name="phone" required placeholder="{{ text_oneclick_phone }}" />
+      <textarea class="nf-input" name="comment" rows="3" placeholder="{{ text_callback_comment }}"></textarea>
+      <button class="nf-btn nf-btn-accent nf-btn-block" type="submit">{{ text_callback_submit }}</button>
     </form>
   </div>
 </div>
-<div id="nf-quick" class="nf-modal"><div class="nf-modal-panel"><div class="nf-modal-h"><span>Быстрый просмотр</span><button type="button" class="nf-x" data-nf-close>×</button></div><div id="nf-quick-body" style="margin-top:12px"></div></div></div>
+<div id="nf-quick" class="nf-modal"><div class="nf-modal-panel"><div class="nf-modal-h"><span>{{ text_quickview }}</span><button type="button" class="nf-x" data-nf-close>×</button></div><div id="nf-quick-body" style="margin-top:12px"></div></div></div>
 <div id="nf-toasts" class="nf-toast-wrap"></div>
 {% if nf.cookie|default(1) %}
 <div id="nf-cookie" class="nf-cookie" style="display:none">
-  <div>Сайт использует cookie, чтобы корзина и настройки работали корректно.</div>
-  <button type="button" class="nf-btn nf-btn-accent" data-nf-cookie>Понятно</button>
+  <div>{{ text_cookie }}</div>
+  <button type="button" class="nf-btn nf-btn-accent" data-nf-cookie>{{ text_cookie_ok }}</button>
 </div>
 {% endif %}
 {% for style in styles %}<link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}" />{% endfor %}

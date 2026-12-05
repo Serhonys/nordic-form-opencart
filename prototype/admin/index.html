@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDIC FORM — Theme Architects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="styles/architects.css" />
+</head>
+<body class="nf-architects-body">
+  <div class="nf-arch">
+    <header class="nf-arch__top">
+      <div class="nf-arch__brand">
+        <div>
+          <div class="nf-brand">NORDIC FORM</div>
+          <div class="nf-tagline">THEME ARCHITECTS · STAGE 5</div>
+        </div>
+        <span class="nf-arch__badge" id="storageLabel">Prototype only — localStorage</span>
+        <span class="nf-arch__dirty" id="dirtyBadge" hidden>Unsaved vs published</span>
+        <span class="nf-mono" style="font-size:10px;color:#737373">Δ <span id="diffCount">0</span></span>
+      </div>
+      <div class="nf-arch__actions">
+        <a class="nf-btn nf-btn--quiet nf-btn--sm" href="../pages/home.html" target="_blank" rel="noopener">Open store</a>
+        <button type="button" class="nf-btn nf-btn--ghost nf-btn--sm" id="btnImport">Import</button>
+        <button type="button" class="nf-btn nf-btn--ghost nf-btn--sm" id="btnExport">Export</button>
+        <button type="button" class="nf-btn nf-btn--ghost nf-btn--sm" id="btnResetAll">Full reset</button>
+        <button type="button" class="nf-btn nf-btn--quiet nf-btn--sm" id="btnCancel">Cancel</button>
+        <button type="button" class="nf-btn nf-btn--ghost nf-btn--sm" id="btnSaveDraft">Save draft</button>
+        <button type="button" class="nf-btn nf-btn--accent nf-btn--sm" id="btnPublish">Publish</button>
+      </div>
+    </header>
+
+    <div class="nf-arch__workspace">
+      <aside class="nf-arch__sidebar">
+        <div class="nf-arch__tabs" id="sectionTabs"></div>
+        <div class="nf-arch__panel" id="sectionPanel"></div>
+      </aside>
+
+      <section class="nf-arch__preview-wrap">
+        <div class="nf-arch__preview-bar">
+          <div class="nf-row-wrap">
+            <span class="nf-label">Live preview</span>
+            <div class="nf-btn-group">
+              <button type="button" class="nf-pill is-active" data-vp-btn="desktop">Desktop</button>
+              <button type="button" class="nf-pill" data-vp-btn="tablet">Tablet</button>
+              <button type="button" class="nf-pill" data-vp-btn="mobile">Mobile</button>
+            </div>
+          </div>
+          <div class="nf-row-wrap">
+            <label class="nf-label" for="previewPageSelect">Page</label>
+            <select id="previewPageSelect" class="nf-select" style="width:auto;min-width:180px">
+              <option value="home.html">Home</option>
+              <option value="category.html">Catalog</option>
+              <option value="product.html?id=aero-04">PDP · AERO 04</option>
+              <option value="cart.html">Cart</option>
+              <option value="checkout.html">Checkout</option>
+              <option value="specials.html">Specials</option>
+              <option value="account.html">Account</option>
+            </select>
+          </div>
+        </div>
+        <div class="nf-arch__preview-stage">
+          <div class="nf-arch__frame-shell" id="frameShell" data-vp="desktop">
+            <iframe id="previewFrame" title="Storefront preview"></iframe>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="nf-arch-modal" id="exportModal">
+    <div class="nf-arch-modal__card">
+      <div class="nf-between" style="margin-bottom:10px">
+        <h3 class="nf-title">Export JSON</h3>
+        <button type="button" class="nf-icon-btn" data-close-modal="#exportModal">×</button>
+      </div>
+      <p class="nf-lede" style="margin-bottom:8px">Schema v1 document. Server persistence contract: <code>/contracts/theme-settings-persistence.md</code></p>
+      <textarea id="exportArea" readonly></textarea>
+      <button type="button" class="nf-btn nf-btn--accent" style="margin-top:10px" onclick="navigator.clipboard.writeText(document.getElementById('exportArea').value)">Copy</button>
+    </div>
+  </div>
+
+  <div class="nf-arch-modal" id="importModal">
+    <div class="nf-arch-modal__card">
+      <div class="nf-between" style="margin-bottom:10px">
+        <h3 class="nf-title">Import JSON</h3>
+        <button type="button" class="nf-icon-btn" data-close-modal="#importModal">×</button>
+      </div>
+      <textarea id="importArea" placeholder='{"schemaVersion":1,...}'></textarea>
+      <div class="nf-row-wrap" style="margin-top:10px">
+        <button type="button" class="nf-btn nf-btn--accent" id="doImport">Import as draft</button>
+        <button type="button" class="nf-btn nf-btn--ghost" data-close-modal="#importModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="scripts/config-schema.js"></script>
+  <script src="scripts/config-store.js"></script>
+  <script src="scripts/architects-app.js"></script>
+</body>
+</html>

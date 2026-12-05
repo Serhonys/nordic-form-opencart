@@ -1,0 +1,22 @@
+{# Keep OC free_checkout confirm contract; NF button chrome only #}
+<div class="nf-checkout-payment">
+  <input type="button" value="{{ button_confirm }}" id="button-confirm" class="nf-btn nf-btn--accent btn btn-primary" data-loading-text="{{ text_loading }}" />
+</div>
+<script type="text/javascript"><!--
+$('#button-confirm').on('click', function() {
+	$.ajax({
+		type: 'get',
+		url: 'index.php?route=extension/payment/free_checkout/confirm',
+		cache: false,
+		beforeSend: function() {
+			$('#button-confirm').button('loading');
+		},
+		complete: function() {
+			$('#button-confirm').button('reset');
+		},
+		success: function() {
+			location = '{{ continue }}';
+		}
+	});
+});
+//--></script>

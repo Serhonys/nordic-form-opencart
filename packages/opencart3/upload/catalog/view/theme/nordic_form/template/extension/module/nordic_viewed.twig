@@ -1,4 +1,4 @@
-<section class="nf-viewed"><div class="nf-section-h"><h2>Вы смотрели</h2></div><div class="nf-grid">{% for product in products %}<article class="nf-card">
+<section class="nf-viewed"><div class="nf-section-h"><h2>{{ text_viewed|default('Recently viewed') }}</h2></div><div class="nf-grid">{% for product in products %}<article class="nf-card">
   <a class="nf-card-media" href="{{ product.href }}">
     {% if product.special and nf.stickers|default(1) %}<span class="nf-badge">%</span>{% endif %}
     {% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" />{% endif %}
@@ -16,7 +16,7 @@
       <button type="button" class="nf-btn nf-btn-accent" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum|default(1) }}');">{{ button_cart }}</button>
       <button type="button" class="nf-btn" title="{{ button_wishlist }}" onclick="wishlist.add('{{ product.product_id }}');">♡</button>
       <button type="button" class="nf-btn" title="{{ button_compare }}" onclick="compare.add('{{ product.product_id }}');">⇄</button>
-      {% if nf.quickview|default(0) %}<button type="button" class="nf-btn" data-nf-quick="{{ product.product_id }}">Смотреть</button>{% endif %}
+      {% if nf.quickview|default(0) %}<button type="button" class="nf-btn" data-nf-quick="{{ product.product_id }}">{{ text_view|default('View') }}</button>{% endif %}
     </div>
   </div>
 </article>{% endfor %}</div></section>

@@ -1,0 +1,14 @@
+{{ header }}
+<main id="information-information" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <article class="nf-aero-tabs">
+    <div class="nf-aero-tabbar"><span class="is-on">{{ heading_title }}</span></div>
+    <div id="content" class="nf-aero-pane nf-aero-prose">
+      {{ content_top }}
+      {{ description }}
+      {{ content_bottom }}
+    </div>
+  </article>
+  {{ column_left }}{{ column_right }}
+</main>
+{{ footer }}

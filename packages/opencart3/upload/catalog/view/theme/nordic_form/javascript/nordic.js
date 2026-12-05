@@ -22,6 +22,9 @@
     if (!mega) return;
     var open = typeof force === 'boolean' ? force : !mega.classList.contains('is-open');
     mega.classList.toggle('is-open', open);
+    // Match Stage 6 prototype: closed mega uses [hidden]; CSS also keys off :not([hidden]).
+    if (open) mega.removeAttribute('hidden');
+    else mega.setAttribute('hidden', '');
   }
   qsa('[data-nf-catalog]').forEach(function (b) {
     b.addEventListener('click', function () { toggleMega(); });
@@ -75,7 +78,10 @@
         var bodyEl = qs('#nf-quick-body');
         if (!box || !bodyEl || !json) return;
         if (json.error) { toast(json.error, true); return; }
-        bodyEl.innerHTML = '<a href="' + json.href + '"><img src="' + json.thumb + '" alt="" style="width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover"></a><h3 class="nf-display" style="margin:10px 0 4px">' + json.name + '</h3><div class="nf-price">' + (json.special || json.price) + '</div><p style="color:#737373;font-size:12px">' + (json.model || '') + '</p>' + (json.has_options ? '<p style="font-size:12px">У товара есть опции — откройте карточку.</p>' : '<button type="button" class="nf-btn nf-btn-accent nf-btn-block" id="nf-qv-add">В корзину</button>');
+        var i18n = window.NF_I18N || {};
+        var qvOpts = i18n.qv_has_options || 'This product has options — open the product page.';
+        var qvAdd = i18n.qv_add || 'Add to cart';
+        bodyEl.innerHTML = '<a href="' + json.href + '"><img src="' + json.thumb + '" alt="" style="width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover"></a><h3 class="nf-display" style="margin:10px 0 4px">' + json.name + '</h3><div class="nf-price">' + (json.special || json.price) + '</div><p style="color:#737373;font-size:12px">' + (json.model || '') + '</p>' + (json.has_options ? '<p style="font-size:12px">' + qvOpts + '</p>' : '<button type="button" class="nf-btn nf-btn-accent nf-btn-block" id="nf-qv-add">' + qvAdd + '</button>');
         box.classList.add('is-open');
         var add = qs('#nf-qv-add');
         if (add) add.onclick = function () { cartAdd(json.product_id, json.minimum || 1); box.classList.remove('is-open'); };
@@ -159,17 +165,70 @@
   var cok = qs('[data-nf-cookie]');
   if (cok) cok.addEventListener('click', function () { localStorage.setItem('nf_cookie_ok', '1'); if (cookie) cookie.style.display = 'none'; });
 
-  qsa('#grid-view, #list-view').forEach(function (b) {
+  qsa('#grid-view, #list-view, [data-view]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var grid = qs('#nf-product-grid');
+      var grid = qs('#nf-product-grid') || qs('#nf-index-grid');
       if (!grid) return;
-      grid.classList.toggle('is-list', b.id === 'list-view');
+      var list = b.id === 'list-view' || b.getAttribute('data-view') === 'list';
+      grid.classList.toggle('is-list', list);
+      qsa('#grid-view, #list-view, [data-view]').forEach(function (x) {
+        x.classList.toggle('is-active', x === b);
+      });
     });
+  });
+
+  qsa('[data-nf-open-filters]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var panel = qs('[data-nf-filters-panel]');
+      if (panel) panel.classList.toggle('is-open-mobile');
+    });
+  });
+
+  function applyCatalogFilters() {
+    var stockOnly = qs('[data-nf-filter-stock]');
+    var saleOnly = qs('[data-nf-filter-special]');
+    var wantStock = stockOnly && stockOnly.checked;
+    var wantSale = saleOnly && saleOnly.checked;
+    qsa('.nf-product-slot, #nf-product-grid > .nf-product').forEach(function (slot) {
+      var isSale = slot.classList.contains('is-sale') || !!slot.querySelector('.nf-product__badge, .nf-badge');
+      var hide = (wantSale && !isSale);
+      slot.style.display = hide ? 'none' : '';
+    });
+  }
+  qsa('[data-nf-filter-stock], [data-nf-filter-special]').forEach(function (el) {
+    el.addEventListener('change', applyCatalogFilters);
   });
 
   qsa('[data-nf-search-toggle]').forEach(function (b) {
     b.addEventListener('click', function () { body.classList.toggle('nf-mobile-search'); var s = qs('#search input[name="search"]'); if (s) s.focus(); });
   });
+
+  // Architects draft preview banner (token URL only; no shared CSS change)
+  if (body.getAttribute('data-nf-preview') === '1') {
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.textContent = 'NORDIC FORM · draft preview';
+    bar.style.cssText = 'position:fixed;z-index:99999;top:0;left:0;right:0;padding:6px 12px;background:#111;color:#fff;font:600 11px/1.3 ui-monospace,monospace;letter-spacing:.06em;text-align:center;pointer-events:none';
+    body.appendChild(bar);
+    body.style.paddingTop = '28px';
+    var tokenMatch = /(?:\?|&)nf_preview=([^&]+)/.exec(location.search);
+    if (tokenMatch) {
+      var tok = decodeURIComponent(tokenMatch[1]);
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+        if (href.indexOf('nf_preview=') !== -1) return;
+        try {
+          var u = new URL(href, location.href);
+          if (u.origin !== location.origin) return;
+          u.searchParams.set('nf_preview', tok);
+          a.setAttribute('href', u.pathname + u.search + u.hash);
+        } catch (e) {}
+      }, true);
+    }
+  }
 
   window.nfAfterCart = function () {
     toast('Добавлено в корзину');

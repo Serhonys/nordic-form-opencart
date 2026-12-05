@@ -1,0 +1,25 @@
+{% if not redirect %}
+<div class="nf-lines">
+  {% for product in products %}
+  <article class="nf-line is-meta">
+    <div>
+      <a class="nf-line-name" href="{{ product.href }}">{{ product.name }}</a>
+      {% for option in product.option %}<p class="nf-quiet">{{ option.name }} · {{ option.value }}</p>{% endfor %}
+      {% if product.recurring %}<p class="nf-quiet">{{ text_recurring_item }} · {{ product.recurring }}</p>{% endif %}
+      <p class="nf-quiet">{{ product.model }} · × {{ product.quantity }} · {{ product.price }}</p>
+    </div>
+    <div class="nf-line-sum"><b>{{ product.total }}</b></div>
+  </article>
+  {% endfor %}
+  {% for voucher in vouchers %}
+  <article class="nf-line is-meta">
+    <div><b>{{ voucher.description }}</b><p class="nf-quiet">× 1</p></div>
+    <div class="nf-line-sum"><b>{{ voucher.amount }}</b></div>
+  </article>
+  {% endfor %}
+  {% for total in totals %}<p class="nf-total"><span>{{ total.title }}</span><b>{{ total.text }}</b></p>{% endfor %}
+</div>
+{{ payment }}
+{% else %}
+<script>location = '{{ redirect }}';</script>
+{% endif %}
