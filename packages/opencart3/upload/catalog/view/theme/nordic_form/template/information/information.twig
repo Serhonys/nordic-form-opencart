@@ -1,0 +1,9 @@
+{{ header }}
+<div id="information-information" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
+    <div id="content" class="nf-panel">{{ content_top }}<h1 class="nf-display">{{ heading_title }}</h1><div class="nf-lead" style="max-width:70ch">{{ description }}</div>{{ content_bottom }}</div>
+    {{ column_right }}
+  </div>
+</div>
+{{ footer }}

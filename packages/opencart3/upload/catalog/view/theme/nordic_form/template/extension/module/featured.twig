@@ -1,0 +1,4 @@
+<section class="nf-section">
+  <div class="nf-section-h"><h2>{{ heading_title }}</h2></div>
+  <div class="nf-grid">{% for product in products %}{% include 'product/nf_card.twig' with { product: product, button_cart: button_cart, button_wishlist: button_wishlist, button_compare: button_compare } %}{% endfor %}</div>
+</section>

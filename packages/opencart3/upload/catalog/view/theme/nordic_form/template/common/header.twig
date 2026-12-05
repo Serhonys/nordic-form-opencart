@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html dir="{{ direction }}" lang="{{ lang }}" class="nf-root" style="--nf-accent: {{ nf.accent|default('#111111') }}; --nf-accent-hover: {{ nf.accent|default('#111111') }}; --nf-radius: {{ nf.radius|default('14') }}px; --nf-gap: {{ nf.menu_gap|default('16') }}px;">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ title }}</title>
+<base href="{{ base }}" />
+{% if description %}<meta name="description" content="{{ description }}" />{% endif %}
+{% if keywords %}<meta name="keywords" content="{{ keywords }}" />{% endif %}
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+<script src="{{ nf.jquery|default('catalog/view/javascript/jquery/jquery-3.7.0.min.js') }}"></script>
+<script src="catalog/view/javascript/bootstrap/js/bootstrap.min.js"></script>
+<link href="catalog/view/javascript/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+<link href="catalog/view/theme/nordic_form/stylesheet/nordic.css" rel="stylesheet" />
+{% if nf.custom_css %}<style>{{ nf.custom_css }}</style>{% endif %}
+{% for style in styles %}<link href="{{ style.href }}" type="text/css" rel="{{ style.rel }}" media="{{ style.media }}" />{% endfor %}
+{% for script in scripts %}<script src="{{ script }}"></script>{% endfor %}
+<script src="catalog/view/javascript/common.js"></script>
+<script src="catalog/view/theme/nordic_form/javascript/nordic.js"></script>
+{% for link in links %}<link href="{{ link.href }}" rel="{{ link.rel }}" />{% endfor %}
+{% for analytic in analytics %}{{ analytic }}{% endfor %}
+</head>
+<body class="nf-body {{ nf.tabbar|default(1) ? 'nf-has-tab' : '' }} {{ nf.scheme|default('classic') == 'center' ? 'nf-scheme-center' : '' }} {{ nf.scheme|default('classic') == 'compact' ? 'nf-scheme-compact' : '' }}" data-cart-style="{{ nf.cart_style|default('dropdown') }}" data-livesearch="{{ nf.livesearch|default(0) }}">
+{% if nf.top_style|default('light') != 'hidden' %}
+<div class="nf-top {{ nf.top_style == 'dark' ? 'nf-top-dark' : '' }}">
+  <div class="nf-top-in">
+    <div class="nf-cluster">
+      {% if nf.top_city %}<span>{{ nf.city }}</span>{% endif %}
+      {% if nf.top_links %}
+      <a class="nf-hide-sm" href="{{ contact }}">Доставка</a>
+      <a class="nf-hide-sm" href="{{ contact }}">Шоурумы</a>
+      {% endif %}
+    </div>
+    {% if nf.top_promo %}<div class="nf-mono nf-hide-sm">{{ nf.promo }}</div>{% endif %}
+    <div class="nf-cluster">
+      {% if nf.top_phone %}<a class="nf-mono" href="tel:{{ nf.phone|replace({' ': '', '(': '', ')': '', '-': ''}) }}">{{ nf.phone }}</a>{% endif %}
+      {% if nf.top_hours %}<span class="nf-hide-sm">{{ nf.hours }}</span>{% endif %}
+      {% if nf.top_locale %}{{ currency }}{{ language }}{% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+<header class="nf-header {{ nf.sticky|default(1) ? 'is-sticky' : '' }} {{ nf.shell|default('full') == 'capsule' ? 'is-capsule' : '' }}">
+  <div class="nf-header-card">
+    <div class="nf-header-in">
+      <button type="button" class="nf-burger" data-nf-mob aria-label="Меню">☰</button>
+      <div class="nf-logo">
+        {% if logo %}<a href="{{ home }}"><img src="{{ logo }}" alt="{{ name }}" style="max-height:36px" /></a>{% else %}<a href="{{ home }}">{{ nf.brand|default(name) }}</a>{% endif %}
+        {% if nf.show_tagline %}<span class="nf-tagline">{{ nf.tagline }}</span>{% endif %}
+      </div>
+      {% if nf.show_catalog %}<button type="button" class="nf-catalog nf-hide-sm" data-nf-catalog>Каталог</button>{% endif %}
+      {% if nf.show_search %}{{ search }}{% endif %}
+      <div class="nf-actions">
+        {% if nf.callback %}<button type="button" class="nf-iconbtn nf-hide-sm" data-nf-callback>Звонок</button>{% endif %}
+        {% if nf.show_account %}
+        <a class="nf-iconbtn" href="{{ account }}" title="{{ text_account }}">{{ logged ? text_account : text_login }}</a>
+        {% endif %}
+        {% if nf.show_compare %}<a class="nf-iconbtn nf-hide-sm" id="compare-total" href="{{ nf.compare_href }}">⇄</a>{% endif %}
+        {% if nf.show_wishlist %}<a class="nf-iconbtn" id="wishlist-total" href="{{ wishlist }}" title="{{ text_wishlist }}"><span>{{ text_wishlist }}</span></a>{% endif %}
+        {{ cart }}
+      </div>
+    </div>
+    {% if nf.nav_bar|default('bottom') == 'inline' %}
+    <div class="nf-inline-menu nf-hide-sm">{{ menu }}</div>
+    {% else %}
+    <div class="nf-nav-slot">{{ menu }}</div>
+    {% endif %}
+  </div>
+</header>

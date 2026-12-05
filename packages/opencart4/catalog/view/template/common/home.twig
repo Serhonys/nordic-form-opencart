@@ -1,0 +1,21 @@
+{{ header }}
+<div id="common-home" class="nf-shell nf-page">
+  <div class="row">{{ column_left }}
+    <div id="content" class="col">
+      {{ content_top }}
+      {% if not content_top %}
+      <section class="nf-hero">
+        <div class="nf-hero-copy">
+          <div class="nf-kicker">OpenCart 4 · Japandi</div>
+          <h1>{{ nf.brand|default(name) }}</h1>
+          <p class="nf-lead">{{ nf.tagline }}</p>
+        </div>
+        <div class="nf-hero-photo" style="background-image:url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1400&q=80')"></div>
+      </section>
+      {% endif %}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+{{ footer }}

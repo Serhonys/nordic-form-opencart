@@ -1,0 +1,104 @@
+{{ header }}
+<div id="product-search" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">
+    {{ column_left }}
+    <div id="content">
+      {{ content_top }}
+      <h1 class="nf-display" style="font-size:32px">{{ heading_title }}</h1>
+      <div class="nf-panel" style="margin:12px 0">
+        <label class="control-label" for="input-search">{{ entry_search }}</label>
+        <div class="nf-cluster" style="align-items:flex-end">
+          <input type="text" name="search" value="{{ search }}" placeholder="{{ text_keyword }}" id="input-search" class="form-control" style="max-width:280px" />
+          <select name="category_id" class="form-control" style="max-width:240px">
+            <option value="0">{{ text_category }}</option>
+            {% for category_1 in categories %}
+            <option value="{{ category_1.category_id }}" {% if category_1.category_id == category_id %}selected{% endif %}>{{ category_1.name }}</option>
+            {% for category_2 in category_1.children %}
+            <option value="{{ category_2.category_id }}" {% if category_2.category_id == category_id %}selected{% endif %}>&nbsp;&nbsp;{{ category_2.name }}</option>
+            {% for category_3 in category_2.children %}
+            <option value="{{ category_3.category_id }}" {% if category_3.category_id == category_id %}selected{% endif %}>&nbsp;&nbsp;&nbsp;&nbsp;{{ category_3.name }}</option>
+            {% endfor %}{% endfor %}{% endfor %}
+          </select>
+          <label><input type="checkbox" name="sub_category" value="1" {% if sub_category %}checked{% endif %} /> {{ text_sub_category }}</label>
+          <label><input type="checkbox" name="description" value="1" id="description" {% if description %}checked{% endif %} /> {{ entry_description }}</label>
+          <input type="button" value="{{ button_search }}" id="button-search" class="btn btn-primary" />
+        </div>
+      </div>
+      <h2 class="nf-display" style="font-size:18px">{{ text_search }}</h2>
+      {% if products %}
+      <div class="nf-toolbar">
+  <div class="nf-cluster">
+    <button type="button" id="grid-view" class="nf-btn" title="{{ button_grid }}">Сетка</button>
+    <button type="button" id="list-view" class="nf-btn" title="{{ button_list }}">Список</button>
+    <a id="compare-total" href="{{ compare }}">{{ text_compare }}</a>
+  </div>
+  <div class="nf-cluster">
+    <select id="input-sort" class="nf-input" style="width:auto" onchange="location = this.value;">
+      {% for sorts in sorts %}
+      <option value="{{ sorts.href }}" {% if sorts.value == '%s-%s'|format(sort, order) %}selected="selected"{% endif %}>{{ sorts.text }}</option>
+      {% endfor %}
+    </select>
+    <select id="input-limit" class="nf-input" style="width:auto" onchange="location = this.value;">
+      {% for limits in limits %}
+      <option value="{{ limits.href }}" {% if limits.value == limit %}selected="selected"{% endif %}>{{ limits.text }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</div>
+      <div id="nf-product-grid" class="nf-grid">{% for product in products %}{% include 'product/nf_card.twig' with { product: product, button_cart: button_cart, button_wishlist: button_wishlist, button_compare: button_compare } %}{% endfor %}</div>
+<div class="nf-toolbar"><div>{{ pagination }}</div><div class="nf-mono" style="color:#737373">{{ results }}</div></div>
+      {% else %}<p>{{ text_empty }}</p>{% endif %}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+<script type="text/javascript"><!--
+$('#button-search').bind('click', function() {
+	url = 'index.php?route=product/search';
+
+	var search = $('#content input[name=\'search\']').prop('value');
+
+	if (search) {
+		url += '&search=' + encodeURIComponent(search);
+	}
+
+	var category_id = $('#content select[name=\'category_id\']').prop('value');
+
+	if (category_id > 0) {
+		url += '&category_id=' + encodeURIComponent(category_id);
+	}
+
+	var sub_category = $('#content input[name=\'sub_category\']:checked').prop('value');
+
+	if (sub_category) {
+		url += '&sub_category=true';
+	}
+
+	var filter_description = $('#content input[name=\'description\']:checked').prop('value');
+
+	if (filter_description) {
+		url += '&description=true';
+	}
+
+	location = url;
+});
+
+$('#content input[name=\'search\']').bind('keydown', function(e) {
+	if (e.keyCode == 13) {
+		$('#button-search').trigger('click');
+	}
+});
+
+$('select[name=\'category_id\']').on('change', function() {
+	if (this.value == '0') {
+		$('input[name=\'sub_category\']').prop('disabled', true);
+	} else {
+		$('input[name=\'sub_category\']').prop('disabled', false);
+	}
+});
+
+$('select[name=\'category_id\']').trigger('change');
+--></script>
+{{ footer }}

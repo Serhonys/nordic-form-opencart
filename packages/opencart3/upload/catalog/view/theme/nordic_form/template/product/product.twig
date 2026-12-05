@@ -1,0 +1,427 @@
+{{ header }}
+<div id="product-product" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">
+    {{ column_left }}
+    <div id="content">
+      {{ content_top }}
+      <div class="nf-product">
+        <div>
+          <div class="nf-gallery">
+            <ul class="thumbnails" style="list-style:none;margin:0;padding:0">
+              {% if thumb %}
+              <li><a href="{{ popup }}" title="{{ heading_title }}"><span class="nf-gallery-main"><img id="nf-main-img" src="{{ thumb }}" alt="{{ heading_title }}" /></span></a></li>
+              {% endif %}
+            </ul>
+            {% if images %}
+            <div class="nf-thumbs">
+              {% if thumb %}<button type="button" class="is-on" data-nf-thumb="{{ thumb }}"><img src="{{ thumb }}" alt="" /></button>{% endif %}
+              {% for image in images %}
+              <button type="button" data-nf-thumb="{{ image.thumb }}"><img src="{{ image.thumb }}" alt="" /></button>
+              <a class="nf-hidden thumbnails" href="{{ image.popup }}"></a>
+              {% endfor %}
+            </div>
+            <ul class="thumbnails nf-hidden">
+              {% for image in images %}<li><a href="{{ image.popup }}"><img src="{{ image.thumb }}" alt="" /></a></li>{% endfor %}
+            </ul>
+            {% endif %}
+          </div>
+          <div class="nf-tabs" role="tablist">
+            <button type="button" class="is-on" data-nf-tab="desc">{{ tab_description }}</button>
+            {% if attribute_groups %}<button type="button" data-nf-tab="spec">{{ tab_attribute }}</button>{% endif %}
+            {% if review_status %}<button type="button" data-nf-tab="rev">{{ tab_review }}</button>{% endif %}
+          </div>
+          <div class="nf-tab">
+            <div data-nf-pane="desc">{{ description }}</div>
+            {% if attribute_groups %}
+            <div data-nf-pane="spec" style="display:none">
+              <table class="nf-specs">{% for attribute_group in attribute_groups %}
+                <tr><td colspan="2"><strong>{{ attribute_group.name }}</strong></td></tr>
+                {% for attribute in attribute_group.attribute %}<tr><td>{{ attribute.name }}</td><td>{{ attribute.text }}</td></tr>{% endfor %}
+              {% endfor %}</table>
+            </div>
+            {% endif %}
+            {% if review_status %}
+            <div data-nf-pane="rev" style="display:none">
+              <form id="form-review">
+                <div id="review"></div>
+                <h2 class="nf-display" style="font-size:18px">{{ text_write }}</h2>
+                {% if review_guest %}
+                <div class="form-group required"><label class="control-label" for="input-name">{{ entry_name }}</label><input type="text" name="name" value="{{ customer_name }}" id="input-name" class="form-control" /></div>
+                <div class="form-group required"><label class="control-label" for="input-review">{{ entry_review }}</label><textarea name="text" rows="5" id="input-review" class="form-control"></textarea><div class="help-block">{{ text_note }}</div></div>
+                <div class="form-group required"><label class="control-label">{{ entry_rating }}</label>
+                  {{ entry_bad }}
+                  <input type="radio" name="rating" value="1" />
+                  <input type="radio" name="rating" value="2" />
+                  <input type="radio" name="rating" value="3" />
+                  <input type="radio" name="rating" value="4" />
+                  <input type="radio" name="rating" value="5" />
+                  {{ entry_good }}
+                </div>
+                {{ captcha }}
+                <button type="button" id="button-review" data-loading-text="{{ text_loading }}" class="btn btn-primary">{{ button_continue }}</button>
+                {% else %}{{ text_login }}{% endif %}
+              </form>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        <aside class="nf-buy">
+          <div class="nf-sku"><span class="nf-mono">{{ text_model }} {{ model }}</span><span class="nf-stock">{{ stock }}</span></div>
+          <h1>{{ heading_title }}</h1>
+          {% if manufacturer %}<div style="font-size:12px;color:#737373">{{ text_manufacturer }} <a href="{{ manufacturers }}">{{ manufacturer }}</a></div>{% endif %}
+          {% if price %}
+          <div class="nf-buy-price">
+            {% if special %}
+            <span class="nf-price">{{ special }}</span><span class="nf-price-old">{{ price }}</span><span class="nf-off discount-element">SALE</span>
+            {% else %}<span class="nf-price">{{ price }}</span>{% endif %}
+            {% if tax %}<span style="width:100%;font-size:12px;color:#737373">{{ text_tax }} {{ tax }}</span>{% endif %}
+          </div>
+          {% if nf.installment|default(1) %}<div id="installmentBlock" class="nf-note"><span>Рассрочка 0%</span><span class="nf-mono">4 платежа</span></div>{% endif %}
+          {% if nf.urgency|default(1) %}<div id="stockUrgencyBlock" class="nf-urgency">{{ stock }}</div>{% endif %}
+          {% if nf.freeship|default(1) %}<div id="freeShippingBlock" class="nf-note"><span>Доставка</span><span>{{ nf.promo }}</span></div>{% endif %}
+          {% if discounts %}{% for discount in discounts %}<div class="nf-note">{{ discount.quantity }}{{ text_discount }}{{ discount.price }}</div>{% endfor %}{% endif %}
+          {% if points %}<div class="nf-note">{{ text_points }} {{ points }}</div>{% endif %}
+          {% if reward %}<div class="nf-note">{{ text_reward }} {{ reward }}</div>{% endif %}
+          {% endif %}
+          <div id="product"> {% if options %}
+            <hr>
+            <h3>{{ text_option }}</h3>
+            {% for option in options %}
+            {% if option.type == 'select' %}
+            <div class="form-group{% if option.required %} required {% endif %}">
+              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+              <select name="option[{{ option.product_option_id }}]" id="input-option{{ option.product_option_id }}" class="form-control">
+                <option value="">{{ text_select }}</option>
+                {% for option_value in option.product_option_value %}
+                <option value="{{ option_value.product_option_value_id }}">{{ option_value.name }}
+                {% if option_value.price %}
+                ({{ option_value.price_prefix }}{{ option_value.price }})
+                {% endif %} </option>
+                {% endfor %}
+              </select>
+            </div>
+            {% endif %}
+            {% if option.type == 'radio' %}
+            <div class="form-group{% if option.required %} required {% endif %}">
+              <label class="control-label">{{ option.name }}</label>
+              <div id="input-option{{ option.product_option_id }}"> {% for option_value in option.product_option_value %}
+                <div class="radio">
+                  <label>
+                    <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" />
+                    {% if option_value.image %} <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %} {{ option_value.price_prefix }} {{ option_value.price }} {% endif %}" class="img-thumbnail" /> {% endif %}                  
+                    {{ option_value.name }}
+                    {% if option_value.price %}
+                    ({{ option_value.price_prefix }}{{ option_value.price }})
+                    {% endif %} </label>
+                </div>
+                {% endfor %} </div>
+            </div>
+            {% endif %}
+            {% if option.type == 'checkbox' %}
+            <div class="form-group{% if option.required %} required {% endif %}">
+              <label class="control-label">{{ option.name }}</label>
+              <div id="input-option{{ option.product_option_id }}"> {% for option_value in option.product_option_value %}
+                <div class="checkbox">
+                  <label>
+                    <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" />
+                    {% if option_value.image %} <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %} {{ option_value.price_prefix }} {{ option_value.price }} {% endif %}" class="img-thumbnail" /> {% endif %}
+                    {{ option_value.name }}
+                    {% if option_value.price %}
+                    ({{ option_value.price_prefix }}{{ option_value.price }})
+                    {% endif %} </label>
+                </div>
+                {% endfor %} </div>
+            </div>
+            {% endif %}
+            {% if option.type == 'text' %}
+            <div class="form-group{% if option.required %} required {% endif %}">
+              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+              <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" placeholder="{{ option.name }}" id="input-option{{ option.product_option_id }}" class="form-control" />
+            </div>
+            {% endif %}
+            {% if option.type == 'textarea' %}
+            <div class="form-group{% if option.required %} required {% endif %}">
+              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+              <textarea name="option[{{ option.product_option_id }}]" rows="5" placeholder="{{ option.name }}" id="input-option{{ option.product_option_id }}" class="form-control">{{ option.value }}</textarea>
+            </div>
+            {% endif %}
+            {% if option.type == 'file' %}
+            <div class="form-group{% if option.required %} required {% endif %}">
+              <label class="control-label">{{ option.name }}</label>
+              <button type="button" id="button-upload{{ option.product_option_id }}" data-loading-text="{{ text_loading }}" class="btn btn-default btn-block"><i class="fa fa-upload"></i> {{ button_upload }}</button>
+              <input type="hidden" name="option[{{ option.product_option_id }}]" value="" id="input-option{{ option.product_option_id }}" />
+            </div>
+            {% endif %}
+            {% if option.type == 'date' %}
+            <div class="form-group{% if option.required %} required {% endif %}">
+              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+              <div class="input-group date">
+                <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="YYYY-MM-DD" id="input-option{{ option.product_option_id }}" class="form-control" />
+                <span class="input-group-btn">
+                <button class="btn btn-default" type="button"><i class="fa fa-calendar"></i></button>
+                </span></div>
+            </div>
+            {% endif %}
+            {% if option.type == 'datetime' %}
+            <div class="form-group{% if option.required %} required {% endif %}">
+              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+              <div class="input-group datetime">
+                <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="YYYY-MM-DD HH:mm" id="input-option{{ option.product_option_id }}" class="form-control" />
+                <span class="input-group-btn">
+                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                </span></div>
+            </div>
+            {% endif %}
+            {% if option.type == 'time' %}
+            <div class="form-group{% if option.required %} required {% endif %}">
+              <label class="control-label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
+              <div class="input-group time">
+                <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" data-date-format="HH:mm" id="input-option{{ option.product_option_id }}" class="form-control" />
+                <span class="input-group-btn">
+                <button type="button" class="btn btn-default"><i class="fa fa-calendar"></i></button>
+                </span></div>
+            </div>
+            {% endif %}
+            {% endfor %}
+            {% endif %}
+            {% if recurrings %}
+            <hr>
+            <h3>{{ text_payment_recurring }}</h3>
+            <div class="form-group required">
+              <select name="recurring_id" class="form-control">
+                <option value="">{{ text_select }}</option>
+                {% for recurring in recurrings %}
+                <option value="{{ recurring.recurring_id }}">{{ recurring.name }}</option>
+                {% endfor %}
+              </select>
+              <div class="help-block" id="recurring-description"></div>
+            </div>
+            {% endif %}
+            <div class="form-group">
+              <label class="control-label" for="input-quantity">{{ entry_qty }}</label>
+              <input type="text" name="quantity" value="{{ minimum }}" size="2" id="input-quantity" class="form-control" />
+              <input type="hidden" name="product_id" value="{{ product_id }}" />
+              <br/>
+              <button type="button" id="button-cart" data-loading-text="{{ text_loading }}" class="btn btn-primary btn-lg btn-block">{{ button_cart }}</button>
+            </div>
+            {% if minimum > 1 %}
+            <div class="alert alert-info"><i class="fa fa-info-circle"></i> {{ text_minimum }}</div>
+            {% endif %}</div>
+          
+          <div class="nf-buy-row">
+            <button type="button" class="nf-btn" onclick="wishlist.add('{{ product_id }}');">{{ button_wishlist }}</button>
+            <button type="button" class="nf-btn" onclick="compare.add('{{ product_id }}');">{{ button_compare }}</button>
+            {% if nf.oneclick|default(1) %}<button type="button" class="nf-btn" id="oneClickBtn" data-nf-oneclick="{{ product_id }}">В 1 клик</button>{% endif %}
+          </div>
+          {% if tags %}<p style="margin-top:12px;font-size:12px">{{ text_tags }} {% for tag in tags %}<a href="{{ tag.href }}">{{ tag.tag }}</a> {% endfor %}</p>{% endif %}
+        </aside>
+      </div>
+      {% if products %}
+      <div class="nf-section-h"><h2>{{ text_related }}</h2></div>
+      <div class="nf-grid">{% for product in products %}{% include 'product/nf_card.twig' with { product: product, button_cart: button_cart, button_wishlist: button_wishlist, button_compare: button_compare } %}{% endfor %}</div>
+      {% endif %}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+<script type="text/javascript"><!--
+$('select[name=\'recurring_id\'], input[name="quantity"]').change(function(){
+	$.ajax({
+		url: 'index.php?route=product/product/getRecurringDescription',
+		type: 'post',
+		data: $('input[name=\'product_id\'], input[name=\'quantity\'], select[name=\'recurring_id\']'),
+		dataType: 'json',
+		beforeSend: function() {
+			$('#recurring-description').html('');
+		},
+		success: function(json) {
+			$('.alert-dismissible, .text-danger').remove();
+
+			if (json['success']) {
+				$('#recurring-description').html(json['success']);
+			}
+		}
+	});
+});
+//--></script> 
+<script type="text/javascript"><!--
+$('#button-cart').on('click', function() {
+	$.ajax({
+		url: 'index.php?route=checkout/cart/add',
+		type: 'post',
+		data: $('#product input[type=\'text\'], #product input[type=\'hidden\'], #product input[type=\'radio\']:checked, #product input[type=\'checkbox\']:checked, #product select, #product textarea'),
+		dataType: 'json',
+		beforeSend: function() {
+			$('#button-cart').button('loading');
+		},
+		complete: function() {
+			$('#button-cart').button('reset');
+		},
+		success: function(json) {
+			$('.alert-dismissible, .text-danger').remove();
+			$('.form-group').removeClass('has-error');
+
+			if (json['error']) {
+				if (json['error']['option']) {
+					for (i in json['error']['option']) {
+						var element = $('#input-option' + i.replace('_', '-'));
+
+						if (element.parent().hasClass('input-group')) {
+							element.parent().after('<div class="text-danger">' + json['error']['option'][i] + '</div>');
+						} else {
+							element.after('<div class="text-danger">' + json['error']['option'][i] + '</div>');
+						}
+					}
+				}
+
+				if (json['error']['recurring']) {
+					$('select[name=\'recurring_id\']').after('<div class="text-danger">' + json['error']['recurring'] + '</div>');
+				}
+
+				// Highlight any found errors
+				$('.text-danger').parent().addClass('has-error');
+			}
+
+			if (json['success']) {
+				$('.breadcrumb').after('<div class="alert alert-success alert-dismissible">' + json['success'] + '<button type="button" class="close" data-dismiss="alert">&times;</button></div>');
+
+				$('#cart > button').html('<span id="cart-total"><i class="fa fa-shopping-cart"></i> ' + json['total'] + '</span>');
+
+				$('html, body').animate({ scrollTop: 0 }, 'slow');
+
+				$('#cart > ul').load('index.php?route=common/cart/info ul li');
+			}
+		},
+        error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+	});
+});
+//--></script> 
+<script type="text/javascript"><!--
+$('.date').datetimepicker({
+	language: '{{ datepicker }}',
+	pickTime: false
+});
+
+$('.datetime').datetimepicker({
+	language: '{{ datepicker }}',
+	pickDate: true,
+	pickTime: true
+});
+
+$('.time').datetimepicker({
+	language: '{{ datepicker }}',
+	pickDate: false
+});
+
+$('button[id^=\'button-upload\']').on('click', function() {
+	var node = this;
+
+	$('#form-upload').remove();
+
+	$('body').prepend('<form enctype="multipart/form-data" id="form-upload" style="display: none;"><input type="file" name="file" /></form>');
+
+	$('#form-upload input[name=\'file\']').trigger('click');
+
+	if (typeof timer != 'undefined') {
+    	clearInterval(timer);
+	}
+
+	timer = setInterval(function() {
+		if ($('#form-upload input[name=\'file\']').val() != '') {
+			clearInterval(timer);
+
+			$.ajax({
+				url: 'index.php?route=tool/upload',
+				type: 'post',
+				dataType: 'json',
+				data: new FormData($('#form-upload')[0]),
+				cache: false,
+				contentType: false,
+				processData: false,
+				beforeSend: function() {
+					$(node).button('loading');
+				},
+				complete: function() {
+					$(node).button('reset');
+				},
+				success: function(json) {
+					$('.text-danger').remove();
+
+					if (json['error']) {
+						$(node).parent().find('input').after('<div class="text-danger">' + json['error'] + '</div>');
+					}
+
+					if (json['success']) {
+						alert(json['success']);
+
+						$(node).parent().find('input').val(json['code']);
+					}
+				},
+				error: function(xhr, ajaxOptions, thrownError) {
+					alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+				}
+			});
+		}
+	}, 500);
+});
+//--></script> 
+<script type="text/javascript"><!--
+$('#review').delegate('.pagination a', 'click', function(e) {
+    e.preventDefault();
+
+    $('#review').fadeOut('slow');
+
+    $('#review').load(this.href);
+
+    $('#review').fadeIn('slow');
+});
+
+$('#review').load('index.php?route=product/product/review&product_id={{ product_id }}');
+
+$('#button-review').on('click', function() {
+	$.ajax({
+		url: 'index.php?route=product/product/write&product_id={{ product_id }}',
+		type: 'post',
+		dataType: 'json',
+		data: $("#form-review").serialize(),
+		beforeSend: function() {
+			$('#button-review').button('loading');
+		},
+		complete: function() {
+			$('#button-review').button('reset');
+		},
+		success: function(json) {
+			$('.alert-dismissible').remove();
+
+			if (json['error']) {
+				$('#review').after('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + '</div>');
+			}
+
+			if (json['success']) {
+				$('#review').after('<div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> ' + json['success'] + '</div>');
+
+				$('input[name=\'name\']').val('');
+				$('textarea[name=\'text\']').val('');
+				$('input[name=\'rating\']:checked').prop('checked', false);
+			}
+		}
+	});
+});
+
+$(document).ready(function() {
+	$('.thumbnails').magnificPopup({
+		type:'image',
+		delegate: 'a',
+		gallery: {
+			enabled: true
+		}
+	});
+});
+//--></script>
+{{ footer }}
+ 
+

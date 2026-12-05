@@ -1,0 +1,43 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-theme" class="btn btn-primary"><i class="fas fa-save"></i></button>
+        <a href="{{ back }}" class="btn btn-light"><i class="fas fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header">{{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-theme" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="row mb-3">
+            <label class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <input type="hidden" name="theme_nordic_form_status" value="0"/>
+              <input type="checkbox" name="theme_nordic_form_status" value="1" class="form-check-input"{% if theme_nordic_form_status %} checked{% endif %}/>
+            </div>
+          </div>
+          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_brand }}</label><div class="col-sm-10"><input class="form-control" name="theme_nordic_form_brand" value="{{ theme_nordic_form_brand }}"/></div></div>
+          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_tagline }}</label><div class="col-sm-10"><input class="form-control" name="theme_nordic_form_tagline" value="{{ theme_nordic_form_tagline }}"/></div></div>
+          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_phone }}</label><div class="col-sm-10"><input class="form-control" name="theme_nordic_form_phone" value="{{ theme_nordic_form_phone }}"/></div></div>
+          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_accent }}</label><div class="col-sm-10"><input class="form-control" name="theme_nordic_form_accent" value="{{ theme_nordic_form_accent }}"/></div></div>
+          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_shell }}</label><div class="col-sm-10"><select class="form-select" name="theme_nordic_form_shell"><option value="full"{% if theme_nordic_form_shell == 'full' %} selected{% endif %}>full</option><option value="capsule"{% if theme_nordic_form_shell == 'capsule' %} selected{% endif %}>capsule</option></select></div></div>
+          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_mega }}</label><div class="col-sm-10"><select class="form-select" name="theme_nordic_form_mega">{% for n in ['01','02','03','04','05','06','07','08'] %}<option value="{{ n }}"{% if theme_nordic_form_mega == n %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></div></div>
+          <input type="hidden" name="theme_nordic_form_radius" value="{{ theme_nordic_form_radius }}"/>
+          <input type="hidden" name="theme_nordic_form_promo" value="{{ theme_nordic_form_promo }}"/>
+          <p class="text-muted">После сохранения: Система → Настройки → Тема = NORDIC FORM. Карточка товара, корзина и оформление заказа остаются на штатных шаблонах 4.1 (data-oc-toggle="ajax"), поверх них ложится nordic.css.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

@@ -1,0 +1,32 @@
+{{ header }}
+<div id="account-account" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">
+    {{ column_left }}
+    <div id="content">
+      {{ content_top }}
+      <h1 class="nf-display">{{ text_my_account }}</h1>
+      <div class="nf-links">
+        <a href="{{ edit }}">{{ text_edit }}</a>
+        <a href="{{ password }}">{{ text_password }}</a>
+        <a href="{{ address }}">{{ text_address }}</a>
+        <a href="{{ wishlist }}">{{ text_wishlist }}</a>
+      </div>
+      <h2 class="nf-display" style="font-size:18px;margin-top:18px">{{ text_my_orders }}</h2>
+      <div class="nf-links">
+        <a href="{{ order }}">{{ text_order }}</a>
+        <a href="{{ download }}">{{ text_download }}</a>
+        {% if reward %}<a href="{{ reward }}">{{ text_reward }}</a>{% endif %}
+        <a href="{{ return }}">{{ text_return }}</a>
+        <a href="{{ transaction }}">{{ text_transaction }}</a>
+        <a href="{{ recurring }}">{{ text_recurring }}</a>
+      </div>
+      <h2 class="nf-display" style="font-size:18px;margin-top:18px">{{ text_my_newsletter }}</h2>
+      <div class="nf-links"><a href="{{ newsletter }}">{{ text_newsletter }}</a></div>
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+{{ footer }}

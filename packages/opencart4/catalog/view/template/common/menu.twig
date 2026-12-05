@@ -1,0 +1,20 @@
+{% if categories %}
+<nav id="menu" class="nf-nav">
+  <div class="nf-nav-in">
+    {% for category in categories %}<a href="{{ category.href }}">{{ category.name }}</a>{% endfor %}
+  </div>
+</nav>
+<div id="nf-mega" class="nf-mega">
+  <div class="nf-mega-in">
+    <div class="nf-mega-head"><span>КАТАЛОГ · {{ nf.mega|default('06') }}</span><button type="button" class="nf-x" data-nf-close-mega>×</button></div>
+    <div class="nf-cols nf-cols-4">
+      {% for category in categories %}
+      <div>
+        <div class="nf-col-title"><a href="{{ category.href }}">{{ category.name }}</a></div>
+        {% if category.children %}{% for child in category.children %}<a class="nf-mitem" href="{{ child.href }}">{{ child.name }}</a>{% endfor %}{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}

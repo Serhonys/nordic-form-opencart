@@ -1,0 +1,15 @@
+{{ header }}
+<div id="product-manufacturer" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div id="content">
+    <h1 class="nf-display">{{ heading_title }}</h1>
+    {% if categories %}
+    <div class="nf-pills" style="margin-bottom:16px">{% for category in categories %}<a href="index.php?route=product/manufacturer#{{ category.name }}">{{ category.name }}</a>{% endfor %}</div>
+    {% for category in categories %}
+    <h2 id="{{ category.name }}" class="nf-display" style="font-size:18px">{{ category.name }}</h2>
+    <div class="nf-links" style="margin-bottom:16px">{% for manufacturer in category.manufacturer %}<a href="{{ manufacturer.href }}">{{ manufacturer.name }}</a>{% endfor %}</div>
+    {% endfor %}
+    {% else %}<p>{{ text_empty }}</p>{% endif %}
+  </div>
+</div>
+{{ footer }}

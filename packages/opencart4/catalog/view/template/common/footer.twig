@@ -1,0 +1,36 @@
+</main>
+<footer class="nf-footer">
+  <div class="nf-footer-in" style="display:block">
+    <div class="nf-footer-grid">
+      <div>
+        <strong>{{ nf.brand|default(name) }}</strong>
+        <p class="nf-tagline">{{ nf.tagline }}</p>
+        <p class="nf-mono">{{ nf.phone }}</p>
+      </div>
+      <div>
+        <h5>{{ text_information }}</h5>
+        {% if blog %}<a href="{{ blog }}">{{ text_blog }}</a>{% endif %}
+        {% for information in informations %}<a href="{{ information.href }}">{{ information.title }}</a>{% endfor %}
+      </div>
+      <div>
+        <h5>{{ text_service }}</h5>
+        <a href="{{ contact }}">{{ text_contact }}</a>
+        <a href="{{ return }}">{{ text_return }}</a>
+        {% if gdpr %}<a href="{{ gdpr }}">{{ text_gdpr }}</a>{% endif %}
+        <a href="{{ sitemap }}">{{ text_sitemap }}</a>
+      </div>
+      <div>
+        <h5>{{ text_account }}</h5>
+        <a href="{{ account }}">{{ text_account }}</a>
+        <a href="{{ order }}">{{ text_order }}</a>
+        <a href="{{ wishlist }}">{{ text_wishlist }}</a>
+        <a href="{{ newsletter }}">{{ text_newsletter }}</a>
+      </div>
+    </div>
+    <div class="nf-copy"><span>{{ powered }}</span><span>NORDIC FORM</span></div>
+  </div>
+</footer>
+{{ cookie }}
+<script src="{{ bootstrap }}"></script>
+{% for script in scripts %}<script src="{{ script.href }}"></script>{% endfor %}
+</body></html>

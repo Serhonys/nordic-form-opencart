@@ -1,0 +1,40 @@
+{{ header }}
+<div id="product-special" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">
+    {{ column_left }}
+    <div id="content">
+      {{ content_top }}
+      <h1 class="nf-display" style="font-size:32px">{{ heading_title }}</h1>
+      
+      {% if products %}
+      <div class="nf-toolbar">
+  <div class="nf-cluster">
+    <button type="button" id="grid-view" class="nf-btn" title="{{ button_grid }}">Сетка</button>
+    <button type="button" id="list-view" class="nf-btn" title="{{ button_list }}">Список</button>
+    <a id="compare-total" href="{{ compare }}">{{ text_compare }}</a>
+  </div>
+  <div class="nf-cluster">
+    <select id="input-sort" class="nf-input" style="width:auto" onchange="location = this.value;">
+      {% for sorts in sorts %}
+      <option value="{{ sorts.href }}" {% if sorts.value == '%s-%s'|format(sort, order) %}selected="selected"{% endif %}>{{ sorts.text }}</option>
+      {% endfor %}
+    </select>
+    <select id="input-limit" class="nf-input" style="width:auto" onchange="location = this.value;">
+      {% for limits in limits %}
+      <option value="{{ limits.href }}" {% if limits.value == limit %}selected="selected"{% endif %}>{{ limits.text }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</div>
+      <div id="nf-product-grid" class="nf-grid">{% for product in products %}{% include 'product/nf_card.twig' with { product: product, button_cart: button_cart, button_wishlist: button_wishlist, button_compare: button_compare } %}{% endfor %}</div>
+<div class="nf-toolbar"><div>{{ pagination }}</div><div class="nf-mono" style="color:#737373">{{ results }}</div></div>
+      {% else %}
+      <div class="nf-panel"><p>{{ text_empty }}</p></div>
+      {% endif %}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</div>
+{{ footer }}
