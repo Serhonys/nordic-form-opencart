@@ -12,6 +12,18 @@
 
 Прямой архив репозитория: https://github.com/Serhonys/nordic-form-opencart/archive/refs/heads/main.zip
 
+## Скриншоты с тестовых магазинов
+
+Каталог демо — электроника OpenCart, не мебель из макета.
+
+![Админка OpenCart 3](docs/screenshots/oc3-admin.png)
+
+![Карточка товара OpenCart 3](docs/screenshots/oc3-product.png)
+
+![Админка OpenCart 4.1](docs/screenshots/oc4-admin.png)
+
+![Карточка товара OpenCart 4.1](docs/screenshots/oc4-product.png)
+
 Ветка `master` у OpenCart 4 (шаблоны `.html`) не поддерживается. Стабильная линия — 4.1.0.x.
 
 ## OpenCart 3 и ocStore 3
