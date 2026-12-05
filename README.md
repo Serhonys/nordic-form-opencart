@@ -18,7 +18,7 @@
 
 ![Админка OpenCart 3](docs/screenshots/oc3-admin.png)
 
-![Карточка товара OpenCart 3](docs/screenshots/oc3-product.png)
+![Карточка товара](docs/screenshots/aero-full.png)
 
 ![Админка OpenCart 4.1](docs/screenshots/oc4-admin.png)
 

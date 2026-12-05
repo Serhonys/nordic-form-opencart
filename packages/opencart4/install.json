@@ -1,7 +1,7 @@
 {
   "name": "NORDIC FORM",
   "description": "Independent Japandi storefront for OpenCart 4.0–4.1. Every catalog, account, checkout and CMS route is overridden. Product and checkout keep the official 4.1 AJAX field names and data-oc-toggle hooks.",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "author": "NORDIC FORM",
   "link": "https://github.com/Serhonys/nordic-form-opencart"
 }
