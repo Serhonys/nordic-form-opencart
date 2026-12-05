@@ -28,7 +28,7 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			'top_style' => 'light',
 			'search_style' => 'pill',
 			'mega' => '06',
-			'brand' => '',
+			'brand' => 'NORDIC FORM',
 			'tagline' => 'Архитектурная мебель',
 			'phone' => '',
 			'hours' => 'Ежедневно 10:00–21:00',

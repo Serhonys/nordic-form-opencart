@@ -57,17 +57,21 @@ body.nf-body button, body.nf-body input, body.nf-body select, body.nf-body texta
 }
 .nf-catalog:hover { background: var(--nf-accent-hover); }
 .nf-search { flex: 1; min-width: 0; max-width: 560px; position: relative; }
-.nf-search-field { display: flex; align-items: center; gap: 8px; border: 1px solid var(--nf-line); background: #fafafa; border-radius: 999px; padding: 4px 4px 4px 14px; }
-.nf-search.is-line .nf-search-field { border-radius: 0; border-width: 0 0 1px; background: transparent; padding-left: 0; }
+.nf-search-field { display: flex; align-items: center; gap: 8px; border: 1px solid var(--nf-line); background: #fafafa; border-radius: 12px; padding: 0 8px 0 36px; position: relative; height: 40px; }
+.nf-search.is-line .nf-search-field { border-radius: 0; border-width: 0 0 1px; background: transparent; padding-left: 28px; }
+.nf-search-ico { position: absolute; left: 12px; color: #a3a3a3; pointer-events: none; }
 .nf-search input { flex: 1; border: 0; background: transparent; outline: none; min-width: 0; height: 36px; font-size: 13px; }
-.nf-search button { height: 34px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--nf-ink); color: #fff; font-size: 12px; }
+.nf-search button { height: 28px; width: 28px; padding: 0; border-radius: 8px; border: 0; background: transparent; color: #111; font-size: 16px; cursor: pointer; }
+.nf-wordmark { font-family: var(--nf-display); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 15px; line-height: 1; }
+.nf-city { display: inline-flex; align-items: center; gap: 6px; color: #111; font-weight: 500; }
+.nf-city i { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; display: block; }
 .nf-suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: #fff; border: 1px solid var(--nf-line); border-radius: 14px; box-shadow: var(--nf-shadow); padding: 8px; z-index: 40; }
 .nf-suggest a { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; }
 .nf-suggest a:hover { background: #fafafa; }
 .nf-suggest img { width: 42px; height: 42px; object-fit: cover; border-radius: 8px; background: #f5f5f4; }
 .nf-actions { display: flex; align-items: center; gap: 8px; }
 .nf-iconbtn, #cart > button {
-  height: 40px; min-width: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--nf-line); background: #fff;
+  height: 40px; min-width: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--nf-line); background: #fff;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: var(--nf-ink); cursor: pointer;
 }
 .nf-iconbtn:hover, #cart > button:hover { border-color: #111; }

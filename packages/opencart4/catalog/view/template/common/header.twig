@@ -32,12 +32,12 @@
 <header class="nf-header is-sticky {{ nf.shell|default('full') == 'capsule' ? 'is-capsule' : '' }}">
   <div class="nf-header-card">
     <div class="nf-header-in">
-      <div class="nf-logo">{% if logo %}<a href="{{ home }}"><img src="{{ logo }}" alt="{{ name }}" style="max-height:36px"/></a>{% else %}<a href="{{ home }}">{{ nf.brand|default(name) }}</a>{% endif %}{% if nf.tagline %}<span class="nf-tagline">{{ nf.tagline }}</span>{% endif %}</div>
+      <div class="nf-logo">{% if logo and 'opencart-logo' not in logo %}<a href="{{ home }}"><img src="{{ logo }}" alt="{{ name }}" style="max-height:36px"/></a>{% else %}<a class="nf-wordmark" href="{{ home }}">{{ nf.brand|default('NORDIC FORM') }}</a>{% endif %}{% if nf.tagline %}<span class="nf-tagline">{{ nf.tagline }}</span>{% endif %}</div>
       <button type="button" class="nf-catalog nf-hide-sm" data-nf-catalog>Каталог</button>
       {{ search }}
       <div class="nf-actions">
-        <a class="nf-iconbtn" href="{{ account }}">{{ text_account }}</a>
-        <a class="nf-iconbtn" id="wishlist-total" href="{{ wishlist }}" title="{{ text_wishlist }}"><span>{{ text_wishlist }}</span></a>
+        <a class="nf-iconbtn" href="{{ account }}" title="{{ text_account }}" aria-label="{{ text_account }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
+        <a class="nf-iconbtn" id="wishlist-total" href="{{ wishlist }}" title="{{ text_wishlist }}" aria-label="{{ text_wishlist }}">♡</a>
         <div id="cart">{{ cart }}</div>
       </div>
     </div>

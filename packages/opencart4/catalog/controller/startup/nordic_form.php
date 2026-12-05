@@ -12,7 +12,7 @@ class NordicForm extends \Opencart\System\Engine\Controller {
 			'accent'  => $this->config->get('theme_nordic_form_accent') ?: '#111111',
 			'radius'  => $this->config->get('theme_nordic_form_radius') ?: '14',
 			'shell'   => $this->config->get('theme_nordic_form_shell') ?: 'full',
-			'brand'   => $this->config->get('theme_nordic_form_brand') ?: $this->config->get('config_name'),
+			'brand'   => $this->config->get('theme_nordic_form_brand') ?: 'NORDIC FORM',
 			'tagline' => $this->config->get('theme_nordic_form_tagline') ?: '',
 			'phone'   => $this->config->get('theme_nordic_form_phone') ?: $this->config->get('config_telephone'),
 			'mega'    => $this->config->get('theme_nordic_form_mega') ?: '06',

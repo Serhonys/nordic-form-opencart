@@ -40,7 +40,7 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			'top_style'     => $g('top_style', 'light'),
 			'search_style'  => $g('search_style', 'pill'),
 			'mega'          => $g('mega', '06'),
-			'brand'         => $g('brand', $this->config->get('config_name')),
+			'brand'         => $g('brand', 'NORDIC FORM'),
 			'tagline'       => $g('tagline', 'Архитектурная мебель'),
 			'phone'         => $g('phone', $this->config->get('config_telephone')),
 			'hours'         => $g('hours', 'Ежедневно 10:00–21:00'),

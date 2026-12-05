@@ -26,7 +26,7 @@
 <div class="nf-top {{ nf.top_style == 'dark' ? 'nf-top-dark' : '' }}">
   <div class="nf-top-in">
     <div class="nf-cluster">
-      {% if nf.top_city %}<span>{{ nf.city }}</span>{% endif %}
+      {% if nf.top_city %}<span class="nf-city"><i></i>{{ nf.city }}</span>{% endif %}
       {% if nf.top_links %}
       <a class="nf-hide-sm" href="{{ contact }}">Доставка</a>
       <a class="nf-hide-sm" href="{{ contact }}">Шоурумы</a>
@@ -46,18 +46,24 @@
     <div class="nf-header-in">
       <button type="button" class="nf-burger" data-nf-mob aria-label="Меню">☰</button>
       <div class="nf-logo">
-        {% if logo %}<a href="{{ home }}"><img src="{{ logo }}" alt="{{ name }}" style="max-height:36px" /></a>{% else %}<a href="{{ home }}">{{ nf.brand|default(name) }}</a>{% endif %}
-        {% if nf.show_tagline %}<span class="nf-tagline">{{ nf.tagline }}</span>{% endif %}
+        {% if logo and 'opencart-logo' not in logo %}
+        <a href="{{ home }}"><img src="{{ logo }}" alt="{{ name }}" style="max-height:36px" /></a>
+        {% else %}
+        <a class="nf-wordmark" href="{{ home }}">{{ nf.brand|default('NORDIC FORM') }}</a>
+        {% endif %}
+        {% if nf.show_tagline and nf.tagline %}<span class="nf-tagline">{{ nf.tagline }}</span>{% endif %}
       </div>
       {% if nf.show_catalog %}<button type="button" class="nf-catalog nf-hide-sm" data-nf-catalog>Каталог</button>{% endif %}
       {% if nf.show_search %}{{ search }}{% endif %}
       <div class="nf-actions">
         {% if nf.callback %}<button type="button" class="nf-iconbtn nf-hide-sm" data-nf-callback>Звонок</button>{% endif %}
         {% if nf.show_account %}
-        <a class="nf-iconbtn" href="{{ account }}" title="{{ text_account }}">{{ logged ? text_account : text_login }}</a>
+        <a class="nf-iconbtn" href="{{ account }}" title="{{ text_account }}" aria-label="{{ text_account }}">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
         {% endif %}
-        {% if nf.show_compare %}<a class="nf-iconbtn nf-hide-sm" id="compare-total" href="{{ nf.compare_href }}">⇄</a>{% endif %}
-        {% if nf.show_wishlist %}<a class="nf-iconbtn" id="wishlist-total" href="{{ wishlist }}" title="{{ text_wishlist }}"><span>{{ text_wishlist }}</span></a>{% endif %}
+        {% if nf.show_compare %}<a class="nf-iconbtn nf-hide-sm" id="compare-total" href="{{ nf.compare_href }}" title="{{ text_compare|default('Compare') }}" aria-label="compare">⇄</a>{% endif %}
+        {% if nf.show_wishlist %}<a class="nf-iconbtn" id="wishlist-total" href="{{ wishlist }}" title="{{ text_wishlist }}" aria-label="{{ text_wishlist }}">♡</a>{% endif %}
         {{ cart }}
       </div>
     </div>
