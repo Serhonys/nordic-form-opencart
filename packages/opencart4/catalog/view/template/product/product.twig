@@ -1,269 +1,115 @@
 {{ header }}
-<div id="product-info" class="nf-shell nf-page">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
-    <div id="content">
-  
-    
-      {{ content_top }}
-      <div class="nf-product">
-        {% if thumb or images %}
-          <div class="nf-gallery">
-            <div class="image magnific-popup">
-              {% if thumb %}
-                <a href="{{ popup }}" title="{{ heading_title }}"><img src="{{ thumb }}" title="{{ heading_title }}" alt="{{ heading_title }}" class="img-thumbnail mb-3"/></a>
-              {% endif %}
-              {% if images %}
-                <div>
-                  {% for image in images %}
-                    <a href="{{ image.popup }}" title="{{ heading_title }}"><img src="{{ image.thumb }}" title="{{ heading_title }}" alt="{{ heading_title }}" class="img-thumbnail"/></a>&nbsp;
-                  {% endfor %}
-                </div>
-              {% endif %}
-            </div>
-          </div>
-        {% endif %}
-        <aside class="nf-buy">
-          <h1>{{ heading_title }}</h1>
-          <ul class="list-unstyled">
-            {% if manufacturer %}
-              <li>{{ text_manufacturer }} <a href="{{ manufacturers }}">{{ manufacturer }}</a></li>
-            {% endif %}
-            <li>{{ text_model }} {{ model }}</li>
-            {% for product_code in product_codes %}
-              <li>{{ product_code.code }}: {{ product_code.value }}</li>
-            {% endfor %}
-            {% if reward %}
-              <li>{{ text_reward }} {{ reward }}</li>
-            {% endif %}
-            <li>{{ text_stock }} {{ stock }}</li>
-          </ul>
-          {% if review_status %}
-            <div class="rating">
-              <p>
-                {% for i in 1..5 %}
-                  {% if rating < i %}
-                    <span class="fa-stack"><i class="fa-regular fa-star fa-stack-1x"></i></span>
-                  {% else %}
-                    <span class="fa-stack"><i class="fa-solid fa-star fa-stack-1x"></i><i class="fa-regular fa-star fa-stack-1x"></i></span>
-                  {% endif %}
-                {% endfor %}
-                <a href="#" onclick="$('a[href=\'#tab-review\']').tab('show'); return false;">{{ text_reviews }}</a> / <a href="#" onclick="$('a[href=\'#tab-review\']').tab('show'); return false;">{{ text_write }}</a></p>
-            </div>
-          {% endif %}
-          {% if price %}
-            <ul class="list-unstyled">
-              {% if not special %}
-                <li><h2 class="nf-display"><span class="price-new">{{ price }}</span></h2></li>
-              {% else %}
-                <li><span class="price-old">{{ price }}</span></li>
-                <li><h2 class="nf-display"><span class="price-new">{{ special }}</span></h2></li>
-              {% endif %}
-              {% if tax %}
-                <li>{{ text_tax }} {{ tax }}</li>
-              {% endif %}
-              {% if points %}
-                <li>{{ text_points }} {{ points }}</li>
-              {% endif %}
-              {% if discounts %}
-                <li>
-                  <hr>
-                </li>
-                {% for discount in discounts %}
-                  <li>{{ discount.quantity }}{{ text_discount }}{{ discount.price }}</li>
-                {% endfor %}
-              {% endif %}
-            </ul>
-          {% endif %}
-          <form method="post" data-oc-toggle="ajax">
-            <div class="btn-group">
-              <button type="submit" formaction="{{ wishlist_add }}" data-bs-toggle="tooltip" class="btn btn-light btn-lg" title="{{ button_wishlist }}"><i class="fa-solid fa-heart"></i></button>
-              <button type="submit" formaction="{{ compare_add }}" data-bs-toggle="tooltip" class="btn btn-light btn-lg" title="{{ button_compare }}"><i class="fa-solid fa-arrow-right-arrow-left"></i></button>
-            </div>
-            <input type="hidden" name="product_id" value="{{ product_id }}"/>
-          </form>
-          <br/>
-          <div id="product">
-            <form id="form-product">
-              {% if options %}
-                <hr>
-                <h3 class="nf-display">{{ text_option }}</h3>
-                <div>
-                  {% for option in options %}
-
-                    {% if option.type == 'select' or option.type == 'radio' %}
-                      <div class="nf-opt{% if option.required %} is-required{% endif %}">
-                        <div class="nf-opt-label">{{ option.name }}</div>
-                        <div class="nf-chips" id="input-option-{{ option.product_option_id }}">
-                          {% for option_value in option.product_option_value %}
-                            <label class="nf-chip">
-                              <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" id="input-option-value-{{ option_value.product_option_value_id }}"/>
-                              <span>{% if option_value.image %}<img src="{{ option_value.image }}" alt="" />{% endif %}{{ option_value.name }}{% if option_value.price %} <em>{{ option_value.price_prefix }}{{ option_value.price }}</em>{% endif %}</span>
-                            </label>
-                          {% endfor %}
-                        </div>
-                        <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
-                      </div>
-                    {% endif %}
-
-                    {% if option.type == 'checkbox' %}
-                      <div class="nf-opt{% if option.required %} is-required{% endif %}">
-                        <label class="nf-label">{{ option.name }}</label>
-                        <div id="input-option-{{ option.product_option_id }}">
-                          {% for option_value in option.product_option_value %}
-                            <label class="nf-chip">
-                              <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" id="input-option-value-{{ option_value.product_option_value_id }}" class="nf-chip-input"/> 
-							                <span class="nf-chip-text">
-                                {% if option_value.image %}
-                                  <img src="{{ option_value.image }}" alt="{{ option_value.name }} {% if option_value.price %}{{ option_value.price_prefix }} {{ option_value.price }}{% endif %}" class="img-thumbnail"/>{% endif %}
-                                {{ option_value.name }}
-                                {% if option_value.price %}
-                                  ({{ option_value.price_prefix }}{{ option_value.price }})
-                                {% endif %}</span>
-                            </label>
-                          {% endfor %}
-                        </div>
-                        <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
-                      </div>
-                    {% endif %}
-
-                    {% if option.type == 'text' %}
-                      <div class="nf-opt{% if option.required %} is-required{% endif %}">
-                        <label for="input-option-{{ option.product_option_id }}" class="nf-label">{{ option.name }}</label> <input type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" placeholder="{{ option.name }}" id="input-option-{{ option.product_option_id }}" class="nf-input"/>
-                        <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
-                      </div>
-                    {% endif %}
-
-                    {% if option.type == 'textarea' %}
-                      <div class="nf-opt{% if option.required %} is-required{% endif %}">
-                        <label for="input-option-{{ option.product_option_id }}" class="nf-label">{{ option.name }}</label> <textarea name="option[{{ option.product_option_id }}]" rows="5" placeholder="{{ option.name }}" id="input-option-{{ option.product_option_id }}" class="nf-input">{{ option.value }}</textarea>
-                        <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
-                      </div>
-                    {% endif %}
-
-                    {% if option.type == 'file' %}
-                      <div class="nf-opt{% if option.required %} is-required{% endif %}">
-                        <label for="button-upload-{{ option.product_option_id }}" class="nf-label">{{ option.name }}</label>
-                        <div>
-                          <button type="button" id="button-upload-{{ option.product_option_id }}" data-oc-toggle="upload" data-oc-url="{{ upload }}" data-oc-target="#input-option-{{ option.product_option_id }}" data-oc-size-max="{{ config_file_max_size }}" data-oc-size-error="{{ error_upload_size }}" class="btn btn-light btn-block"><i class="fa-solid fa-upload"></i> {{ button_upload }}</button>
-                          <input type="hidden" name="option[{{ option.product_option_id }}]" value="" id="input-option-{{ option.product_option_id }}"/>
-                        </div>
-                        <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
-                      </div>
-                    {% endif %}
-
-                    {% if option.type == 'date' %}
-                      <div class="nf-opt{% if option.required %} is-required{% endif %}">
-                        <label for="input-option-{{ option.product_option_id }}" class="nf-label">{{ option.name }}</label>
-                        <input type="date" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" class="nf-input"/>
-                        <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
-                      </div>
-                    {% endif %}
-
-                    {% if option.type == 'time' %}
-                      <div class="nf-opt{% if option.required %} is-required{% endif %}">
-                        <label for="input-option-{{ option.product_option_id }}" class="nf-label">{{ option.name }}</label>
-                        <input type="time" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" class="nf-input"/>
-                        <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
-                      </div>
-                    {% endif %}
-
-                    {% if option.type == 'datetime' %}
-                      <div class="nf-opt{% if option.required %} is-required{% endif %}">
-                        <label for="input-option-{{ option.product_option_id }}" class="nf-label">{{ option.name }}</label>
-                        <input type="datetime-local" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" class="nf-input"/>
-                        <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
-                      </div>
-                    {% endif %}
-                  {% endfor %}
-                </div>
-              {% endif %}
-
-              {% if subscription_plans %}
-                <hr/>
-                <h3 class="nf-display">{{ text_subscription }}</h3>
-                <div class="mb-3 required">
-                  <select name="subscription_plan_id" id="input-subscription" class="nf-input">
-                    <option value="">{{ text_select }}</option>
-                    {% for subscription_plan in subscription_plans %}
-                      <option value="{{ subscription_plan.subscription_plan_id }}">{{ subscription_plan.name }}</option>
-                    {% endfor %}
-                  </select>
-                  {% for subscription_plan in subscription_plans %}
-                    <div id="subscription-description-{{ subscription_plan.subscription_plan_id }}" class="form-text subscription d-none">{{ subscription_plan.description }}</div>
-                  {% endfor %}
-                  <div id="error-subscription" class="invalid-feedback"></div>
-                </div>
-              {% endif %}
-              <div class="mb-3">
-                <div class="nf-qty">
-                  <button type="button" data-nf-qty="-1">−</button>
-                  <input type="text" name="quantity" value="{{ minimum }}" size="2" id="input-quantity" class="nf-input"/>
-                  <button type="button" data-nf-qty="1">+</button>
-                </div>
-                <button type="submit" id="button-cart" class="nf-btn nf-btn-accent nf-btn-block btn">{{ button_cart }}</button>
-                <input type="hidden" name="product_id" value="{{ product_id }}" id="input-product-id"/>
-                <div id="error-quantity" class="form-text"></div>
-              </div>
-              {% if minimum > 1 %}
-                <div class="alert alert-warning"><i class="fa-solid fa-circle-info"></i> {{ text_minimum }}</div>
-              {% endif %}
-            </form>
-          </div>
-        </aside>
-      </div>
-      <ul class="nav nav-tabs">
-        <li class="nav-item"><a href="#tab-description" data-bs-toggle="tab" class="nav-link active">{{ tab_description }}</a></li>
-        {% if attribute_groups %}
-          <li class="nav-item"><a href="#tab-specification" data-bs-toggle="tab" class="nav-link">{{ tab_attribute }}</a></li>
-        {% endif %}
-        {% if review_status %}
-          <li class="nav-item"><a href="#tab-review" data-bs-toggle="tab" class="nav-link">{{ tab_review }}</a></li>
-        {% endif %}
-      </ul>
-      <div class="tab-content">
-        <div id="tab-description" class="tab-pane fade show active mb-4">{{ description }}
-          {% if tags %}
-            <p>{{ text_tags }}
-              {% for tag in tags %}
-                <a href="{{ tag.href }}">{{ tag.tag }}</a>{% if not loop.last %},{% endif %}
-              {% endfor %}
-            </p>
-          {% endif %}
-        </div>
-        {% if attribute_groups %}
-          <div id="tab-specification" class="tab-pane fade">
-            <div class="table-responsive">
-              <table class="nf-table">
-                {% for attribute_group in attribute_groups %}
-                  <thead>
-                    <tr>
-                      <td colspan="2"><strong>{{ attribute_group.name }}</strong></td>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {% for attribute in attribute_group.attribute %}
-                      <tr>
-                        <td>{{ attribute.name }}</td>
-                        <td>{{ attribute.text }}</td>
-                      </tr>
-                    {% endfor %}
-                  </tbody>
-                {% endfor %}
-              </table>
-            </div>
-          </div>
-        {% endif %}
-        {% if review_status %}
-          <div id="tab-review" class="tab-pane fade mb-4">{{ review }}</div>
-        {% endif %}
-      </div>
-      {{ related }}
-      {{ content_bottom }}
-    </div>
-    {{ column_right }}
+<main id="product-info" class="nf-doc">
+  <div class="nf-doc-bar">
+    <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+    <form class="nf-doc-tools" method="post" data-oc-toggle="ajax">
+      <input type="hidden" name="product_id" value="{{ product_id }}"/>
+      <button type="submit" class="nf-pill" formaction="{{ wishlist_add }}">{{ button_wishlist }}</button>
+      <button type="submit" class="nf-pill" formaction="{{ compare_add }}">{{ button_compare }}</button>
+    </form>
   </div>
-</div>
+  {{ content_top }}
+  <div class="nf-doc-grid">
+    <section class="nf-stage">
+      <figure class="nf-frame magnific-popup">
+        {% if thumb %}<a href="{{ popup }}"><img id="nf-main-img" src="{{ thumb }}" alt="{{ heading_title }}" /></a>{% endif %}
+      </figure>
+      {% if images %}
+      <div class="nf-film magnific-popup">
+        {% for image in images %}<a href="{{ image.popup }}"><img src="{{ image.thumb }}" alt="" /></a>{% endfor %}
+      </div>
+      {% endif %}
+      <div class="nf-story">
+        <div class="nf-story-body">
+          <h2>{{ tab_description }}</h2>
+          <div id="tab-description">{{ description }}</div>
+          {% if attribute_groups %}
+          <h2>{{ tab_attribute }}</h2>
+          <table class="nf-specs" id="tab-specification">{% for attribute_group in attribute_groups %}{% for attribute in attribute_group.attribute %}<tr><td>{{ attribute.name }}</td><td>{{ attribute.text }}</td></tr>{% endfor %}{% endfor %}</table>
+          {% endif %}
+          {% if review_status %}<div id="tab-review">{{ review }}</div>{% endif %}
+          {% if tags %}<p class="nf-quiet">{{ text_tags }} {% for tag in tags %}<a href="{{ tag.href }}">{{ tag.tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        </div>
+      </div>
+    </section>
+    <aside class="nf-sheet">
+      <p class="nf-kicker">{{ text_model }} {{ model }} · {{ text_stock }} {{ stock }}</p>
+      <h1>{{ heading_title }}</h1>
+      {% if manufacturer %}<a class="nf-maker" href="{{ manufacturers }}">{{ manufacturer }}</a>{% endif %}
+      {% if price %}
+      <div class="nf-sheet-price">
+        {% if special %}<span class="nf-price">{{ special }}</span><span class="nf-price-old">{{ price }}</span>{% else %}<span class="nf-price">{{ price }}</span>{% endif %}
+        {% if tax %}<span class="nf-quiet">{{ text_tax }} {{ tax }}</span>{% endif %}
+      </div>
+      {% endif %}
+      {% if discounts %}{% for discount in discounts %}<p class="nf-quiet">{{ discount.quantity }}{{ text_discount }}{{ discount.price }}</p>{% endfor %}{% endif %}
+      <div id="product">
+        <form id="form-product">
+          {% if options %}
+          {% for option in options %}
+          <div class="nf-opt">
+            <div class="nf-opt-label">{{ option.name }}</div>
+            {% if option.type == 'select' or option.type == 'radio' %}
+            <div class="nf-chips" id="input-option-{{ option.product_option_id }}">
+              {% for option_value in option.product_option_value %}
+              <label class="nf-chip"><input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" id="input-option-value-{{ option_value.product_option_value_id }}" /><span>{{ option_value.name }}{% if option_value.price %} {{ option_value.price_prefix }}{{ option_value.price }}{% endif %}</span></label>
+              {% endfor %}
+            </div>
+            {% endif %}
+            {% if option.type == 'checkbox' %}
+            <div class="nf-chips" id="input-option-{{ option.product_option_id }}">
+              {% for option_value in option.product_option_value %}
+              <label class="nf-chip"><input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" id="input-option-value-{{ option_value.product_option_value_id }}" /><span>{{ option_value.name }}</span></label>
+              {% endfor %}
+            </div>
+            {% endif %}
+            {% if option.type == 'text' %}
+            <input class="nf-input" type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" />
+            {% endif %}
+            {% if option.type == 'textarea' %}
+            <textarea class="nf-input" name="option[{{ option.product_option_id }}]" id="input-option-{{ option.product_option_id }}" rows="3">{{ option.value }}</textarea>
+            {% endif %}
+            {% if option.type == 'file' %}
+            <button type="button" id="button-upload-{{ option.product_option_id }}" data-oc-toggle="upload" data-oc-url="{{ upload }}" data-oc-target="#input-option-{{ option.product_option_id }}" data-oc-size-max="{{ config_file_max_size }}" data-oc-size-error="{{ error_upload_size }}" class="nf-pill">{{ button_upload }}</button>
+            <input type="hidden" name="option[{{ option.product_option_id }}]" value="" id="input-option-{{ option.product_option_id }}" />
+            {% endif %}
+            {% if option.type == 'date' %}<input class="nf-input" type="date" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" />{% endif %}
+            {% if option.type == 'time' %}<input class="nf-input" type="time" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" />{% endif %}
+            {% if option.type == 'datetime' %}<input class="nf-input" type="datetime-local" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option-{{ option.product_option_id }}" />{% endif %}
+            <div id="error-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
+          </div>
+          {% endfor %}
+          {% endif %}
+          {% if subscription_plans %}
+          <div class="nf-opt">
+            <div class="nf-opt-label">{{ text_subscription }}</div>
+            <select class="nf-input" name="subscription_plan_id" id="input-subscription">
+              <option value="">{{ text_select }}</option>
+              {% for subscription_plan in subscription_plans %}<option value="{{ subscription_plan.subscription_plan_id }}">{{ subscription_plan.name }}</option>{% endfor %}
+            </select>
+            {% for subscription_plan in subscription_plans %}<div id="subscription-description-{{ subscription_plan.subscription_plan_id }}" class="subscription d-none">{{ subscription_plan.description }}</div>{% endfor %}
+            <div id="error-subscription" class="invalid-feedback"></div>
+          </div>
+          {% endif %}
+          <div class="nf-buyline">
+            <div class="nf-qty">
+              <button type="button" data-nf-qty="-1">−</button>
+              <input type="text" name="quantity" value="{{ minimum }}" id="input-quantity" />
+              <button type="button" data-nf-qty="1">+</button>
+            </div>
+            <button type="submit" id="button-cart" class="nf-buy-go btn">{{ button_cart }}</button>
+          </div>
+          <input type="hidden" name="product_id" value="{{ product_id }}" id="input-product-id"/>
+          <div id="error-quantity" class="invalid-feedback"></div>
+          {% if minimum > 1 %}<p class="nf-quiet">{{ text_minimum }}</p>{% endif %}
+        </form>
+      </div>
+    </aside>
+  </div>
+  {{ related }}
+  {{ content_bottom }}
+</main>
+
 <script type="text/javascript"><!--
 $('#input-subscription').on('change', function(e) {
     var element = this;

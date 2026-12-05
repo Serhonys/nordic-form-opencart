@@ -386,3 +386,47 @@ textarea.nf-input { height: auto; min-height: 120px; padding: 10px 12px; }
 .nf-gallery .image > div img { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; }
 .nf-legend { font-family: var(--nf-display); font-size: 18px; border: 0; margin: 8px 0 14px; padding: 0; }
 .has-error .nf-input, .has-error.nf-field .nf-input { border-color: var(--nf-red); }
+
+/* document written for the AERO composition, not a default page */
+.nf-doc { width: min(1280px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 72px; }
+.nf-doc-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--nf-line); }
+.nf-doc-tools { display: flex; gap: 8px; }
+.nf-doc-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr); gap: 28px; align-items: start; }
+.nf-frame { margin: 0; background: #f5f5f4; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 12; }
+.nf-frame img, .nf-frame a { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nf-frame-empty { height: 100%; display: grid; place-items: center; color: #737373; }
+.nf-film { display: flex; gap: 8px; margin-top: 10px; }
+.nf-film button, .nf-film a { width: 76px; height: 76px; padding: 0; border-radius: 16px; overflow: hidden; border: 1px solid transparent; background: #f5f5f4; }
+.nf-film img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nf-film button.is-on { border-color: #111; }
+.nf-story { margin-top: 22px; background: #fff; border-radius: 24px; border: 1px solid var(--nf-line); overflow: hidden; }
+.nf-story-body { padding: 18px 20px 22px; }
+.nf-sheet { background: #fff; border: 1px solid var(--nf-line); border-radius: 28px; padding: 28px 26px; position: sticky; top: 84px; }
+.nf-sheet-static { position: static; }
+.nf-sheet h1, .nf-gate h1, .nf-doc > h1 { font-family: var(--nf-display); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; font-size: clamp(32px, 4vw, 48px); margin: 6px 0 10px; }
+.nf-kicker { font-family: var(--nf-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #737373; margin: 0; }
+.nf-maker { font-size: 13px; color: #525252; }
+.nf-sheet-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 14px 0; border-top: 1px solid var(--nf-line); border-bottom: 1px solid var(--nf-line); margin: 14px 0; }
+.nf-sheet-price .nf-price { font-size: 34px; font-weight: 700; letter-spacing: -0.04em; }
+.nf-quiet { color: #737373; font-size: 13px; margin: 6px 0; }
+.nf-buyline { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+.nf-buy-go { flex: 1; display: inline-flex; align-items: center; justify-content: center; height: 52px; border: 0; border-radius: 16px; background: #111; color: #fff; font-weight: 600; text-decoration: none; cursor: pointer; }
+.nf-one, .nf-pill { height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--nf-line); background: #fff; cursor: pointer; }
+.nf-one { display: flex; width: 100%; margin-top: 10px; align-items: center; justify-content: center; height: 48px; border-radius: 16px; }
+.nf-gate { min-height: 70vh; display: grid; place-items: center; }
+.nf-gate-card { width: min(440px, 100%); background: #fff; border: 1px solid var(--nf-line); border-radius: 28px; padding: 32px 28px; }
+.nf-gate-card .nf-input { margin-bottom: 12px; }
+.nf-gate-card .nf-buy-go { width: 100%; margin-top: 8px; }
+.nf-gate-alt { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 13px; }
+.nf-cart-doc { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.6fr); gap: 20px; align-items: start; }
+.nf-line { display: grid; grid-template-columns: 88px 1fr auto auto; gap: 14px; align-items: center; background: #fff; border: 1px solid var(--nf-line); border-radius: 20px; padding: 12px; margin-bottom: 10px; }
+.nf-line-photo img { width: 88px; height: 88px; object-fit: cover; border-radius: 14px; background: #f5f5f4; }
+.nf-line-name { font-weight: 600; }
+.nf-line-sum { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.nf-total { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.nf-companions { margin-top: 36px; }
+.nf-companions h2, .nf-story h2 { font-family: var(--nf-display); font-size: 22px; margin: 18px 0 10px; }
+@media (max-width: 900px) {
+  .nf-doc-grid, .nf-cart-doc, .nf-line { grid-template-columns: 1fr; }
+  .nf-sheet { position: static; }
+}
