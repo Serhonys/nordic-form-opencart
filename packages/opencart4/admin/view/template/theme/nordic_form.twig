@@ -15,28 +15,68 @@
     </div>
   </div>
   <div class="container-fluid">
-    <div class="card">
-      <div class="card-header">{{ text_edit }}</div>
-      <div class="card-body">
-        <form id="form-theme" action="{{ save }}" method="post" data-oc-toggle="ajax">
-          <div class="row mb-3">
-            <label class="col-sm-2 col-form-label">{{ entry_status }}</label>
-            <div class="col-sm-10">
-              <input type="hidden" name="theme_nordic_form_status" value="0"/>
-              <input type="checkbox" name="theme_nordic_form_status" value="1" class="form-check-input"{% if theme_nordic_form_status %} checked{% endif %}/>
-            </div>
+    <div id="nf-settings">
+      <style>
+        #nf-settings { max-width: 720px; font-family: Inter, system-ui, sans-serif; color: #111; }
+        #content > .page-header { background: #fafafa; border-bottom: 1px solid #e5e5e5; }
+        #content > .page-header .btn-primary { background: #111; border-color: #111; border-radius: 10px; }
+        #nf-settings .nf-sheet { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; overflow: hidden; }
+        #nf-settings .nf-sheet-h { display: flex; align-items: center; gap: 8px; padding: 16px 18px; background: #fafafa; border-bottom: 1px solid #e5e5e5; }
+        #nf-settings .nf-dot { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
+        #nf-settings .nf-sheet-h h2 { margin: 0; font-size: 14px; font-weight: 600; }
+        #nf-settings .nf-body { padding: 18px; }
+        #nf-settings .nf-k { margin: 16px 0 8px; font-size: 12px; font-weight: 600; }
+        #nf-settings .nf-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        #nf-settings .nf-choice { position: relative; display: block; padding: 12px; border: 1px solid #e5e5e5; border-radius: 12px; background: #fff; cursor: pointer; font-size: 12px; font-weight: 500; }
+        #nf-settings .nf-choice input { position: absolute; opacity: 0; }
+        #nf-settings .nf-choice:has(input:checked) { border-color: #111; background: #fafafa; }
+        #nf-settings .nf-swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-right: 6px; vertical-align: -2px; border: 1px solid rgba(0,0,0,.15); }
+        #nf-settings .nf-toggle { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; margin-bottom: 12px; border: 1px solid #e5e5e5; border-radius: 12px; background: #fafafa; cursor: pointer; font-weight: 500; }
+        #nf-settings .nf-toggle input { position: absolute; opacity: 0; }
+        #nf-settings .nf-toggle i { width: 40px; height: 22px; border-radius: 999px; background: #e5e5e5; position: relative; }
+        #nf-settings .nf-toggle i:after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
+        #nf-settings .nf-toggle input:checked + i { background: #16a34a; }
+        #nf-settings .nf-toggle input:checked + i:after { transform: translateX(18px); }
+        #nf-settings .nf-field { display: block; margin: 0 0 12px; }
+        #nf-settings .nf-field span { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 600; }
+        #nf-settings .nf-field input { width: 100%; height: 42px; border: 1px solid #e5e5e5; border-radius: 10px; padding: 0 12px; }
+        #nf-settings .nf-save { width: 100%; height: 46px; border: 0; border-radius: 10px; background: #111; color: #fff; font-weight: 600; }
+        #nf-settings .nf-help { font-size: 12px; color: #737373; }
+      </style>
+      <form id="form-theme" class="nf-sheet" action="{{ save }}" method="post" data-oc-toggle="ajax">
+        <div class="nf-sheet-h"><span class="nf-dot"></span><h2>Настройки интерфейса</h2></div>
+        <div class="nf-body">
+          <input type="hidden" name="theme_nordic_form_status" value="0"/>
+          <label class="nf-toggle"><span>{{ entry_status }}</span><input type="checkbox" name="theme_nordic_form_status" value="1"{% if theme_nordic_form_status %} checked{% endif %} /><i></i></label>
+          <label class="nf-field"><span>{{ entry_brand }}</span><input name="theme_nordic_form_brand" value="{{ theme_nordic_form_brand }}" /></label>
+          <label class="nf-field"><span>{{ entry_tagline }}</span><input name="theme_nordic_form_tagline" value="{{ theme_nordic_form_tagline }}" /></label>
+          <label class="nf-field"><span>{{ entry_phone }}</span><input name="theme_nordic_form_phone" value="{{ theme_nordic_form_phone }}" /></label>
+          <p class="nf-k">{{ entry_accent }}</p>
+          {% if theme_nordic_form_accent not in ['#111111','#16A34A','#2563EB','#DC2626'] %}
+          <input type="hidden" name="theme_nordic_form_accent" value="{{ theme_nordic_form_accent }}" />
+          {% endif %}
+          <div class="nf-choices">
+            {% for hex, name in {'#111111':'Черный', '#16A34A':'Зеленый', '#2563EB':'Синий', '#DC2626':'Красный'} %}
+            <label class="nf-choice"><input type="radio" name="theme_nordic_form_accent" value="{{ hex }}" {% if theme_nordic_form_accent == hex %}checked{% endif %} /><span><i class="nf-swatch" style="background:{{ hex }}"></i>{{ name }}</span></label>
+            {% endfor %}
           </div>
-          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_brand }}</label><div class="col-sm-10"><input class="form-control" name="theme_nordic_form_brand" value="{{ theme_nordic_form_brand }}"/></div></div>
-          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_tagline }}</label><div class="col-sm-10"><input class="form-control" name="theme_nordic_form_tagline" value="{{ theme_nordic_form_tagline }}"/></div></div>
-          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_phone }}</label><div class="col-sm-10"><input class="form-control" name="theme_nordic_form_phone" value="{{ theme_nordic_form_phone }}"/></div></div>
-          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_accent }}</label><div class="col-sm-10"><input class="form-control" name="theme_nordic_form_accent" value="{{ theme_nordic_form_accent }}"/></div></div>
-          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_shell }}</label><div class="col-sm-10"><select class="form-select" name="theme_nordic_form_shell"><option value="full"{% if theme_nordic_form_shell == 'full' %} selected{% endif %}>full</option><option value="capsule"{% if theme_nordic_form_shell == 'capsule' %} selected{% endif %}>capsule</option></select></div></div>
-          <div class="row mb-3"><label class="col-sm-2 col-form-label">{{ entry_mega }}</label><div class="col-sm-10"><select class="form-select" name="theme_nordic_form_mega">{% for n in ['01','02','03','04','05','06','07','08'] %}<option value="{{ n }}"{% if theme_nordic_form_mega == n %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></div></div>
+          <p class="nf-k">{{ entry_shell }}</p>
+          <div class="nf-choices">
+            <label class="nf-choice"><input type="radio" name="theme_nordic_form_shell" value="full" {% if theme_nordic_form_shell == 'full' %}checked{% endif %} /><span>На всю ширину</span></label>
+            <label class="nf-choice"><input type="radio" name="theme_nordic_form_shell" value="capsule" {% if theme_nordic_form_shell == 'capsule' %}checked{% endif %} /><span>Капсула</span></label>
+          </div>
+          <p class="nf-k">{{ entry_mega }}</p>
+          <div class="nf-choices">
+            {% for n, label in {'01':'01 Список','02':'02 Колонки','03':'03 Капсулы','04':'04 Теги','05':'05 Split','06':'06 Матрица','07':'07 Комнаты','08':'08 Алфавит'} %}
+            <label class="nf-choice"><input type="radio" name="theme_nordic_form_mega" value="{{ n }}" {% if theme_nordic_form_mega == n %}checked{% endif %} /><span>{{ label }}</span></label>
+            {% endfor %}
+          </div>
           <input type="hidden" name="theme_nordic_form_radius" value="{{ theme_nordic_form_radius }}"/>
-          <input type="hidden" name="theme_nordic_form_promo" value="{{ theme_nordic_form_promo }}"/>
-          <p class="text-muted">После сохранения: Система → Настройки → Тема = NORDIC FORM. Карточка товара, корзина и оформление заказа остаются на штатных шаблонах 4.1 (data-oc-toggle="ajax"), поверх них ложится nordic.css.</p>
-        </form>
-      </div>
+          <label class="nf-field" style="margin-top:14px"><span>Промо</span><input name="theme_nordic_form_promo" value="{{ theme_nordic_form_promo }}"/></label>
+          <p class="nf-help">После сохранения: Система → Настройки → Тема = NORDIC FORM.</p>
+          <button type="submit" class="nf-save">Сохранить</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>
