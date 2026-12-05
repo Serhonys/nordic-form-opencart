@@ -1,0 +1,6097 @@
+[
+  {
+    "route": "product/category",
+    "controller_file": "catalog/controller/product/category.php",
+    "method": "index",
+    "views": [
+      "product/category",
+      "error/not_found"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "categories",
+      "column_left",
+      "column_right",
+      "compare",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "description",
+      "footer",
+      "header",
+      "heading_title",
+      "limit",
+      "limits",
+      "order",
+      "pagination",
+      "products",
+      "results",
+      "sort",
+      "sorts",
+      "text_compare",
+      "text_empty",
+      "thumb"
+    ]
+  },
+  {
+    "route": "product/compare",
+    "controller_file": "catalog/controller/product/compare.php",
+    "method": "index",
+    "views": [
+      "product/compare"
+    ],
+    "data_keys": [
+      "attribute_groups",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "products",
+      "review_status",
+      "success"
+    ]
+  },
+  {
+    "route": "product/compare/add",
+    "controller_file": "catalog/controller/product/compare.php",
+    "method": "add",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "product/manufacturer",
+    "controller_file": "catalog/controller/product/manufacturer.php",
+    "method": "index",
+    "views": [
+      "product/manufacturer_list"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "categories",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header"
+    ]
+  },
+  {
+    "route": "product/manufacturer/info",
+    "controller_file": "catalog/controller/product/manufacturer.php",
+    "method": "info",
+    "views": [
+      "product/manufacturer_info",
+      "error/not_found"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "compare",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "description",
+      "footer",
+      "header",
+      "heading_title",
+      "limit",
+      "limits",
+      "order",
+      "pagination",
+      "products",
+      "results",
+      "sort",
+      "sorts",
+      "text_compare",
+      "text_error",
+      "thumb"
+    ]
+  },
+  {
+    "route": "product/product",
+    "controller_file": "catalog/controller/product/product.php",
+    "method": "index",
+    "views": [
+      "product/product",
+      "error/not_found"
+    ],
+    "data_keys": [
+      "attribute_groups",
+      "breadcrumbs",
+      "captcha",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "customer_name",
+      "description",
+      "discounts",
+      "footer",
+      "header",
+      "heading_title",
+      "images",
+      "manufacturer",
+      "manufacturers",
+      "minimum",
+      "model",
+      "options",
+      "points",
+      "popup",
+      "price",
+      "product_id",
+      "products",
+      "rating",
+      "recurrings",
+      "review_guest",
+      "review_status",
+      "reviews",
+      "reward",
+      "share",
+      "special",
+      "stock",
+      "tab_review",
+      "tags",
+      "tax",
+      "text_login",
+      "text_minimum",
+      "thumb"
+    ]
+  },
+  {
+    "route": "product/product/review",
+    "controller_file": "catalog/controller/product/product.php",
+    "method": "review",
+    "views": [
+      "product/review"
+    ],
+    "data_keys": [
+      "pagination",
+      "results",
+      "reviews"
+    ]
+  },
+  {
+    "route": "product/product/write",
+    "controller_file": "catalog/controller/product/product.php",
+    "method": "write",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "product/product/getRecurringDescription",
+    "controller_file": "catalog/controller/product/product.php",
+    "method": "getRecurringDescription",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "product/search",
+    "controller_file": "catalog/controller/product/search.php",
+    "method": "index",
+    "views": [
+      "product/search"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "categories",
+      "category_id",
+      "column_left",
+      "column_right",
+      "compare",
+      "content_bottom",
+      "content_top",
+      "description",
+      "footer",
+      "header",
+      "heading_title",
+      "limit",
+      "limits",
+      "order",
+      "pagination",
+      "products",
+      "results",
+      "search",
+      "sort",
+      "sorts",
+      "sub_category",
+      "text_compare"
+    ]
+  },
+  {
+    "route": "product/special",
+    "controller_file": "catalog/controller/product/special.php",
+    "method": "index",
+    "views": [
+      "product/special"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "compare",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "limit",
+      "limits",
+      "order",
+      "pagination",
+      "products",
+      "results",
+      "sort",
+      "sorts",
+      "text_compare"
+    ]
+  },
+  {
+    "route": "startup/error",
+    "controller_file": "catalog/controller/startup/error.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/error/handler",
+    "controller_file": "catalog/controller/startup/error.php",
+    "method": "handler",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/event",
+    "controller_file": "catalog/controller/startup/event.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/maintenance",
+    "controller_file": "catalog/controller/startup/maintenance.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/router",
+    "controller_file": "catalog/controller/startup/router.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/sass",
+    "controller_file": "catalog/controller/startup/sass.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/seo_url/__construct",
+    "controller_file": "catalog/controller/startup/seo_url.php",
+    "method": "__construct",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/seo_url",
+    "controller_file": "catalog/controller/startup/seo_url.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/seo_url/rewrite",
+    "controller_file": "catalog/controller/startup/seo_url.php",
+    "method": "rewrite",
+    "views": [],
+    "data_keys": [
+      "route"
+    ]
+  },
+  {
+    "route": "startup/session",
+    "controller_file": "catalog/controller/startup/session.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/startup/__isset",
+    "controller_file": "catalog/controller/startup/startup.php",
+    "method": "__isset",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "startup/startup",
+    "controller_file": "catalog/controller/startup/startup.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "information/contact",
+    "controller_file": "catalog/controller/information/contact.php",
+    "method": "index",
+    "views": [
+      "information/contact"
+    ],
+    "data_keys": [
+      "action",
+      "address",
+      "breadcrumbs",
+      "button_submit",
+      "captcha",
+      "column_left",
+      "column_right",
+      "comment",
+      "content_bottom",
+      "content_top",
+      "email",
+      "enquiry",
+      "error_email",
+      "error_enquiry",
+      "error_name",
+      "fax",
+      "footer",
+      "geocode",
+      "geocode_hl",
+      "header",
+      "image",
+      "locations",
+      "name",
+      "open",
+      "store",
+      "telephone"
+    ]
+  },
+  {
+    "route": "information/contact/success",
+    "controller_file": "catalog/controller/information/contact.php",
+    "method": "success",
+    "views": [
+      "common/success"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "text_message"
+    ]
+  },
+  {
+    "route": "information/information",
+    "controller_file": "catalog/controller/information/information.php",
+    "method": "index",
+    "views": [
+      "information/information",
+      "error/not_found"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "description",
+      "footer",
+      "header",
+      "heading_title",
+      "text_error"
+    ]
+  },
+  {
+    "route": "information/information/agree",
+    "controller_file": "catalog/controller/information/information.php",
+    "method": "agree",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "information/sitemap",
+    "controller_file": "catalog/controller/information/sitemap.php",
+    "method": "index",
+    "views": [
+      "information/sitemap"
+    ],
+    "data_keys": [
+      "account",
+      "address",
+      "breadcrumbs",
+      "cart",
+      "categories",
+      "checkout",
+      "column_left",
+      "column_right",
+      "contact",
+      "content_bottom",
+      "content_top",
+      "download",
+      "edit",
+      "footer",
+      "header",
+      "history",
+      "informations",
+      "password",
+      "search",
+      "special"
+    ]
+  },
+  {
+    "route": "mail/affiliate",
+    "controller_file": "catalog/controller/mail/affiliate.php",
+    "method": "index",
+    "views": [
+      "mail/affiliate"
+    ],
+    "data_keys": [
+      "approval",
+      "login",
+      "store",
+      "text_approval",
+      "text_login",
+      "text_service",
+      "text_thanks",
+      "text_welcome"
+    ]
+  },
+  {
+    "route": "mail/affiliate/alert",
+    "controller_file": "catalog/controller/mail/affiliate.php",
+    "method": "alert",
+    "views": [
+      "mail/affiliate_alert"
+    ],
+    "data_keys": [
+      "company",
+      "customer_group",
+      "email",
+      "firstname",
+      "lastname",
+      "telephone",
+      "text_customer_group",
+      "text_email",
+      "text_firstname",
+      "text_lastname",
+      "text_signup",
+      "text_telephone",
+      "text_website",
+      "website"
+    ]
+  },
+  {
+    "route": "mail/forgotten",
+    "controller_file": "catalog/controller/mail/forgotten.php",
+    "method": "index",
+    "views": [
+      "mail/forgotten"
+    ],
+    "data_keys": [
+      "ip",
+      "reset",
+      "text_change",
+      "text_greeting",
+      "text_ip"
+    ]
+  },
+  {
+    "route": "mail/order",
+    "controller_file": "catalog/controller/mail/order.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "mail/order/add",
+    "controller_file": "catalog/controller/mail/order.php",
+    "method": "add",
+    "views": [
+      "mail/order_add"
+    ],
+    "data_keys": [
+      "comment",
+      "customer_id",
+      "date_added",
+      "download",
+      "email",
+      "ip",
+      "link",
+      "logo",
+      "order_id",
+      "order_status",
+      "payment_address",
+      "payment_method",
+      "products",
+      "shipping_address",
+      "shipping_method",
+      "store_name",
+      "store_url",
+      "telephone",
+      "text_date_added",
+      "text_download",
+      "text_email",
+      "text_footer",
+      "text_greeting",
+      "text_instruction",
+      "text_ip",
+      "text_link",
+      "text_model",
+      "text_order_detail",
+      "text_order_id",
+      "text_order_status",
+      "text_payment_address",
+      "text_payment_method",
+      "text_price",
+      "text_product",
+      "text_quantity",
+      "text_shipping_address",
+      "text_shipping_method",
+      "text_telephone",
+      "text_total",
+      "title",
+      "totals",
+      "vouchers"
+    ]
+  },
+  {
+    "route": "mail/order/edit",
+    "controller_file": "catalog/controller/mail/order.php",
+    "method": "edit",
+    "views": [
+      "mail/order_edit"
+    ],
+    "data_keys": [
+      "comment",
+      "date_added",
+      "link",
+      "order_id",
+      "order_status",
+      "text_comment",
+      "text_date_added",
+      "text_footer",
+      "text_link",
+      "text_order_id",
+      "text_order_status"
+    ]
+  },
+  {
+    "route": "mail/order/alert",
+    "controller_file": "catalog/controller/mail/order.php",
+    "method": "alert",
+    "views": [
+      "mail/order_alert"
+    ],
+    "data_keys": [
+      "comment",
+      "date_added",
+      "order_id",
+      "order_status",
+      "products",
+      "text_comment",
+      "text_date_added",
+      "text_order_id",
+      "text_order_status",
+      "text_product",
+      "text_received",
+      "text_total",
+      "totals",
+      "vouchers"
+    ]
+  },
+  {
+    "route": "mail/register",
+    "controller_file": "catalog/controller/mail/register.php",
+    "method": "index",
+    "views": [
+      "mail/register"
+    ],
+    "data_keys": [
+      "approval",
+      "login",
+      "store",
+      "text_approval",
+      "text_login",
+      "text_service",
+      "text_thanks",
+      "text_welcome"
+    ]
+  },
+  {
+    "route": "mail/register/alert",
+    "controller_file": "catalog/controller/mail/register.php",
+    "method": "alert",
+    "views": [
+      "mail/register_alert"
+    ],
+    "data_keys": [
+      "customer_group",
+      "email",
+      "firstname",
+      "lastname",
+      "telephone",
+      "text_customer_group",
+      "text_email",
+      "text_firstname",
+      "text_lastname",
+      "text_signup",
+      "text_telephone"
+    ]
+  },
+  {
+    "route": "mail/transaction",
+    "controller_file": "catalog/controller/mail/transaction.php",
+    "method": "index",
+    "views": [
+      "mail/transaction"
+    ],
+    "data_keys": [
+      "amount",
+      "text_amount",
+      "text_received",
+      "text_total",
+      "total"
+    ]
+  },
+  {
+    "route": "affiliate/login",
+    "controller_file": "catalog/controller/affiliate/login.php",
+    "method": "index",
+    "views": [
+      "affiliate/login"
+    ],
+    "data_keys": [
+      "action",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "email",
+      "error_warning",
+      "footer",
+      "forgotten",
+      "header",
+      "password",
+      "redirect",
+      "register",
+      "success",
+      "text_description"
+    ]
+  },
+  {
+    "route": "affiliate/register",
+    "controller_file": "catalog/controller/affiliate/register.php",
+    "method": "index",
+    "views": [
+      "affiliate/register"
+    ],
+    "data_keys": [
+      "action",
+      "agree",
+      "bank_account_name",
+      "bank_account_number",
+      "bank_branch_number",
+      "bank_name",
+      "bank_swift_code",
+      "breadcrumbs",
+      "captcha",
+      "cheque",
+      "column_left",
+      "column_right",
+      "company",
+      "confirm",
+      "content_bottom",
+      "content_top",
+      "custom_fields",
+      "customer_group_id",
+      "customer_groups",
+      "email",
+      "error_bank_account_name",
+      "error_bank_account_number",
+      "error_cheque",
+      "error_confirm",
+      "error_custom_field",
+      "error_email",
+      "error_firstname",
+      "error_lastname",
+      "error_password",
+      "error_paypal",
+      "error_telephone",
+      "error_warning",
+      "firstname",
+      "footer",
+      "header",
+      "lastname",
+      "password",
+      "payment",
+      "paypal",
+      "register_custom_field",
+      "tax",
+      "telephone",
+      "text_account_already",
+      "text_agree",
+      "website"
+    ]
+  },
+  {
+    "route": "affiliate/success",
+    "controller_file": "catalog/controller/affiliate/success.php",
+    "method": "index",
+    "views": [
+      "common/success"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "button_continue",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "text_message"
+    ]
+  },
+  {
+    "route": "common/cart",
+    "controller_file": "catalog/controller/common/cart.php",
+    "method": "index",
+    "views": [
+      "common/cart"
+    ],
+    "data_keys": [
+      "cart",
+      "checkout",
+      "products",
+      "text_items",
+      "totals",
+      "vouchers"
+    ]
+  },
+  {
+    "route": "common/cart/info",
+    "controller_file": "catalog/controller/common/cart.php",
+    "method": "info",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "common/column_left",
+    "controller_file": "catalog/controller/common/column_left.php",
+    "method": "index",
+    "views": [
+      "common/column_left"
+    ],
+    "data_keys": [
+      "modules"
+    ]
+  },
+  {
+    "route": "common/column_right",
+    "controller_file": "catalog/controller/common/column_right.php",
+    "method": "index",
+    "views": [
+      "common/column_right"
+    ],
+    "data_keys": [
+      "modules"
+    ]
+  },
+  {
+    "route": "common/content_bottom",
+    "controller_file": "catalog/controller/common/content_bottom.php",
+    "method": "index",
+    "views": [
+      "common/content_bottom"
+    ],
+    "data_keys": [
+      "modules"
+    ]
+  },
+  {
+    "route": "common/content_top",
+    "controller_file": "catalog/controller/common/content_top.php",
+    "method": "index",
+    "views": [
+      "common/content_top"
+    ],
+    "data_keys": [
+      "modules"
+    ]
+  },
+  {
+    "route": "common/currency",
+    "controller_file": "catalog/controller/common/currency.php",
+    "method": "index",
+    "views": [
+      "common/currency"
+    ],
+    "data_keys": [
+      "action",
+      "code",
+      "currencies",
+      "redirect"
+    ]
+  },
+  {
+    "route": "common/currency/currency",
+    "controller_file": "catalog/controller/common/currency.php",
+    "method": "currency",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "common/footer",
+    "controller_file": "catalog/controller/common/footer.php",
+    "method": "index",
+    "views": [
+      "common/footer"
+    ],
+    "data_keys": [
+      "account",
+      "affiliate",
+      "contact",
+      "informations",
+      "manufacturer",
+      "newsletter",
+      "order",
+      "powered",
+      "return",
+      "scripts",
+      "sitemap",
+      "special",
+      "styles",
+      "tracking",
+      "voucher",
+      "wishlist"
+    ]
+  },
+  {
+    "route": "common/header",
+    "controller_file": "catalog/controller/common/header.php",
+    "method": "index",
+    "views": [
+      "common/header"
+    ],
+    "data_keys": [
+      "account",
+      "analytics",
+      "base",
+      "blog_menu",
+      "cart",
+      "checkout",
+      "contact",
+      "currency",
+      "description",
+      "direction",
+      "download",
+      "home",
+      "keywords",
+      "lang",
+      "language",
+      "links",
+      "logged",
+      "login",
+      "logo",
+      "logout",
+      "menu",
+      "name",
+      "og_image",
+      "og_url",
+      "order",
+      "register",
+      "robots",
+      "scripts",
+      "search",
+      "shopping_cart",
+      "styles",
+      "telephone",
+      "text_logged",
+      "text_wishlist",
+      "title",
+      "transaction",
+      "wishlist"
+    ]
+  },
+  {
+    "route": "common/home",
+    "controller_file": "catalog/controller/common/home.php",
+    "method": "index",
+    "views": [
+      "common/home"
+    ],
+    "data_keys": [
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "footer",
+      "header"
+    ]
+  },
+  {
+    "route": "common/language",
+    "controller_file": "catalog/controller/common/language.php",
+    "method": "index",
+    "views": [
+      "common/language"
+    ],
+    "data_keys": [
+      "action",
+      "code",
+      "languages",
+      "redirect"
+    ]
+  },
+  {
+    "route": "common/language/language",
+    "controller_file": "catalog/controller/common/language.php",
+    "method": "language",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "common/maintenance",
+    "controller_file": "catalog/controller/common/maintenance.php",
+    "method": "index",
+    "views": [
+      "common/maintenance"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "footer",
+      "header",
+      "message"
+    ]
+  },
+  {
+    "route": "common/menu",
+    "controller_file": "catalog/controller/common/menu.php",
+    "method": "index",
+    "views": [
+      "common/menu"
+    ],
+    "data_keys": [
+      "categories"
+    ]
+  },
+  {
+    "route": "common/search",
+    "controller_file": "catalog/controller/common/search.php",
+    "method": "index",
+    "views": [
+      "common/search"
+    ],
+    "data_keys": [
+      "search",
+      "text_search"
+    ]
+  },
+  {
+    "route": "error/not_found",
+    "controller_file": "catalog/controller/error/not_found.php",
+    "method": "index",
+    "views": [
+      "error/not_found"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header"
+    ]
+  },
+  {
+    "route": "checkout/cart",
+    "controller_file": "catalog/controller/checkout/cart.php",
+    "method": "index",
+    "views": [
+      "checkout/cart",
+      "error/not_found"
+    ],
+    "data_keys": [
+      "action",
+      "attention",
+      "breadcrumbs",
+      "checkout",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "error_warning",
+      "footer",
+      "header",
+      "modules",
+      "products",
+      "success",
+      "text_error",
+      "totals",
+      "vouchers",
+      "weight"
+    ]
+  },
+  {
+    "route": "checkout/cart/add",
+    "controller_file": "catalog/controller/checkout/cart.php",
+    "method": "add",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/cart/edit",
+    "controller_file": "catalog/controller/checkout/cart.php",
+    "method": "edit",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/cart/remove",
+    "controller_file": "catalog/controller/checkout/cart.php",
+    "method": "remove",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/checkout",
+    "controller_file": "catalog/controller/checkout/checkout.php",
+    "method": "index",
+    "views": [
+      "checkout/checkout"
+    ],
+    "data_keys": [
+      "account",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "error_warning",
+      "footer",
+      "header",
+      "logged",
+      "shipping_required",
+      "text_checkout_account",
+      "text_checkout_confirm",
+      "text_checkout_option",
+      "text_checkout_payment_address",
+      "text_checkout_payment_method",
+      "text_checkout_shipping_address",
+      "text_checkout_shipping_method"
+    ]
+  },
+  {
+    "route": "checkout/checkout/country",
+    "controller_file": "catalog/controller/checkout/checkout.php",
+    "method": "country",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/checkout/customfield",
+    "controller_file": "catalog/controller/checkout/checkout.php",
+    "method": "customfield",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/confirm",
+    "controller_file": "catalog/controller/checkout/confirm.php",
+    "method": "index",
+    "views": [
+      "checkout/confirm"
+    ],
+    "data_keys": [
+      "payment",
+      "products",
+      "redirect",
+      "totals",
+      "vouchers"
+    ]
+  },
+  {
+    "route": "checkout/failure",
+    "controller_file": "catalog/controller/checkout/failure.php",
+    "method": "index",
+    "views": [
+      "common/success"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "text_message"
+    ]
+  },
+  {
+    "route": "checkout/guest",
+    "controller_file": "catalog/controller/checkout/guest.php",
+    "method": "index",
+    "views": [
+      "checkout/guest"
+    ],
+    "data_keys": [
+      "address_1",
+      "address_2",
+      "captcha",
+      "city",
+      "company",
+      "countries",
+      "country_id",
+      "custom_fields",
+      "customer_group_id",
+      "customer_groups",
+      "email",
+      "firstname",
+      "guest_custom_field",
+      "lastname",
+      "postcode",
+      "shipping_address",
+      "shipping_required",
+      "telephone",
+      "zone_id"
+    ]
+  },
+  {
+    "route": "checkout/guest/save",
+    "controller_file": "catalog/controller/checkout/guest.php",
+    "method": "save",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/guest_shipping",
+    "controller_file": "catalog/controller/checkout/guest_shipping.php",
+    "method": "index",
+    "views": [
+      "checkout/guest_shipping"
+    ],
+    "data_keys": [
+      "address_1",
+      "address_2",
+      "address_custom_field",
+      "city",
+      "company",
+      "countries",
+      "country_id",
+      "custom_fields",
+      "firstname",
+      "lastname",
+      "postcode",
+      "zone_id"
+    ]
+  },
+  {
+    "route": "checkout/guest_shipping/save",
+    "controller_file": "catalog/controller/checkout/guest_shipping.php",
+    "method": "save",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/login",
+    "controller_file": "catalog/controller/checkout/login.php",
+    "method": "index",
+    "views": [
+      "checkout/login"
+    ],
+    "data_keys": [
+      "account",
+      "checkout_guest",
+      "forgotten"
+    ]
+  },
+  {
+    "route": "checkout/login/save",
+    "controller_file": "catalog/controller/checkout/login.php",
+    "method": "save",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/payment_address",
+    "controller_file": "catalog/controller/checkout/payment_address.php",
+    "method": "index",
+    "views": [
+      "checkout/payment_address"
+    ],
+    "data_keys": [
+      "address_id",
+      "addresses",
+      "countries",
+      "country_id",
+      "custom_fields",
+      "payment_address_custom_field",
+      "zone_id"
+    ]
+  },
+  {
+    "route": "checkout/payment_address/save",
+    "controller_file": "catalog/controller/checkout/payment_address.php",
+    "method": "save",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/payment_method",
+    "controller_file": "catalog/controller/checkout/payment_method.php",
+    "method": "index",
+    "views": [
+      "checkout/payment_method"
+    ],
+    "data_keys": [
+      "agree",
+      "code",
+      "comment",
+      "error_warning",
+      "payment_methods",
+      "scripts",
+      "text_agree"
+    ]
+  },
+  {
+    "route": "checkout/payment_method/save",
+    "controller_file": "catalog/controller/checkout/payment_method.php",
+    "method": "save",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/register",
+    "controller_file": "catalog/controller/checkout/register.php",
+    "method": "index",
+    "views": [
+      "checkout/register"
+    ],
+    "data_keys": [
+      "captcha",
+      "countries",
+      "country_id",
+      "custom_fields",
+      "customer_group_id",
+      "customer_groups",
+      "entry_newsletter",
+      "postcode",
+      "shipping_required",
+      "text_agree",
+      "zone_id"
+    ]
+  },
+  {
+    "route": "checkout/register/save",
+    "controller_file": "catalog/controller/checkout/register.php",
+    "method": "save",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/shipping_address",
+    "controller_file": "catalog/controller/checkout/shipping_address.php",
+    "method": "index",
+    "views": [
+      "checkout/shipping_address"
+    ],
+    "data_keys": [
+      "address_id",
+      "addresses",
+      "countries",
+      "country_id",
+      "custom_fields",
+      "postcode",
+      "shipping_address_custom_field",
+      "zone_id"
+    ]
+  },
+  {
+    "route": "checkout/shipping_address/save",
+    "controller_file": "catalog/controller/checkout/shipping_address.php",
+    "method": "save",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/shipping_method",
+    "controller_file": "catalog/controller/checkout/shipping_method.php",
+    "method": "index",
+    "views": [
+      "checkout/shipping_method"
+    ],
+    "data_keys": [
+      "code",
+      "comment",
+      "error_warning",
+      "shipping_methods"
+    ]
+  },
+  {
+    "route": "checkout/shipping_method/save",
+    "controller_file": "catalog/controller/checkout/shipping_method.php",
+    "method": "save",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "checkout/success",
+    "controller_file": "catalog/controller/checkout/success.php",
+    "method": "index",
+    "views": [
+      "common/success"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "heading_title",
+      "text_message"
+    ]
+  },
+  {
+    "route": "blog/article",
+    "controller_file": "catalog/controller/blog/article.php",
+    "method": "index",
+    "views": [
+      "blog/article",
+      "error/not_found"
+    ],
+    "data_keys": [
+      "article_id",
+      "article_review",
+      "articles",
+      "breadcrumbs",
+      "button_cart",
+      "button_compare",
+      "button_continue",
+      "button_more",
+      "button_wishlist",
+      "captcha",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "customer_name",
+      "description",
+      "download_status",
+      "downloads",
+      "entry_bad",
+      "entry_captcha",
+      "entry_good",
+      "entry_name",
+      "entry_rating",
+      "entry_review",
+      "footer",
+      "gstatus",
+      "header",
+      "heading_title",
+      "products",
+      "rating",
+      "review_guest",
+      "review_status",
+      "reviews",
+      "text_error",
+      "text_loading",
+      "text_login",
+      "text_note",
+      "text_related",
+      "text_related_product",
+      "text_select",
+      "text_share",
+      "text_tax",
+      "text_views",
+      "text_wait",
+      "text_write"
+    ]
+  },
+  {
+    "route": "blog/article/download",
+    "controller_file": "catalog/controller/blog/article.php",
+    "method": "download",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "blog/article/review",
+    "controller_file": "catalog/controller/blog/article.php",
+    "method": "review",
+    "views": [
+      "blog/review"
+    ],
+    "data_keys": [
+      "pagination",
+      "results",
+      "reviews",
+      "text_no_reviews",
+      "text_on"
+    ]
+  },
+  {
+    "route": "blog/article/write",
+    "controller_file": "catalog/controller/blog/article.php",
+    "method": "write",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "blog/category",
+    "controller_file": "catalog/controller/blog/category.php",
+    "method": "index",
+    "views": [
+      "blog/category",
+      "error/not_found"
+    ],
+    "data_keys": [
+      "articles",
+      "breadcrumbs",
+      "button_continue",
+      "button_grid",
+      "button_list",
+      "button_more",
+      "categories",
+      "column_left",
+      "column_right",
+      "configblog_review_status",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "description",
+      "footer",
+      "header",
+      "heading_title",
+      "limit",
+      "limits",
+      "order",
+      "pagination",
+      "results",
+      "sort",
+      "sorts",
+      "text_empty",
+      "text_error",
+      "text_limit",
+      "text_refine",
+      "text_sort",
+      "text_views",
+      "thumb"
+    ]
+  },
+  {
+    "route": "blog/latest",
+    "controller_file": "catalog/controller/blog/latest.php",
+    "method": "index",
+    "views": [
+      "blog/latest"
+    ],
+    "data_keys": [
+      "article_total",
+      "articles",
+      "breadcrumbs",
+      "button_continue",
+      "button_more",
+      "column_left",
+      "column_right",
+      "configblog_review_status",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "heading_title",
+      "limit",
+      "limits",
+      "order",
+      "pagination",
+      "sort",
+      "sorts",
+      "text_display",
+      "text_empty",
+      "text_grid",
+      "text_limit",
+      "text_list",
+      "text_refine",
+      "text_sort",
+      "text_sort_by",
+      "text_sort_date",
+      "text_sort_name",
+      "text_sort_rated",
+      "text_sort_viewed",
+      "text_views"
+    ]
+  },
+  {
+    "route": "blog/menu",
+    "controller_file": "catalog/controller/blog/menu.php",
+    "method": "index",
+    "views": [
+      "blog/menu"
+    ],
+    "data_keys": [
+      "blog",
+      "categories",
+      "text_all",
+      "text_blog"
+    ]
+  },
+  {
+    "route": "account/account",
+    "controller_file": "catalog/controller/account/account.php",
+    "method": "index",
+    "views": [
+      "account/account"
+    ],
+    "data_keys": [
+      "address",
+      "affiliate",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "credit_cards",
+      "download",
+      "edit",
+      "footer",
+      "header",
+      "newsletter",
+      "order",
+      "password",
+      "recurring",
+      "return",
+      "reward",
+      "success",
+      "tracking",
+      "transaction",
+      "wishlist"
+    ]
+  },
+  {
+    "route": "account/account/country",
+    "controller_file": "catalog/controller/account/account.php",
+    "method": "country",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/address",
+    "controller_file": "catalog/controller/account/address.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/address/add",
+    "controller_file": "catalog/controller/account/address.php",
+    "method": "add",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/address/edit",
+    "controller_file": "catalog/controller/account/address.php",
+    "method": "edit",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/address/delete",
+    "controller_file": "catalog/controller/account/address.php",
+    "method": "delete",
+    "views": [
+      "account/address_list",
+      "account/address_form"
+    ],
+    "data_keys": [
+      "action",
+      "add",
+      "address_1",
+      "address_2",
+      "address_custom_field",
+      "addresses",
+      "back",
+      "breadcrumbs",
+      "city",
+      "column_left",
+      "column_right",
+      "company",
+      "content_bottom",
+      "content_top",
+      "countries",
+      "country_id",
+      "custom_fields",
+      "default",
+      "error_address_1",
+      "error_city",
+      "error_country",
+      "error_custom_field",
+      "error_firstname",
+      "error_lastname",
+      "error_postcode",
+      "error_warning",
+      "error_zone",
+      "firstname",
+      "footer",
+      "header",
+      "lastname",
+      "postcode",
+      "success",
+      "text_address",
+      "zone_id"
+    ]
+  },
+  {
+    "route": "account/affiliate/add",
+    "controller_file": "catalog/controller/account/affiliate.php",
+    "method": "add",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/affiliate/edit",
+    "controller_file": "catalog/controller/account/affiliate.php",
+    "method": "edit",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/affiliate/getForm",
+    "controller_file": "catalog/controller/account/affiliate.php",
+    "method": "getForm",
+    "views": [
+      "account/affiliate"
+    ],
+    "data_keys": [
+      "action",
+      "affiliate_custom_field",
+      "agree",
+      "back",
+      "bank_account_name",
+      "bank_account_number",
+      "bank_branch_number",
+      "bank_name",
+      "bank_swift_code",
+      "breadcrumbs",
+      "cheque",
+      "column_left",
+      "column_right",
+      "company",
+      "content_bottom",
+      "content_top",
+      "custom_fields",
+      "error_bank_account_name",
+      "error_bank_account_number",
+      "error_cheque",
+      "error_custom_field",
+      "error_paypal",
+      "error_warning",
+      "footer",
+      "header",
+      "payment",
+      "paypal",
+      "tax",
+      "text_agree",
+      "website"
+    ]
+  },
+  {
+    "route": "account/download",
+    "controller_file": "catalog/controller/account/download.php",
+    "method": "index",
+    "views": [
+      "account/download"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "downloads",
+      "footer",
+      "header",
+      "pagination",
+      "results"
+    ]
+  },
+  {
+    "route": "account/download/download",
+    "controller_file": "catalog/controller/account/download.php",
+    "method": "download",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/edit",
+    "controller_file": "catalog/controller/account/edit.php",
+    "method": "index",
+    "views": [
+      "account/edit"
+    ],
+    "data_keys": [
+      "account_custom_field",
+      "action",
+      "back",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "custom_fields",
+      "email",
+      "error_custom_field",
+      "error_email",
+      "error_firstname",
+      "error_lastname",
+      "error_telephone",
+      "error_warning",
+      "firstname",
+      "footer",
+      "header",
+      "lastname",
+      "telephone"
+    ]
+  },
+  {
+    "route": "account/forgotten",
+    "controller_file": "catalog/controller/account/forgotten.php",
+    "method": "index",
+    "views": [
+      "account/forgotten"
+    ],
+    "data_keys": [
+      "action",
+      "back",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "email",
+      "error_warning",
+      "footer",
+      "header"
+    ]
+  },
+  {
+    "route": "account/login",
+    "controller_file": "catalog/controller/account/login.php",
+    "method": "index",
+    "views": [
+      "account/login"
+    ],
+    "data_keys": [
+      "action",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "email",
+      "error_warning",
+      "footer",
+      "forgotten",
+      "header",
+      "password",
+      "redirect",
+      "register",
+      "success"
+    ]
+  },
+  {
+    "route": "account/logout",
+    "controller_file": "catalog/controller/account/logout.php",
+    "method": "index",
+    "views": [
+      "common/success"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header"
+    ]
+  },
+  {
+    "route": "account/newsletter",
+    "controller_file": "catalog/controller/account/newsletter.php",
+    "method": "index",
+    "views": [
+      "account/newsletter"
+    ],
+    "data_keys": [
+      "action",
+      "back",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "footer",
+      "header",
+      "newsletter"
+    ]
+  },
+  {
+    "route": "account/order",
+    "controller_file": "catalog/controller/account/order.php",
+    "method": "index",
+    "views": [
+      "account/order_list"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "orders",
+      "pagination",
+      "results"
+    ]
+  },
+  {
+    "route": "account/order/info",
+    "controller_file": "catalog/controller/account/order.php",
+    "method": "info",
+    "views": [
+      "account/order_info"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "comment",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "date_added",
+      "error_warning",
+      "footer",
+      "header",
+      "histories",
+      "invoice_no",
+      "order_id",
+      "payment_address",
+      "payment_method",
+      "products",
+      "shipping_address",
+      "shipping_method",
+      "success",
+      "totals",
+      "vouchers"
+    ]
+  },
+  {
+    "route": "account/order/reorder",
+    "controller_file": "catalog/controller/account/order.php",
+    "method": "reorder",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/password",
+    "controller_file": "catalog/controller/account/password.php",
+    "method": "index",
+    "views": [
+      "account/password"
+    ],
+    "data_keys": [
+      "action",
+      "back",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "confirm",
+      "content_bottom",
+      "content_top",
+      "error_confirm",
+      "error_password",
+      "footer",
+      "header",
+      "password"
+    ]
+  },
+  {
+    "route": "account/recurring",
+    "controller_file": "catalog/controller/account/recurring.php",
+    "method": "index",
+    "views": [
+      "account/recurring_list"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "pagination",
+      "recurrings"
+    ]
+  },
+  {
+    "route": "account/recurring/info",
+    "controller_file": "catalog/controller/account/recurring.php",
+    "method": "info",
+    "views": [
+      "account/recurring_info",
+      "error/not_found"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "date_added",
+      "footer",
+      "header",
+      "order",
+      "order_id",
+      "order_recurring_id",
+      "payment_method",
+      "product",
+      "product_name",
+      "product_quantity",
+      "recurring",
+      "recurring_description",
+      "reference",
+      "status",
+      "transactions"
+    ]
+  },
+  {
+    "route": "account/register",
+    "controller_file": "catalog/controller/account/register.php",
+    "method": "index",
+    "views": [
+      "account/register"
+    ],
+    "data_keys": [
+      "action",
+      "agree",
+      "breadcrumbs",
+      "captcha",
+      "column_left",
+      "column_right",
+      "confirm",
+      "content_bottom",
+      "content_top",
+      "custom_fields",
+      "customer_group_id",
+      "customer_groups",
+      "email",
+      "error_confirm",
+      "error_custom_field",
+      "error_email",
+      "error_firstname",
+      "error_lastname",
+      "error_password",
+      "error_telephone",
+      "error_warning",
+      "firstname",
+      "footer",
+      "header",
+      "lastname",
+      "newsletter",
+      "password",
+      "register_custom_field",
+      "telephone",
+      "text_account_already",
+      "text_agree"
+    ]
+  },
+  {
+    "route": "account/register/customfield",
+    "controller_file": "catalog/controller/account/register.php",
+    "method": "customfield",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/reset",
+    "controller_file": "catalog/controller/account/reset.php",
+    "method": "index",
+    "views": [
+      "account/reset"
+    ],
+    "data_keys": [
+      "action",
+      "back",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "confirm",
+      "content_bottom",
+      "content_top",
+      "error_confirm",
+      "error_password",
+      "footer",
+      "header",
+      "password"
+    ]
+  },
+  {
+    "route": "account/return",
+    "controller_file": "catalog/controller/account/return.php",
+    "method": "index",
+    "views": [
+      "account/return_list"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "pagination",
+      "results",
+      "returns"
+    ]
+  },
+  {
+    "route": "account/return/info",
+    "controller_file": "catalog/controller/account/return.php",
+    "method": "info",
+    "views": [
+      "account/return_info",
+      "error/not_found"
+    ],
+    "data_keys": [
+      "action",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "comment",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "date_added",
+      "date_ordered",
+      "email",
+      "firstname",
+      "footer",
+      "header",
+      "histories",
+      "lastname",
+      "model",
+      "opened",
+      "order_id",
+      "product",
+      "quantity",
+      "reason",
+      "return_id",
+      "telephone"
+    ]
+  },
+  {
+    "route": "account/return/add",
+    "controller_file": "catalog/controller/account/return.php",
+    "method": "add",
+    "views": [
+      "account/return_form"
+    ],
+    "data_keys": [
+      "action",
+      "agree",
+      "back",
+      "breadcrumbs",
+      "captcha",
+      "column_left",
+      "column_right",
+      "comment",
+      "content_bottom",
+      "content_top",
+      "date_ordered",
+      "email",
+      "error_email",
+      "error_firstname",
+      "error_lastname",
+      "error_model",
+      "error_order_id",
+      "error_product",
+      "error_reason",
+      "error_telephone",
+      "error_warning",
+      "firstname",
+      "footer",
+      "header",
+      "lastname",
+      "model",
+      "opened",
+      "order_id",
+      "product",
+      "product_id",
+      "quantity",
+      "return_reason_id",
+      "return_reasons",
+      "telephone",
+      "text_agree"
+    ]
+  },
+  {
+    "route": "account/return/success",
+    "controller_file": "catalog/controller/account/return.php",
+    "method": "success",
+    "views": [
+      "common/success"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header"
+    ]
+  },
+  {
+    "route": "account/reward",
+    "controller_file": "catalog/controller/account/reward.php",
+    "method": "index",
+    "views": [
+      "account/reward"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "pagination",
+      "results",
+      "rewards",
+      "total"
+    ]
+  },
+  {
+    "route": "account/success",
+    "controller_file": "catalog/controller/account/success.php",
+    "method": "index",
+    "views": [
+      "common/success"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "text_message"
+    ]
+  },
+  {
+    "route": "account/tracking",
+    "controller_file": "catalog/controller/account/tracking.php",
+    "method": "index",
+    "views": [
+      "account/tracking"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "code",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "text_description"
+    ]
+  },
+  {
+    "route": "account/tracking/autocomplete",
+    "controller_file": "catalog/controller/account/tracking.php",
+    "method": "autocomplete",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "account/transaction",
+    "controller_file": "catalog/controller/account/transaction.php",
+    "method": "index",
+    "views": [
+      "account/transaction"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_amount",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "pagination",
+      "results",
+      "total",
+      "transactions"
+    ]
+  },
+  {
+    "route": "account/voucher",
+    "controller_file": "catalog/controller/account/voucher.php",
+    "method": "index",
+    "views": [
+      "account/voucher"
+    ],
+    "data_keys": [
+      "action",
+      "agree",
+      "amount",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "error_amount",
+      "error_from_email",
+      "error_from_name",
+      "error_theme",
+      "error_to_email",
+      "error_to_name",
+      "error_warning",
+      "footer",
+      "from_email",
+      "from_name",
+      "header",
+      "help_amount",
+      "message",
+      "to_email",
+      "to_name",
+      "voucher_theme_id",
+      "voucher_themes"
+    ]
+  },
+  {
+    "route": "account/voucher/success",
+    "controller_file": "catalog/controller/account/voucher.php",
+    "method": "success",
+    "views": [
+      "common/success"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header"
+    ]
+  },
+  {
+    "route": "account/wishlist",
+    "controller_file": "catalog/controller/account/wishlist.php",
+    "method": "index",
+    "views": [
+      "account/wishlist"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "products",
+      "success"
+    ]
+  },
+  {
+    "route": "account/wishlist/add",
+    "controller_file": "catalog/controller/account/wishlist.php",
+    "method": "add",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/addCustomer",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "addCustomer",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/editCustomer",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "editCustomer",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/editPassword",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "editPassword",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/login",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "login",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/forgotten",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "forgotten",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/addTransaction",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "addTransaction",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/addAffiliate",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "addAffiliate",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/editAffiliate",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "editAffiliate",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/addAddress",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "addAddress",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/editAddress",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "editAddress",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/deleteAddress",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "deleteAddress",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/addReturn",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "addReturn",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/activity/addOrderHistory",
+    "controller_file": "catalog/controller/event/activity.php",
+    "method": "addOrderHistory",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/debug/before",
+    "controller_file": "catalog/controller/event/debug.php",
+    "method": "before",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/debug/after",
+    "controller_file": "catalog/controller/event/debug.php",
+    "method": "after",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/language",
+    "controller_file": "catalog/controller/event/language.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/language/before",
+    "controller_file": "catalog/controller/event/language.php",
+    "method": "before",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/language/after",
+    "controller_file": "catalog/controller/event/language.php",
+    "method": "after",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/statistics/addReview",
+    "controller_file": "catalog/controller/event/statistics.php",
+    "method": "addReview",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/statistics/addReturn",
+    "controller_file": "catalog/controller/event/statistics.php",
+    "method": "addReturn",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/statistics/addOrderHistory",
+    "controller_file": "catalog/controller/event/statistics.php",
+    "method": "addOrderHistory",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/theme",
+    "controller_file": "catalog/controller/event/theme.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "event/translation",
+    "controller_file": "catalog/controller/event/translation.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/analytics/google",
+    "controller_file": "catalog/controller/extension/analytics/google.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/captcha/basic",
+    "controller_file": "catalog/controller/extension/captcha/basic.php",
+    "method": "index",
+    "views": [
+      "extension/captcha/basic"
+    ],
+    "data_keys": [
+      "error_captcha",
+      "route"
+    ]
+  },
+  {
+    "route": "extension/captcha/basic/validate",
+    "controller_file": "catalog/controller/extension/captcha/basic.php",
+    "method": "validate",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/captcha/basic/captcha",
+    "controller_file": "catalog/controller/extension/captcha/basic.php",
+    "method": "captcha",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/captcha/google",
+    "controller_file": "catalog/controller/extension/captcha/google.php",
+    "method": "index",
+    "views": [
+      "extension/captcha/google"
+    ],
+    "data_keys": [
+      "error_captcha",
+      "route",
+      "site_key"
+    ]
+  },
+  {
+    "route": "extension/captcha/google/validate",
+    "controller_file": "catalog/controller/extension/captcha/google.php",
+    "method": "validate",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/feed/google_base",
+    "controller_file": "catalog/controller/extension/feed/google_base.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/feed/google_sitemap",
+    "controller_file": "catalog/controller/extension/feed/google_sitemap.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/currency/ecb/refresh",
+    "controller_file": "catalog/controller/extension/currency/ecb.php",
+    "method": "refresh",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/currency/fixer/refresh",
+    "controller_file": "catalog/controller/extension/currency/fixer.php",
+    "method": "refresh",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/module/account",
+    "controller_file": "catalog/controller/extension/module/account.php",
+    "method": "index",
+    "views": [
+      "extension/module/account"
+    ],
+    "data_keys": [
+      "account",
+      "address",
+      "download",
+      "edit",
+      "forgotten",
+      "logged",
+      "login",
+      "logout",
+      "newsletter",
+      "order",
+      "password",
+      "recurring",
+      "register",
+      "return",
+      "reward",
+      "transaction",
+      "wishlist"
+    ]
+  },
+  {
+    "route": "extension/module/amazon_login",
+    "controller_file": "catalog/controller/extension/module/amazon_login.php",
+    "method": "index",
+    "views": [
+      "extension/module/amazon_login"
+    ],
+    "data_keys": [
+      "button_colour",
+      "button_id",
+      "button_size",
+      "button_type",
+      "client_id",
+      "language",
+      "merchant_id",
+      "return_url",
+      "sandbox"
+    ]
+  },
+  {
+    "route": "extension/module/amazon_login/login",
+    "controller_file": "catalog/controller/extension/module/amazon_login.php",
+    "method": "login",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/module/amazon_login/error",
+    "controller_file": "catalog/controller/extension/module/amazon_login.php",
+    "method": "error",
+    "views": [
+      "extension/module/amazon_login_error",
+      "extension/payment/amazon_login_pay_generic"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_main",
+      "content_top",
+      "continue",
+      "error",
+      "footer",
+      "header",
+      "heading_title"
+    ]
+  },
+  {
+    "route": "extension/module/amazon_login/logout",
+    "controller_file": "catalog/controller/extension/module/amazon_login.php",
+    "method": "logout",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/module/amazon_pay",
+    "controller_file": "catalog/controller/extension/module/amazon_pay.php",
+    "method": "index",
+    "views": [
+      "extension/module/amazon_login"
+    ],
+    "data_keys": [
+      "button_colour",
+      "button_id",
+      "button_size",
+      "button_type",
+      "client_id",
+      "language",
+      "merchant_id",
+      "return_url",
+      "sandbox"
+    ]
+  },
+  {
+    "route": "extension/module/banner",
+    "controller_file": "catalog/controller/extension/module/banner.php",
+    "method": "index",
+    "views": [
+      "extension/module/banner"
+    ],
+    "data_keys": [
+      "banners",
+      "module"
+    ]
+  },
+  {
+    "route": "extension/module/bestseller",
+    "controller_file": "catalog/controller/extension/module/bestseller.php",
+    "method": "index",
+    "views": [
+      "extension/module/bestseller"
+    ],
+    "data_keys": [
+      "products"
+    ]
+  },
+  {
+    "route": "extension/module/blog_category",
+    "controller_file": "catalog/controller/extension/module/blog_category.php",
+    "method": "index",
+    "views": [
+      "extension/module/blog_category"
+    ],
+    "data_keys": [
+      "blog_category_id",
+      "categories",
+      "child_id",
+      "heading_title"
+    ]
+  },
+  {
+    "route": "extension/module/blog_featured",
+    "controller_file": "catalog/controller/extension/module/blog_featured.php",
+    "method": "index",
+    "views": [
+      "extension/module/blog_featured"
+    ],
+    "data_keys": [
+      "articles"
+    ]
+  },
+  {
+    "route": "extension/module/blog_latest",
+    "controller_file": "catalog/controller/extension/module/blog_latest.php",
+    "method": "index",
+    "views": [
+      "extension/module/blog_latest"
+    ],
+    "data_keys": [
+      "articles"
+    ]
+  },
+  {
+    "route": "extension/module/carousel",
+    "controller_file": "catalog/controller/extension/module/carousel.php",
+    "method": "index",
+    "views": [
+      "extension/module/carousel"
+    ],
+    "data_keys": [
+      "banners",
+      "module"
+    ]
+  },
+  {
+    "route": "extension/module/category",
+    "controller_file": "catalog/controller/extension/module/category.php",
+    "method": "index",
+    "views": [
+      "extension/module/category"
+    ],
+    "data_keys": [
+      "categories",
+      "category_id",
+      "child_id"
+    ]
+  },
+  {
+    "route": "extension/module/featured",
+    "controller_file": "catalog/controller/extension/module/featured.php",
+    "method": "index",
+    "views": [
+      "extension/module/featured"
+    ],
+    "data_keys": [
+      "products"
+    ]
+  },
+  {
+    "route": "extension/module/featured_article",
+    "controller_file": "catalog/controller/extension/module/featured_article.php",
+    "method": "index",
+    "views": [
+      "extension/module/featured_article"
+    ],
+    "data_keys": [
+      "articles",
+      "configblog_review_status"
+    ]
+  },
+  {
+    "route": "extension/module/featured_product",
+    "controller_file": "catalog/controller/extension/module/featured_product.php",
+    "method": "index",
+    "views": [
+      "extension/module/featured_product"
+    ],
+    "data_keys": [
+      "products"
+    ]
+  },
+  {
+    "route": "extension/module/filter",
+    "controller_file": "catalog/controller/extension/module/filter.php",
+    "method": "index",
+    "views": [
+      "extension/module/filter"
+    ],
+    "data_keys": [
+      "action",
+      "filter_category",
+      "filter_groups"
+    ]
+  },
+  {
+    "route": "extension/module/google_hangouts",
+    "controller_file": "catalog/controller/extension/module/google_hangouts.php",
+    "method": "index",
+    "views": [
+      "extension/module/google_hangouts"
+    ],
+    "data_keys": [
+      "code"
+    ]
+  },
+  {
+    "route": "extension/module/html",
+    "controller_file": "catalog/controller/extension/module/html.php",
+    "method": "index",
+    "views": [
+      "extension/module/html"
+    ],
+    "data_keys": [
+      "heading_title",
+      "html"
+    ]
+  },
+  {
+    "route": "extension/module/information",
+    "controller_file": "catalog/controller/extension/module/information.php",
+    "method": "index",
+    "views": [
+      "extension/module/information"
+    ],
+    "data_keys": [
+      "contact",
+      "informations",
+      "sitemap"
+    ]
+  },
+  {
+    "route": "extension/module/latest",
+    "controller_file": "catalog/controller/extension/module/latest.php",
+    "method": "index",
+    "views": [
+      "extension/module/latest"
+    ],
+    "data_keys": [
+      "products"
+    ]
+  },
+  {
+    "route": "extension/module/laybuy_layout",
+    "controller_file": "catalog/controller/extension/module/laybuy_layout.php",
+    "method": "index",
+    "views": [
+      "extension/module/laybuy_layout"
+    ],
+    "data_keys": [
+      "transaction"
+    ]
+  },
+  {
+    "route": "extension/module/paypal_smart_button/__construct",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "__construct",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/module/paypal_smart_button",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "index",
+    "views": [
+      "extension/module/paypal_smart_button"
+    ],
+    "data_keys": [
+      "button_align",
+      "button_color",
+      "button_label",
+      "button_shape",
+      "button_size",
+      "button_tagline",
+      "button_width",
+      "client_id",
+      "currency_code",
+      "environment",
+      "insert_tag",
+      "insert_type",
+      "locale",
+      "merchant_id",
+      "message_align",
+      "message_amount",
+      "message_flex_color",
+      "message_flex_ratio",
+      "message_layout",
+      "message_placement",
+      "message_size",
+      "message_status",
+      "message_text_color",
+      "message_text_size",
+      "message_width",
+      "partner_id",
+      "transaction_method"
+    ]
+  },
+  {
+    "route": "extension/module/paypal_smart_button/createOrder",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "createOrder",
+    "views": [],
+    "data_keys": [
+      "error",
+      "order_id"
+    ]
+  },
+  {
+    "route": "extension/module/paypal_smart_button/approveOrder",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "approveOrder",
+    "views": [],
+    "data_keys": [
+      "error",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/module/paypal_smart_button/confirmOrder",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "confirmOrder",
+    "views": [
+      "extension/module/paypal_smart_button/confirm"
+    ],
+    "data_keys": [
+      "action_confirm",
+      "action_shipping",
+      "attention",
+      "breadcrumbs",
+      "code",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "coupon",
+      "custom_fields",
+      "error_no_shipping",
+      "error_warning",
+      "footer",
+      "guest",
+      "has_shipping",
+      "header",
+      "heading_title",
+      "next",
+      "payment_address",
+      "payment_methods",
+      "products",
+      "reward",
+      "shipping_address",
+      "shipping_methods",
+      "success",
+      "totals",
+      "voucher",
+      "vouchers"
+    ]
+  },
+  {
+    "route": "extension/module/paypal_smart_button/completeOrder",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "completeOrder",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/module/paypal_smart_button/paymentAddress",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "paymentAddress",
+    "views": [
+      "extension/module/paypal_smart_button/payment_address"
+    ],
+    "data_keys": [
+      "countries",
+      "custom_fields",
+      "guest",
+      "payment_address"
+    ]
+  },
+  {
+    "route": "extension/module/paypal_smart_button/shippingAddress",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "shippingAddress",
+    "views": [
+      "extension/module/paypal_smart_button/shipping_address"
+    ],
+    "data_keys": [
+      "countries",
+      "custom_fields",
+      "shipping_address"
+    ]
+  },
+  {
+    "route": "extension/module/paypal_smart_button/confirmShipping",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "confirmShipping",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/module/paypal_smart_button/confirmPaymentAddress",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "confirmPaymentAddress",
+    "views": [],
+    "data_keys": [
+      "error",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/module/paypal_smart_button/confirmShippingAddress",
+    "controller_file": "catalog/controller/extension/module/paypal_smart_button.php",
+    "method": "confirmShippingAddress",
+    "views": [],
+    "data_keys": [
+      "error",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/module/pilibaba_button",
+    "controller_file": "catalog/controller/extension/module/pilibaba_button.php",
+    "method": "index",
+    "views": [
+      "extension/module/pilibaba_button"
+    ],
+    "data_keys": [
+      "payment_url"
+    ]
+  },
+  {
+    "route": "extension/module/pp_braintree_button",
+    "controller_file": "catalog/controller/extension/module/pp_braintree_button.php",
+    "method": "index",
+    "views": [
+      "extension/module/pp_braintree_button"
+    ],
+    "data_keys": [
+      "action",
+      "auth_total",
+      "client_token",
+      "currency_code",
+      "payment_pp_braintree_paypal_button_colour",
+      "payment_pp_braintree_paypal_button_shape",
+      "payment_pp_braintree_paypal_button_size",
+      "payment_pp_braintree_settlement_immediate"
+    ]
+  },
+  {
+    "route": "extension/module/sagepay_direct_cards",
+    "controller_file": "catalog/controller/extension/module/sagepay_direct_cards.php",
+    "method": "index",
+    "views": [
+      "extension/module/sagepay_direct_cards"
+    ],
+    "data_keys": [
+      "card"
+    ]
+  },
+  {
+    "route": "extension/module/sagepay_server_cards",
+    "controller_file": "catalog/controller/extension/module/sagepay_server_cards.php",
+    "method": "index",
+    "views": [
+      "extension/module/sagepay_server_cards"
+    ],
+    "data_keys": [
+      "card"
+    ]
+  },
+  {
+    "route": "extension/module/slideshow",
+    "controller_file": "catalog/controller/extension/module/slideshow.php",
+    "method": "index",
+    "views": [
+      "extension/module/slideshow"
+    ],
+    "data_keys": [
+      "banners",
+      "module"
+    ]
+  },
+  {
+    "route": "extension/module/special",
+    "controller_file": "catalog/controller/extension/module/special.php",
+    "method": "index",
+    "views": [
+      "extension/module/special"
+    ],
+    "data_keys": [
+      "products"
+    ]
+  },
+  {
+    "route": "extension/module/store",
+    "controller_file": "catalog/controller/extension/module/store.php",
+    "method": "index",
+    "views": [
+      "extension/module/store"
+    ],
+    "data_keys": [
+      "store_id",
+      "stores"
+    ]
+  },
+  {
+    "route": "extension/advertise/google/__construct",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "__construct",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/advertise/google/google_global_site_tag",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "google_global_site_tag",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/advertise/google/before_checkout_success",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "before_checkout_success",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/advertise/google/google_dynamic_remarketing_purchase",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "google_dynamic_remarketing_purchase",
+    "views": [
+      "extension/advertise/google_dynamic_remarketing_purchase"
+    ],
+    "data_keys": [
+      "currency",
+      "ecomm_prodid",
+      "ecomm_totalvalue",
+      "items",
+      "send_to",
+      "shipping",
+      "tax",
+      "transaction_id",
+      "value"
+    ]
+  },
+  {
+    "route": "extension/advertise/google/google_dynamic_remarketing_home",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "google_dynamic_remarketing_home",
+    "views": [
+      "extension/advertise/google_dynamic_remarketing_home"
+    ],
+    "data_keys": [
+      "send_to"
+    ]
+  },
+  {
+    "route": "extension/advertise/google/google_dynamic_remarketing_searchresults",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "google_dynamic_remarketing_searchresults",
+    "views": [
+      "extension/advertise/google_dynamic_remarketing_searchresults"
+    ],
+    "data_keys": [
+      "search_term",
+      "send_to"
+    ]
+  },
+  {
+    "route": "extension/advertise/google/google_dynamic_remarketing_category",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "google_dynamic_remarketing_category",
+    "views": [
+      "extension/advertise/google_dynamic_remarketing_category"
+    ],
+    "data_keys": [
+      "description",
+      "send_to"
+    ]
+  },
+  {
+    "route": "extension/advertise/google/google_dynamic_remarketing_product",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "google_dynamic_remarketing_product",
+    "views": [
+      "extension/advertise/google_dynamic_remarketing_product"
+    ],
+    "data_keys": [
+      "brand",
+      "category",
+      "name",
+      "option_map",
+      "send_to"
+    ]
+  },
+  {
+    "route": "extension/advertise/google/google_dynamic_remarketing_cart",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "google_dynamic_remarketing_cart",
+    "views": [
+      "extension/advertise/google_dynamic_remarketing_cart"
+    ],
+    "data_keys": [
+      "ecomm_prodid",
+      "ecomm_totalvalue",
+      "items",
+      "send_to"
+    ]
+  },
+  {
+    "route": "extension/advertise/google/cron",
+    "controller_file": "catalog/controller/extension/advertise/google.php",
+    "method": "cron",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/alipay",
+    "controller_file": "catalog/controller/extension/payment/alipay.php",
+    "method": "index",
+    "views": [
+      "extension/payment/alipay"
+    ],
+    "data_keys": [
+      "action",
+      "button_confirm",
+      "form_params"
+    ]
+  },
+  {
+    "route": "extension/payment/alipay/callback",
+    "controller_file": "catalog/controller/extension/payment/alipay.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/alipay_cross",
+    "controller_file": "catalog/controller/extension/payment/alipay_cross.php",
+    "method": "index",
+    "views": [
+      "extension/payment/alipay_cross"
+    ],
+    "data_keys": [
+      "action",
+      "button_confirm",
+      "params"
+    ]
+  },
+  {
+    "route": "extension/payment/alipay_cross/callback",
+    "controller_file": "catalog/controller/extension/payment/alipay_cross.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/session_expired",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "session_expired",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/address",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "address",
+    "views": [
+      "extension/payment/amazon_login_pay_address",
+      "extension/payment/amazon_login_pay_generic"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "cart",
+      "client_id",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_main",
+      "content_top",
+      "footer",
+      "header",
+      "merchant_id",
+      "sandbox",
+      "session_expired",
+      "shipping",
+      "shipping_methods",
+      "text_cart"
+    ]
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/shipping_methods",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "shipping_methods",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/shipping",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "shipping",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/payment",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "payment",
+    "views": [
+      "extension/payment/amazon_login_pay_payment",
+      "extension/payment/amazon_login_pay_generic"
+    ],
+    "data_keys": [
+      "back",
+      "breadcrumbs",
+      "buyer_currency",
+      "client_id",
+      "column_left",
+      "column_right",
+      "confirm",
+      "content_bottom",
+      "content_main",
+      "content_top",
+      "enabled_buyers_multi_currency",
+      "error",
+      "footer",
+      "header",
+      "merchant_id",
+      "order_reference_id",
+      "sandbox",
+      "session_expired"
+    ]
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/persist_comment",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "persist_comment",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/coupon_discard",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "coupon_discard",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/standard_checkout",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "standard_checkout",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/confirm",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "confirm",
+    "views": [
+      "extension/payment/amazon_login_pay_confirm",
+      "extension/payment/amazon_login_pay_generic"
+    ],
+    "data_keys": [
+      "address",
+      "back",
+      "breadcrumbs",
+      "buyer_currency",
+      "client_id",
+      "column_left",
+      "column_right",
+      "comment",
+      "content_bottom",
+      "content_main",
+      "content_top",
+      "coupon",
+      "coupon_apply",
+      "coupon_discard",
+      "enabled_buyers_multi_currency",
+      "error_order_total_zero",
+      "error_unexpected_network_error",
+      "footer",
+      "header",
+      "is_amount_converted",
+      "is_coupon_change_allowed",
+      "is_order_total_positive",
+      "merchant_id",
+      "order",
+      "order_reference_id",
+      "persist_comment",
+      "process",
+      "process_us",
+      "psd_enabled",
+      "sandbox",
+      "session_expired",
+      "standard_checkout",
+      "success",
+      "text_amount_converted"
+    ]
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/mfa_success",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "mfa_success",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/mfa_failure",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "mfa_failure",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/process_us",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "process_us",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/process",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "process",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/ipn",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "ipn",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/amazon_login_pay/capture",
+    "controller_file": "catalog/controller/extension/payment/amazon_login_pay.php",
+    "method": "capture",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/authorizenet_aim",
+    "controller_file": "catalog/controller/extension/payment/authorizenet_aim.php",
+    "method": "index",
+    "views": [
+      "extension/payment/authorizenet_aim"
+    ],
+    "data_keys": [
+      "months",
+      "year_expire"
+    ]
+  },
+  {
+    "route": "extension/payment/authorizenet_aim/send",
+    "controller_file": "catalog/controller/extension/payment/authorizenet_aim.php",
+    "method": "send",
+    "views": [],
+    "data_keys": [
+      "x_address",
+      "x_amount",
+      "x_card_code",
+      "x_card_num",
+      "x_city",
+      "x_company",
+      "x_country",
+      "x_currency_code",
+      "x_customer_ip",
+      "x_delim_char",
+      "x_delim_data",
+      "x_description",
+      "x_email",
+      "x_encap_char",
+      "x_exp_date",
+      "x_first_name",
+      "x_invoice_num",
+      "x_last_name",
+      "x_login",
+      "x_method",
+      "x_phone",
+      "x_relay_response",
+      "x_ship_to_address",
+      "x_ship_to_city",
+      "x_ship_to_company",
+      "x_ship_to_country",
+      "x_ship_to_first_name",
+      "x_ship_to_last_name",
+      "x_ship_to_state",
+      "x_ship_to_zip",
+      "x_solution_id",
+      "x_state",
+      "x_test_request",
+      "x_tran_key",
+      "x_type",
+      "x_version",
+      "x_zip"
+    ]
+  },
+  {
+    "route": "extension/payment/authorizenet_sim",
+    "controller_file": "catalog/controller/extension/payment/authorizenet_sim.php",
+    "method": "index",
+    "views": [
+      "extension/payment/authorizenet_sim"
+    ],
+    "data_keys": [
+      "button_confirm",
+      "x_address",
+      "x_amount",
+      "x_city",
+      "x_company",
+      "x_country",
+      "x_currency_code",
+      "x_customer_ip",
+      "x_description",
+      "x_email",
+      "x_first_name",
+      "x_fp_hash",
+      "x_fp_sequence",
+      "x_fp_timestamp",
+      "x_invoice_num",
+      "x_last_name",
+      "x_login",
+      "x_phone",
+      "x_relay_response",
+      "x_ship_to_address",
+      "x_ship_to_city",
+      "x_ship_to_company",
+      "x_ship_to_country",
+      "x_ship_to_first_name",
+      "x_ship_to_last_name",
+      "x_ship_to_state",
+      "x_ship_to_zip",
+      "x_show_form",
+      "x_state",
+      "x_test_request",
+      "x_type",
+      "x_zip"
+    ]
+  },
+  {
+    "route": "extension/payment/authorizenet_sim/callback",
+    "controller_file": "catalog/controller/extension/payment/authorizenet_sim.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/bank_transfer",
+    "controller_file": "catalog/controller/extension/payment/bank_transfer.php",
+    "method": "index",
+    "views": [
+      "extension/payment/bank_transfer"
+    ],
+    "data_keys": [
+      "bank"
+    ]
+  },
+  {
+    "route": "extension/payment/bank_transfer/confirm",
+    "controller_file": "catalog/controller/extension/payment/bank_transfer.php",
+    "method": "confirm",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/bluepay_hosted",
+    "controller_file": "catalog/controller/extension/payment/bluepay_hosted.php",
+    "method": "index",
+    "views": [
+      "extension/payment/bluepay_hosted"
+    ],
+    "data_keys": [
+      "ADDR1",
+      "ADDR2",
+      "AMOUNT",
+      "APPROVED_URL",
+      "CARD_TYPES",
+      "CITY",
+      "COUNTRY",
+      "DBA",
+      "DECLINED_URL",
+      "EMAIL",
+      "MERCHANT",
+      "MISSING_URL",
+      "MODE",
+      "NAME1",
+      "NAME2",
+      "ORDER_ID",
+      "PHONE",
+      "REDIRECT_URL",
+      "SHPF_ACCOUNT_ID",
+      "SHPF_FORM_ID",
+      "SHPF_TPS",
+      "SHPF_TPS_DEF",
+      "STATE",
+      "TAMPER_PROOF_SEAL",
+      "TPS_DEF",
+      "TRANSACTION_TYPE",
+      "ZIPCODE",
+      "button_confirm",
+      "text_loading"
+    ]
+  },
+  {
+    "route": "extension/payment/bluepay_hosted/callback",
+    "controller_file": "catalog/controller/extension/payment/bluepay_hosted.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/bluepay_hosted/adminCallback",
+    "controller_file": "catalog/controller/extension/payment/bluepay_hosted.php",
+    "method": "adminCallback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/bluepay_redirect",
+    "controller_file": "catalog/controller/extension/payment/bluepay_redirect.php",
+    "method": "index",
+    "views": [
+      "extension/payment/bluepay_redirect"
+    ],
+    "data_keys": [
+      "bluepay_redirect_card",
+      "existing_cards",
+      "months",
+      "year_expire"
+    ]
+  },
+  {
+    "route": "extension/payment/bluepay_redirect/send",
+    "controller_file": "catalog/controller/extension/payment/bluepay_redirect.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/bluepay_redirect/callback",
+    "controller_file": "catalog/controller/extension/payment/bluepay_redirect.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/cardconnect",
+    "controller_file": "catalog/controller/extension/payment/cardconnect.php",
+    "method": "index",
+    "views": [
+      "extension/payment/cardconnect"
+    ],
+    "data_keys": [
+      "action",
+      "card_types",
+      "cards",
+      "echeck",
+      "months",
+      "store_cards",
+      "years"
+    ]
+  },
+  {
+    "route": "extension/payment/cardconnect/send",
+    "controller_file": "catalog/controller/extension/payment/cardconnect.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/cardconnect/delete",
+    "controller_file": "catalog/controller/extension/payment/cardconnect.php",
+    "method": "delete",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/cardconnect/cron",
+    "controller_file": "catalog/controller/extension/payment/cardconnect.php",
+    "method": "cron",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/cardinity",
+    "controller_file": "catalog/controller/extension/payment/cardinity.php",
+    "method": "index",
+    "views": [
+      "extension/payment/cardinity"
+    ],
+    "data_keys": [
+      "months",
+      "years"
+    ]
+  },
+  {
+    "route": "extension/payment/cardinity/send",
+    "controller_file": "catalog/controller/extension/payment/cardinity.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/cardinity/threeDSecureForm",
+    "controller_file": "catalog/controller/extension/payment/cardinity.php",
+    "method": "threeDSecureForm",
+    "views": [
+      "extension/payment/cardinity_3ds"
+    ],
+    "data_keys": [
+      "MD",
+      "PaReq",
+      "TermUrl",
+      "redirect",
+      "success",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/payment/cardinity/threeDSecureCallback",
+    "controller_file": "catalog/controller/extension/payment/cardinity.php",
+    "method": "threeDSecureCallback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/cheque",
+    "controller_file": "catalog/controller/extension/payment/cheque.php",
+    "method": "index",
+    "views": [
+      "extension/payment/cheque"
+    ],
+    "data_keys": [
+      "address",
+      "payable"
+    ]
+  },
+  {
+    "route": "extension/payment/cheque/confirm",
+    "controller_file": "catalog/controller/extension/payment/cheque.php",
+    "method": "confirm",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/cod",
+    "controller_file": "catalog/controller/extension/payment/cod.php",
+    "method": "index",
+    "views": [
+      "extension/payment/cod"
+    ],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/cod/confirm",
+    "controller_file": "catalog/controller/extension/payment/cod.php",
+    "method": "confirm",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/eway",
+    "controller_file": "catalog/controller/extension/payment/eway.php",
+    "method": "index",
+    "views": [
+      "extension/payment/"
+    ],
+    "data_keys": [
+      "AccessCode",
+      "Endpoint",
+      "SharedPaymentUrl",
+      "action",
+      "callback",
+      "error",
+      "months",
+      "payment_type",
+      "text_testing",
+      "year_expire"
+    ]
+  },
+  {
+    "route": "extension/payment/eway/lowestDenomination",
+    "controller_file": "catalog/controller/extension/payment/eway.php",
+    "method": "lowestDenomination",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/eway/ValidateDenomination",
+    "controller_file": "catalog/controller/extension/payment/eway.php",
+    "method": "ValidateDenomination",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/eway/callback",
+    "controller_file": "catalog/controller/extension/payment/eway.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/firstdata",
+    "controller_file": "catalog/controller/extension/payment/firstdata.php",
+    "method": "index",
+    "views": [
+      "extension/payment/firstdata"
+    ],
+    "data_keys": [
+      "action",
+      "amount",
+      "baddr1",
+      "baddr2",
+      "bcity",
+      "bcompany",
+      "bcountry",
+      "bname",
+      "bstate",
+      "bzip",
+      "card_storage",
+      "currency",
+      "email",
+      "hash",
+      "merchant_id",
+      "mobile",
+      "new_hosted_id",
+      "order_id",
+      "saddr1",
+      "saddr2",
+      "scity",
+      "scountry",
+      "sname",
+      "sstate",
+      "stored_cards",
+      "szip",
+      "timestamp",
+      "txntype",
+      "url_fail",
+      "url_notify",
+      "url_success",
+      "version"
+    ]
+  },
+  {
+    "route": "extension/payment/firstdata/notify",
+    "controller_file": "catalog/controller/extension/payment/firstdata.php",
+    "method": "notify",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/firstdata/fail",
+    "controller_file": "catalog/controller/extension/payment/firstdata.php",
+    "method": "fail",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/firstdata_remote",
+    "controller_file": "catalog/controller/extension/payment/firstdata_remote.php",
+    "method": "index",
+    "views": [
+      "extension/payment/firstdata_remote"
+    ],
+    "data_keys": [
+      "accepted_cards",
+      "card_storage",
+      "months",
+      "stored_cards",
+      "year_expire"
+    ]
+  },
+  {
+    "route": "extension/payment/firstdata_remote/send",
+    "controller_file": "catalog/controller/extension/payment/firstdata_remote.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/free_checkout",
+    "controller_file": "catalog/controller/extension/payment/free_checkout.php",
+    "method": "index",
+    "views": [
+      "extension/payment/free_checkout"
+    ],
+    "data_keys": [
+      "continue"
+    ]
+  },
+  {
+    "route": "extension/payment/free_checkout/confirm",
+    "controller_file": "catalog/controller/extension/payment/free_checkout.php",
+    "method": "confirm",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/g2apay",
+    "controller_file": "catalog/controller/extension/payment/g2apay.php",
+    "method": "index",
+    "views": [
+      "extension/payment/g2apay"
+    ],
+    "data_keys": [
+      "action"
+    ]
+  },
+  {
+    "route": "extension/payment/g2apay/checkout",
+    "controller_file": "catalog/controller/extension/payment/g2apay.php",
+    "method": "checkout",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/g2apay/success",
+    "controller_file": "catalog/controller/extension/payment/g2apay.php",
+    "method": "success",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/g2apay/ipn",
+    "controller_file": "catalog/controller/extension/payment/g2apay.php",
+    "method": "ipn",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/globalpay",
+    "controller_file": "catalog/controller/extension/payment/globalpay.php",
+    "method": "index",
+    "views": [
+      "extension/payment/globalpay"
+    ],
+    "data_keys": [
+      "action",
+      "amount",
+      "billing_code",
+      "card_select",
+      "cards",
+      "currency",
+      "hash",
+      "merchant_id",
+      "order_id",
+      "payment_country",
+      "response_url",
+      "settle",
+      "shipping_code",
+      "shipping_country",
+      "timestamp",
+      "tss"
+    ]
+  },
+  {
+    "route": "extension/payment/globalpay/notify",
+    "controller_file": "catalog/controller/extension/payment/globalpay.php",
+    "method": "notify",
+    "views": [
+      "extension/payment/globalpay_response"
+    ],
+    "data_keys": [
+      "text_link",
+      "text_response"
+    ]
+  },
+  {
+    "route": "extension/payment/globalpay_remote",
+    "controller_file": "catalog/controller/extension/payment/globalpay_remote.php",
+    "method": "index",
+    "views": [
+      "extension/payment/globalpay_remote"
+    ],
+    "data_keys": [
+      "cards",
+      "months",
+      "year_expire"
+    ]
+  },
+  {
+    "route": "extension/payment/globalpay_remote/send",
+    "controller_file": "catalog/controller/extension/payment/globalpay_remote.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/globalpay_remote/acsReturn",
+    "controller_file": "catalog/controller/extension/payment/globalpay_remote.php",
+    "method": "acsReturn",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/klarna_account",
+    "controller_file": "catalog/controller/extension/payment/klarna_account.php",
+    "method": "index",
+    "views": [
+      "extension/payment/klarna_account"
+    ],
+    "data_keys": [
+      "company",
+      "days",
+      "error_warning",
+      "iso_code_2",
+      "iso_code_3",
+      "merchant",
+      "months",
+      "payment_options",
+      "phone_number",
+      "street",
+      "street_extension",
+      "street_number",
+      "years"
+    ]
+  },
+  {
+    "route": "extension/payment/klarna_account/send",
+    "controller_file": "catalog/controller/extension/payment/klarna_account.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/klarna_invoice",
+    "controller_file": "catalog/controller/extension/payment/klarna_invoice.php",
+    "method": "index",
+    "views": [
+      "extension/payment/klarna_invoice"
+    ],
+    "data_keys": [
+      "company",
+      "days",
+      "error_warning",
+      "iso_code_2",
+      "iso_code_3",
+      "klarna_fee",
+      "merchant",
+      "months",
+      "phone_number",
+      "street",
+      "street_extension",
+      "street_number",
+      "years"
+    ]
+  },
+  {
+    "route": "extension/payment/klarna_invoice/send",
+    "controller_file": "catalog/controller/extension/payment/klarna_invoice.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/laybuy",
+    "controller_file": "catalog/controller/extension/payment/laybuy.php",
+    "method": "index",
+    "views": [
+      "extension/payment/laybuy"
+    ],
+    "data_keys": [
+      "action",
+      "currency_symbol_left",
+      "currency_symbol_right",
+      "initial_payments",
+      "months",
+      "order_info",
+      "total"
+    ]
+  },
+  {
+    "route": "extension/payment/laybuy/postToLaybuy",
+    "controller_file": "catalog/controller/extension/payment/laybuy.php",
+    "method": "postToLaybuy",
+    "views": [],
+    "data_keys": [
+      "AMOUNT",
+      "CANCELURL",
+      "CURRENCY",
+      "CUSTOM",
+      "EMAIL",
+      "INIT",
+      "MAXD",
+      "MEMBER",
+      "MIND",
+      "MONTHS",
+      "RETURNURL",
+      "VERSION"
+    ]
+  },
+  {
+    "route": "extension/payment/laybuy/callback",
+    "controller_file": "catalog/controller/extension/payment/laybuy.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/laybuy/cancel",
+    "controller_file": "catalog/controller/extension/payment/laybuy.php",
+    "method": "cancel",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/laybuy/reviseCallback",
+    "controller_file": "catalog/controller/extension/payment/laybuy.php",
+    "method": "reviseCallback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/laybuy/reviseCancel",
+    "controller_file": "catalog/controller/extension/payment/laybuy.php",
+    "method": "reviseCancel",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/laybuy/deleteOrder",
+    "controller_file": "catalog/controller/extension/payment/laybuy.php",
+    "method": "deleteOrder",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/laybuy/cron",
+    "controller_file": "catalog/controller/extension/payment/laybuy.php",
+    "method": "cron",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/liqpay",
+    "controller_file": "catalog/controller/extension/payment/liqpay.php",
+    "method": "index",
+    "views": [
+      "extension/payment/liqpay"
+    ],
+    "data_keys": [
+      "action",
+      "button_confirm",
+      "signature",
+      "xml"
+    ]
+  },
+  {
+    "route": "extension/payment/liqpay/callback",
+    "controller_file": "catalog/controller/extension/payment/liqpay.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/nochex",
+    "controller_file": "catalog/controller/extension/payment/nochex.php",
+    "method": "index",
+    "views": [
+      "extension/payment/nochex"
+    ],
+    "data_keys": [
+      "action",
+      "amount",
+      "billing_address",
+      "billing_fullname",
+      "billing_postcode",
+      "callback_url",
+      "cancel_url",
+      "customer_phone_number",
+      "declined_url",
+      "delivery_address",
+      "delivery_fullname",
+      "delivery_postcode",
+      "description",
+      "email_address",
+      "merchant_id",
+      "order_id",
+      "success_url",
+      "test"
+    ]
+  },
+  {
+    "route": "extension/payment/nochex/callback",
+    "controller_file": "catalog/controller/extension/payment/nochex.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/opayo",
+    "controller_file": "catalog/controller/extension/payment/opayo.php",
+    "method": "index",
+    "views": [
+      "extension/payment/opayo"
+    ],
+    "data_keys": [
+      "card_save",
+      "card_types",
+      "cards",
+      "logged",
+      "months",
+      "years"
+    ]
+  },
+  {
+    "route": "extension/payment/opayo/getForm",
+    "controller_file": "catalog/controller/extension/payment/opayo.php",
+    "method": "getForm",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/opayo/confirm",
+    "controller_file": "catalog/controller/extension/payment/opayo.php",
+    "method": "confirm",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/opayo/threeDSnotify",
+    "controller_file": "catalog/controller/extension/payment/opayo.php",
+    "method": "threeDSnotify",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/opayo/deleteCard",
+    "controller_file": "catalog/controller/extension/payment/opayo.php",
+    "method": "deleteCard",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/opayo/cron",
+    "controller_file": "catalog/controller/extension/payment/opayo.php",
+    "method": "cron",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/paymate",
+    "controller_file": "catalog/controller/extension/payment/paymate.php",
+    "method": "index",
+    "views": [
+      "extension/payment/paymate"
+    ],
+    "data_keys": [
+      "action",
+      "amt",
+      "currency",
+      "mid",
+      "pmt_contact_firstname",
+      "pmt_contact_phone",
+      "pmt_contact_surname",
+      "pmt_country",
+      "pmt_sender_email",
+      "ref",
+      "regindi_address1",
+      "regindi_address2",
+      "regindi_pcode",
+      "regindi_state",
+      "regindi_sub",
+      "return"
+    ]
+  },
+  {
+    "route": "extension/payment/paymate/callback",
+    "controller_file": "catalog/controller/extension/payment/paymate.php",
+    "method": "callback",
+    "views": [
+      "common/success"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "text_message"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/__construct",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "__construct",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/paypal",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "index",
+    "views": [
+      "extension/payment/paypal/paypal"
+    ],
+    "data_keys": [
+      "applepay_button_status",
+      "button_status",
+      "card_status",
+      "checkout_mode",
+      "client_id",
+      "environment",
+      "googlepay_button_status",
+      "logged",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method",
+      "vault_status"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/modal",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "modal",
+    "views": [
+      "extension/payment/paypal/paypal_modal"
+    ],
+    "data_keys": [
+      "applepay_button_status",
+      "button_status",
+      "card_status",
+      "client_id",
+      "environment",
+      "error",
+      "googlepay_button_status",
+      "logged",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method",
+      "vault_status"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/getData",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "getData",
+    "views": [
+      "extension/payment/paypal/fastlane_customer"
+    ],
+    "data_keys": [
+      "applepay_amount",
+      "applepay_button_align",
+      "applepay_button_color",
+      "applepay_button_insert_tag",
+      "applepay_button_insert_type",
+      "applepay_button_shape",
+      "applepay_button_size",
+      "applepay_button_status",
+      "applepay_button_type",
+      "applepay_button_width",
+      "button_align",
+      "button_color",
+      "button_disable_funding",
+      "button_enable_funding",
+      "button_funding_source",
+      "button_insert_tag",
+      "button_insert_type",
+      "button_label",
+      "button_shape",
+      "button_size",
+      "button_status",
+      "button_width",
+      "card_align",
+      "card_customer_tokens",
+      "card_size",
+      "card_status",
+      "card_width",
+      "client_id",
+      "client_metadata_id",
+      "client_token",
+      "components",
+      "currency_code",
+      "currency_value",
+      "decimal_place",
+      "environment",
+      "error",
+      "error_fastlane_billing_address",
+      "fastlane_card_align",
+      "fastlane_card_size",
+      "fastlane_card_width",
+      "fastlane_html",
+      "fastlane_status",
+      "googlepay_amount",
+      "googlepay_button_align",
+      "googlepay_button_color",
+      "googlepay_button_insert_tag",
+      "googlepay_button_insert_type",
+      "googlepay_button_shape",
+      "googlepay_button_size",
+      "googlepay_button_status",
+      "googlepay_button_type",
+      "googlepay_button_width",
+      "googlepay_environment",
+      "id_token",
+      "locale",
+      "merchant_id",
+      "message_amount",
+      "message_flex_color",
+      "message_flex_ratio",
+      "message_insert_tag",
+      "message_insert_type",
+      "message_layout",
+      "message_logo_position",
+      "message_logo_type",
+      "message_status",
+      "message_text_color",
+      "message_text_size",
+      "page_code",
+      "partner_attribution_id",
+      "partner_id",
+      "sdk_client_token",
+      "transaction_method",
+      "vault_status"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/createOrder",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "createOrder",
+    "views": [],
+    "data_keys": [
+      "error",
+      "paypal_order_id",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/approveOrder",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "approveOrder",
+    "views": [],
+    "data_keys": [
+      "error",
+      "restart",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/confirmOrder",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "confirmOrder",
+    "views": [
+      "extension/payment/paypal/confirm"
+    ],
+    "data_keys": [
+      "action_confirm",
+      "action_shipping",
+      "attention",
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "custom_fields",
+      "error_no_shipping",
+      "error_warning",
+      "footer",
+      "guest",
+      "has_shipping",
+      "header",
+      "heading_title",
+      "next",
+      "payment_address",
+      "payment_method_code",
+      "payment_methods",
+      "products",
+      "shipping_address",
+      "shipping_method_code",
+      "shipping_methods",
+      "success",
+      "total_coupon",
+      "total_reward",
+      "total_voucher",
+      "totals",
+      "vouchers"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/completeOrder",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "completeOrder",
+    "views": [],
+    "data_keys": [
+      "restart"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/paymentAddress",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "paymentAddress",
+    "views": [
+      "extension/payment/paypal/payment_address"
+    ],
+    "data_keys": [
+      "countries",
+      "custom_fields",
+      "guest",
+      "payment_address"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/shippingAddress",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "shippingAddress",
+    "views": [
+      "extension/payment/paypal/shipping_address"
+    ],
+    "data_keys": [
+      "countries",
+      "custom_fields",
+      "shipping_address"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/confirmShipping",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "confirmShipping",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/paypal/confirmPaymentAddress",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "confirmPaymentAddress",
+    "views": [],
+    "data_keys": [
+      "error",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/confirmShippingAddress",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "confirmShippingAddress",
+    "views": [],
+    "data_keys": [
+      "error",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/deleteCustomerToken",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "deleteCustomerToken",
+    "views": [],
+    "data_keys": [
+      "error",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/fastlaneModal",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "fastlaneModal",
+    "views": [
+      "extension/payment/paypal/fastlane_modal"
+    ],
+    "data_keys": [
+      "shipping_required"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/fastlaneShipping",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "fastlaneShipping",
+    "views": [
+      "extension/payment/paypal/fastlane_shipping"
+    ],
+    "data_keys": [
+      "error",
+      "guest",
+      "shipping_address"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/fastlanePayment",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "fastlanePayment",
+    "views": [
+      "extension/payment/paypal/fastlane_payment"
+    ],
+    "data_keys": [
+      "error",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/confirmFastlaneCustomer",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "confirmFastlaneCustomer",
+    "views": [],
+    "data_keys": [
+      "error",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/confirmFastlaneShipping",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "confirmFastlaneShipping",
+    "views": [],
+    "data_keys": [
+      "error",
+      "shipping_address",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/confirmFastlanePayment",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "confirmFastlanePayment",
+    "views": [],
+    "data_keys": [
+      "error",
+      "url"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/getFastlaneData",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "getFastlaneData",
+    "views": [],
+    "data_keys": [
+      "billing_address",
+      "cardholder_name",
+      "error",
+      "shipping_address",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/addOrderHistory",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "addOrderHistory",
+    "views": [],
+    "data_keys": [
+      "error",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/callback",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "callback",
+    "views": [
+      "extension/payment/paypal/failure"
+    ],
+    "data_keys": [
+      "breadcrumbs",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "footer",
+      "header",
+      "restart",
+      "text_message",
+      "text_title"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal/webhook",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "webhook",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/paypal/cron",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "cron",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/paypal/update",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "update",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/paypal/content_top_before",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "content_top_before",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/paypal/extension_get_extensions_after",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "extension_get_extensions_after",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/paypal/order_delete_order_before",
+    "controller_file": "catalog/controller/extension/payment/paypal.php",
+    "method": "order_delete_order_before",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/paypal_applepay",
+    "controller_file": "catalog/controller/extension/payment/paypal_applepay.php",
+    "method": "index",
+    "views": [
+      "extension/payment/paypal/paypal_applepay"
+    ],
+    "data_keys": [
+      "applepay_button_status",
+      "checkout_mode",
+      "client_id",
+      "environment",
+      "error",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal_applepay/modal",
+    "controller_file": "catalog/controller/extension/payment/paypal_applepay.php",
+    "method": "modal",
+    "views": [
+      "extension/payment/paypal/paypal_applepay_modal"
+    ],
+    "data_keys": [
+      "applepay_button_status",
+      "client_id",
+      "environment",
+      "error",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal_fastlane",
+    "controller_file": "catalog/controller/extension/payment/paypal_fastlane.php",
+    "method": "index",
+    "views": [
+      "extension/payment/paypal/paypal_fastlane"
+    ],
+    "data_keys": [
+      "checkout_mode",
+      "client_id",
+      "environment",
+      "error",
+      "fastlane_status",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal_fastlane/modal",
+    "controller_file": "catalog/controller/extension/payment/paypal_fastlane.php",
+    "method": "modal",
+    "views": [
+      "extension/payment/paypal/paypal_fastlane_modal"
+    ],
+    "data_keys": [
+      "client_id",
+      "environment",
+      "error",
+      "fastlane_status",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal_googlepay",
+    "controller_file": "catalog/controller/extension/payment/paypal_googlepay.php",
+    "method": "index",
+    "views": [
+      "extension/payment/paypal/paypal_googlepay"
+    ],
+    "data_keys": [
+      "checkout_mode",
+      "client_id",
+      "environment",
+      "error",
+      "googlepay_button_status",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal_googlepay/modal",
+    "controller_file": "catalog/controller/extension/payment/paypal_googlepay.php",
+    "method": "modal",
+    "views": [
+      "extension/payment/paypal/paypal_googlepay_modal"
+    ],
+    "data_keys": [
+      "client_id",
+      "environment",
+      "error",
+      "googlepay_button_status",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal_paylater",
+    "controller_file": "catalog/controller/extension/payment/paypal_paylater.php",
+    "method": "index",
+    "views": [
+      "extension/payment/paypal/paypal_paylater"
+    ],
+    "data_keys": [
+      "button_status",
+      "checkout_mode",
+      "client_id",
+      "environment",
+      "error",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method"
+    ]
+  },
+  {
+    "route": "extension/payment/paypal_paylater/modal",
+    "controller_file": "catalog/controller/extension/payment/paypal_paylater.php",
+    "method": "modal",
+    "views": [
+      "extension/payment/paypal/paypal_paylater_modal"
+    ],
+    "data_keys": [
+      "button_status",
+      "client_id",
+      "environment",
+      "error",
+      "merchant_id",
+      "partner_attribution_id",
+      "partner_id",
+      "secret",
+      "transaction_method"
+    ]
+  },
+  {
+    "route": "extension/payment/paypoint",
+    "controller_file": "catalog/controller/extension/payment/paypoint.php",
+    "method": "index",
+    "views": [
+      "extension/payment/paypoint"
+    ],
+    "data_keys": [
+      "amount",
+      "bill_addr_1",
+      "bill_addr_2",
+      "bill_city",
+      "bill_country",
+      "bill_email",
+      "bill_name",
+      "bill_post_code",
+      "bill_state",
+      "bill_tel",
+      "button_confirm",
+      "callback",
+      "currency",
+      "digest",
+      "merchant",
+      "options",
+      "ship_addr_1",
+      "ship_addr_2",
+      "ship_city",
+      "ship_country",
+      "ship_name",
+      "ship_post_code",
+      "ship_state",
+      "trans_id"
+    ]
+  },
+  {
+    "route": "extension/payment/paypoint/callback",
+    "controller_file": "catalog/controller/extension/payment/paypoint.php",
+    "method": "callback",
+    "views": [
+      "extension/payment/paypoint_success",
+      "extension/payment/paypoint_failure"
+    ],
+    "data_keys": [
+      "base",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "continue",
+      "direction",
+      "footer",
+      "header",
+      "heading_title",
+      "language",
+      "text_failure_wait",
+      "text_success_wait",
+      "title"
+    ]
+  },
+  {
+    "route": "extension/payment/payza",
+    "controller_file": "catalog/controller/extension/payment/payza.php",
+    "method": "index",
+    "views": [
+      "extension/payment/payza"
+    ],
+    "data_keys": [
+      "action",
+      "ap_amount",
+      "ap_cancelurl",
+      "ap_currency",
+      "ap_itemcode",
+      "ap_itemname",
+      "ap_merchant",
+      "ap_purchasetype",
+      "ap_returnurl",
+      "button_confirm"
+    ]
+  },
+  {
+    "route": "extension/payment/payza/callback",
+    "controller_file": "catalog/controller/extension/payment/payza.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/perpetual_payments",
+    "controller_file": "catalog/controller/extension/payment/perpetual_payments.php",
+    "method": "index",
+    "views": [
+      "extension/payment/perpetual_payments"
+    ],
+    "data_keys": [
+      "months",
+      "year_expire",
+      "year_valid"
+    ]
+  },
+  {
+    "route": "extension/payment/perpetual_payments/send",
+    "controller_file": "catalog/controller/extension/payment/perpetual_payments.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/pilibaba",
+    "controller_file": "catalog/controller/extension/payment/pilibaba.php",
+    "method": "index",
+    "views": [
+      "extension/payment/pilibaba"
+    ],
+    "data_keys": [
+      "auto_submit",
+      "currencyType",
+      "goodsList",
+      "merchantNo",
+      "notifyType",
+      "orderAmount",
+      "orderNo",
+      "orderTime",
+      "pageUrl",
+      "products",
+      "redirectUrl",
+      "serverUrl",
+      "shipper",
+      "signMsg",
+      "signType",
+      "tax",
+      "url",
+      "version"
+    ]
+  },
+  {
+    "route": "extension/payment/pilibaba/express",
+    "controller_file": "catalog/controller/extension/payment/pilibaba.php",
+    "method": "express",
+    "views": [
+      "extension/payment/pilibaba"
+    ],
+    "data_keys": [
+      "auto_submit",
+      "currencyType",
+      "goodsList",
+      "merchantNo",
+      "notifyType",
+      "orderAmount",
+      "orderNo",
+      "orderTime",
+      "pageUrl",
+      "products",
+      "redirectUrl",
+      "serverUrl",
+      "shipper",
+      "signMsg",
+      "signType",
+      "tax",
+      "text_redirecting",
+      "url",
+      "version"
+    ]
+  },
+  {
+    "route": "extension/payment/pilibaba/callback",
+    "controller_file": "catalog/controller/extension/payment/pilibaba.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/realex",
+    "controller_file": "catalog/controller/extension/payment/realex.php",
+    "method": "index",
+    "views": [
+      "extension/payment/realex"
+    ],
+    "data_keys": [
+      "action",
+      "amount",
+      "billing_code",
+      "button_confirm",
+      "card_select",
+      "cards",
+      "currency",
+      "entry_cc_type",
+      "hash",
+      "help_select_card",
+      "merchant_id",
+      "order_id",
+      "payment_country",
+      "response_url",
+      "settle",
+      "shipping_code",
+      "shipping_country",
+      "timestamp",
+      "tss"
+    ]
+  },
+  {
+    "route": "extension/payment/realex/notify",
+    "controller_file": "catalog/controller/extension/payment/realex.php",
+    "method": "notify",
+    "views": [
+      "extension/payment/realex_response"
+    ],
+    "data_keys": [
+      "text_link",
+      "text_response"
+    ]
+  },
+  {
+    "route": "extension/payment/realex_remote",
+    "controller_file": "catalog/controller/extension/payment/realex_remote.php",
+    "method": "index",
+    "views": [
+      "extension/payment/realex_remote"
+    ],
+    "data_keys": [
+      "button_confirm",
+      "cards",
+      "entry_cc_cvv2",
+      "entry_cc_expire_date",
+      "entry_cc_issue",
+      "entry_cc_name",
+      "entry_cc_number",
+      "entry_cc_type",
+      "help_issue",
+      "help_start_date",
+      "months",
+      "text_credit_card",
+      "text_loading",
+      "text_wait",
+      "year_expire"
+    ]
+  },
+  {
+    "route": "extension/payment/realex_remote/send",
+    "controller_file": "catalog/controller/extension/payment/realex_remote.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/realex_remote/acsReturn",
+    "controller_file": "catalog/controller/extension/payment/realex_remote.php",
+    "method": "acsReturn",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_direct",
+    "controller_file": "catalog/controller/extension/payment/sagepay_direct.php",
+    "method": "index",
+    "views": [
+      "extension/payment/sagepay_direct"
+    ],
+    "data_keys": [
+      "cards",
+      "existing_cards",
+      "months",
+      "sagepay_direct_card",
+      "success",
+      "year_expire",
+      "year_valid"
+    ]
+  },
+  {
+    "route": "extension/payment/sagepay_direct/send",
+    "controller_file": "catalog/controller/extension/payment/sagepay_direct.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_direct/callback",
+    "controller_file": "catalog/controller/extension/payment/sagepay_direct.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_direct/delete",
+    "controller_file": "catalog/controller/extension/payment/sagepay_direct.php",
+    "method": "delete",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_direct/cron",
+    "controller_file": "catalog/controller/extension/payment/sagepay_direct.php",
+    "method": "cron",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_server",
+    "controller_file": "catalog/controller/extension/payment/sagepay_server.php",
+    "method": "index",
+    "views": [
+      "extension/payment/sagepay_server"
+    ],
+    "data_keys": [
+      "action",
+      "button_confirm",
+      "button_delete_card",
+      "cards",
+      "entry_card",
+      "entry_card_existing",
+      "entry_card_new",
+      "entry_card_save",
+      "entry_cc_choice",
+      "sagepay_server_card",
+      "text_card_digits",
+      "text_card_expiry",
+      "text_card_name",
+      "text_card_type",
+      "text_confirm_delete",
+      "text_credit_card",
+      "text_loading"
+    ]
+  },
+  {
+    "route": "extension/payment/sagepay_server/send",
+    "controller_file": "catalog/controller/extension/payment/sagepay_server.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_server/callback",
+    "controller_file": "catalog/controller/extension/payment/sagepay_server.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": [
+      "CardType",
+      "ExpiryDate",
+      "Last4Digits",
+      "Token",
+      "customer_id"
+    ]
+  },
+  {
+    "route": "extension/payment/sagepay_server/success",
+    "controller_file": "catalog/controller/extension/payment/sagepay_server.php",
+    "method": "success",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_server/failure",
+    "controller_file": "catalog/controller/extension/payment/sagepay_server.php",
+    "method": "failure",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_server/delete",
+    "controller_file": "catalog/controller/extension/payment/sagepay_server.php",
+    "method": "delete",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_server/cron",
+    "controller_file": "catalog/controller/extension/payment/sagepay_server.php",
+    "method": "cron",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/sagepay_us",
+    "controller_file": "catalog/controller/extension/payment/sagepay_us.php",
+    "method": "index",
+    "views": [
+      "extension/payment/sagepay_us"
+    ],
+    "data_keys": [
+      "button_confirm",
+      "entry_cc_cvv2",
+      "entry_cc_expire_date",
+      "entry_cc_number",
+      "entry_cc_owner",
+      "months",
+      "text_credit_card",
+      "text_loading",
+      "year_expire"
+    ]
+  },
+  {
+    "route": "extension/payment/sagepay_us/send",
+    "controller_file": "catalog/controller/extension/payment/sagepay_us.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/securetrading_pp",
+    "controller_file": "catalog/controller/extension/payment/securetrading_pp.php",
+    "method": "index",
+    "views": [
+      "extension/payment/securetrading_pp"
+    ],
+    "data_keys": [
+      "billing_county",
+      "button_confirm",
+      "cards",
+      "child_css",
+      "currency",
+      "entry_card_type",
+      "order_info",
+      "parent_css",
+      "payment_country",
+      "settle_due_date",
+      "settle_status",
+      "shipping_country",
+      "shipping_county",
+      "site_reference",
+      "site_security",
+      "text_payment_details",
+      "total",
+      "version"
+    ]
+  },
+  {
+    "route": "extension/payment/securetrading_pp/ipn",
+    "controller_file": "catalog/controller/extension/payment/securetrading_pp.php",
+    "method": "ipn",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/securetrading_ws",
+    "controller_file": "catalog/controller/extension/payment/securetrading_ws.php",
+    "method": "index",
+    "views": [
+      "extension/payment/securetrading_ws"
+    ],
+    "data_keys": [
+      "button_confirm",
+      "cards",
+      "entry_cvv2",
+      "entry_expire_date",
+      "entry_number",
+      "entry_type",
+      "months",
+      "text_card_details",
+      "text_wait",
+      "year_expire"
+    ]
+  },
+  {
+    "route": "extension/payment/securetrading_ws/process",
+    "controller_file": "catalog/controller/extension/payment/securetrading_ws.php",
+    "method": "process",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/securetrading_ws/threedreturn",
+    "controller_file": "catalog/controller/extension/payment/securetrading_ws.php",
+    "method": "threedreturn",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/skrill",
+    "controller_file": "catalog/controller/extension/payment/skrill.php",
+    "method": "index",
+    "views": [
+      "extension/payment/skrill"
+    ],
+    "data_keys": [
+      "action",
+      "address",
+      "address2",
+      "amount",
+      "button_confirm",
+      "cancel_url",
+      "city",
+      "country",
+      "currency",
+      "description",
+      "detail1_text",
+      "firstname",
+      "language",
+      "lastname",
+      "logo",
+      "order_id",
+      "pay_from_email",
+      "pay_to_email",
+      "phone_number",
+      "platform",
+      "postal_code",
+      "return_url",
+      "state",
+      "status_url",
+      "transaction_id"
+    ]
+  },
+  {
+    "route": "extension/payment/skrill/callback",
+    "controller_file": "catalog/controller/extension/payment/skrill.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/squareup",
+    "controller_file": "catalog/controller/extension/payment/squareup.php",
+    "method": "index",
+    "views": [
+      "extension/payment/squareup"
+    ],
+    "data_keys": [
+      "action",
+      "app_id",
+      "cards",
+      "is_logged",
+      "payment_zip",
+      "sandbox_message",
+      "squareup_js_api"
+    ]
+  },
+  {
+    "route": "extension/payment/squareup/checkout",
+    "controller_file": "catalog/controller/extension/payment/squareup.php",
+    "method": "checkout",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/twocheckout",
+    "controller_file": "catalog/controller/extension/payment/twocheckout.php",
+    "method": "index",
+    "views": [
+      "extension/payment/twocheckout"
+    ],
+    "data_keys": [
+      "action",
+      "button_confirm",
+      "card_holder_name",
+      "cart_order_id",
+      "city",
+      "country",
+      "currency_code",
+      "demo",
+      "display",
+      "email",
+      "lang",
+      "phone",
+      "products",
+      "return_url",
+      "ship_city",
+      "ship_country",
+      "ship_state",
+      "ship_street_address",
+      "ship_zip",
+      "sid",
+      "state",
+      "street_address",
+      "total",
+      "zip"
+    ]
+  },
+  {
+    "route": "extension/payment/twocheckout/callback",
+    "controller_file": "catalog/controller/extension/payment/twocheckout.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/web_payment_software",
+    "controller_file": "catalog/controller/extension/payment/web_payment_software.php",
+    "method": "index",
+    "views": [
+      "extension/payment/web_payment_software"
+    ],
+    "data_keys": [
+      "months",
+      "year_expire"
+    ]
+  },
+  {
+    "route": "extension/payment/web_payment_software/send",
+    "controller_file": "catalog/controller/extension/payment/web_payment_software.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/wechat_pay",
+    "controller_file": "catalog/controller/extension/payment/wechat_pay.php",
+    "method": "index",
+    "views": [
+      "extension/payment/wechat_pay"
+    ],
+    "data_keys": [
+      "button_confirm",
+      "redirect"
+    ]
+  },
+  {
+    "route": "extension/payment/wechat_pay/qrcode",
+    "controller_file": "catalog/controller/extension/payment/wechat_pay.php",
+    "method": "qrcode",
+    "views": [
+      "extension/payment/wechat_pay_qrcode"
+    ],
+    "data_keys": [
+      "action_success",
+      "breadcrumbs",
+      "code_url",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "error",
+      "error_warning",
+      "footer",
+      "header",
+      "order_id"
+    ]
+  },
+  {
+    "route": "extension/payment/wechat_pay/isOrderPaid",
+    "controller_file": "catalog/controller/extension/payment/wechat_pay.php",
+    "method": "isOrderPaid",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/wechat_pay/callback",
+    "controller_file": "catalog/controller/extension/payment/wechat_pay.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/worldpay",
+    "controller_file": "catalog/controller/extension/payment/worldpay.php",
+    "method": "index",
+    "views": [
+      "extension/payment/worldpay"
+    ],
+    "data_keys": [
+      "existing_cards",
+      "form_submit",
+      "payment_worldpay_card",
+      "recurring_products",
+      "worldpay_client_key",
+      "worldpay_script"
+    ]
+  },
+  {
+    "route": "extension/payment/worldpay/send",
+    "controller_file": "catalog/controller/extension/payment/worldpay.php",
+    "method": "send",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/worldpay/deleteCard",
+    "controller_file": "catalog/controller/extension/payment/worldpay.php",
+    "method": "deleteCard",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/worldpay/webhook",
+    "controller_file": "catalog/controller/extension/payment/worldpay.php",
+    "method": "webhook",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/payment/worldpay/cron",
+    "controller_file": "catalog/controller/extension/payment/worldpay.php",
+    "method": "cron",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/credit_card/sagepay_direct",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_direct.php",
+    "method": "index",
+    "views": [
+      "extension/credit_card/sagepay_direct_list"
+    ],
+    "data_keys": [
+      "add",
+      "back",
+      "breadcrumbs",
+      "cards",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "delete",
+      "error_warning",
+      "footer",
+      "header",
+      "pagination",
+      "results",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/credit_card/sagepay_direct/add",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_direct.php",
+    "method": "add",
+    "views": [
+      "extension/credit_card/sagepay_direct_form"
+    ],
+    "data_keys": [
+      "add",
+      "back",
+      "breadcrumbs",
+      "cards",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "footer",
+      "header",
+      "months",
+      "year_expire",
+      "year_valid"
+    ]
+  },
+  {
+    "route": "extension/credit_card/sagepay_direct/delete",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_direct.php",
+    "method": "delete",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/credit_card/sagepay_direct/addCard",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_direct.php",
+    "method": "addCard",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/credit_card/sagepay_server",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_server.php",
+    "method": "index",
+    "views": [
+      "extension/credit_card/sagepay_server_list"
+    ],
+    "data_keys": [
+      "add",
+      "back",
+      "breadcrumbs",
+      "cards",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "delete",
+      "error_warning",
+      "footer",
+      "header",
+      "pagination",
+      "results",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/credit_card/sagepay_server/delete",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_server.php",
+    "method": "delete",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/credit_card/sagepay_server/addCard",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_server.php",
+    "method": "addCard",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/credit_card/sagepay_server/callback",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_server.php",
+    "method": "callback",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/credit_card/sagepay_server/success",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_server.php",
+    "method": "success",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/credit_card/sagepay_server/failure",
+    "controller_file": "catalog/controller/extension/credit_card/sagepay_server.php",
+    "method": "failure",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/credit_card/squareup",
+    "controller_file": "catalog/controller/extension/credit_card/squareup.php",
+    "method": "index",
+    "views": [
+      "extension/credit_card/squareup"
+    ],
+    "data_keys": [
+      "back",
+      "breadcrumbs",
+      "cards",
+      "column_left",
+      "column_right",
+      "content_bottom",
+      "content_top",
+      "error",
+      "footer",
+      "header",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/credit_card/squareup/forget",
+    "controller_file": "catalog/controller/extension/credit_card/squareup.php",
+    "method": "forget",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/total/coupon",
+    "controller_file": "catalog/controller/extension/total/coupon.php",
+    "method": "index",
+    "views": [
+      "extension/total/coupon"
+    ],
+    "data_keys": [
+      "coupon"
+    ]
+  },
+  {
+    "route": "extension/total/coupon/coupon",
+    "controller_file": "catalog/controller/extension/total/coupon.php",
+    "method": "coupon",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/total/reward",
+    "controller_file": "catalog/controller/extension/total/reward.php",
+    "method": "index",
+    "views": [
+      "extension/total/reward"
+    ],
+    "data_keys": [
+      "entry_reward",
+      "heading_title",
+      "reward"
+    ]
+  },
+  {
+    "route": "extension/total/reward/reward",
+    "controller_file": "catalog/controller/extension/total/reward.php",
+    "method": "reward",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/total/shipping",
+    "controller_file": "catalog/controller/extension/total/shipping.php",
+    "method": "index",
+    "views": [
+      "extension/total/shipping"
+    ],
+    "data_keys": [
+      "countries",
+      "country_id",
+      "postcode",
+      "shipping_method",
+      "zone_id"
+    ]
+  },
+  {
+    "route": "extension/total/shipping/quote",
+    "controller_file": "catalog/controller/extension/total/shipping.php",
+    "method": "quote",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/total/shipping/shipping",
+    "controller_file": "catalog/controller/extension/total/shipping.php",
+    "method": "shipping",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/total/shipping/country",
+    "controller_file": "catalog/controller/extension/total/shipping.php",
+    "method": "country",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/total/voucher",
+    "controller_file": "catalog/controller/extension/total/voucher.php",
+    "method": "index",
+    "views": [
+      "extension/total/voucher"
+    ],
+    "data_keys": [
+      "voucher"
+    ]
+  },
+  {
+    "route": "extension/total/voucher/voucher",
+    "controller_file": "catalog/controller/extension/total/voucher.php",
+    "method": "voucher",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/total/voucher/send",
+    "controller_file": "catalog/controller/extension/total/voucher.php",
+    "method": "send",
+    "views": [
+      "mail/voucher"
+    ],
+    "data_keys": [
+      "image",
+      "message",
+      "store_name",
+      "store_url",
+      "text_footer",
+      "text_from",
+      "text_greeting",
+      "text_message",
+      "text_redeem",
+      "title"
+    ]
+  },
+  {
+    "route": "extension/recurring/paypal",
+    "controller_file": "catalog/controller/extension/recurring/paypal.php",
+    "method": "index",
+    "views": [
+      "extension/recurring/paypal"
+    ],
+    "data_keys": [
+      "disable_url",
+      "enable_url",
+      "info_url",
+      "order_recurring_id",
+      "recurring_status"
+    ]
+  },
+  {
+    "route": "extension/recurring/paypal/getRecurringInfo",
+    "controller_file": "catalog/controller/extension/recurring/paypal.php",
+    "method": "getRecurringInfo",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/recurring/paypal/enableRecurring",
+    "controller_file": "catalog/controller/extension/recurring/paypal.php",
+    "method": "enableRecurring",
+    "views": [],
+    "data_keys": [
+      "error",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/recurring/paypal/disableRecurring",
+    "controller_file": "catalog/controller/extension/recurring/paypal.php",
+    "method": "disableRecurring",
+    "views": [],
+    "data_keys": [
+      "error",
+      "success"
+    ]
+  },
+  {
+    "route": "extension/recurring/squareup",
+    "controller_file": "catalog/controller/extension/recurring/squareup.php",
+    "method": "index",
+    "views": [
+      "extension/recurring/squareup"
+    ],
+    "data_keys": [
+      "cancel_url",
+      "continue",
+      "order_recurring_id"
+    ]
+  },
+  {
+    "route": "extension/recurring/squareup/cancel",
+    "controller_file": "catalog/controller/extension/recurring/squareup.php",
+    "method": "cancel",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "extension/recurring/squareup/recurring",
+    "controller_file": "catalog/controller/extension/recurring/squareup.php",
+    "method": "recurring",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/cart/add",
+    "controller_file": "catalog/controller/api/cart.php",
+    "method": "add",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/cart/edit",
+    "controller_file": "catalog/controller/api/cart.php",
+    "method": "edit",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/cart/remove",
+    "controller_file": "catalog/controller/api/cart.php",
+    "method": "remove",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/cart/products",
+    "controller_file": "catalog/controller/api/cart.php",
+    "method": "products",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/coupon",
+    "controller_file": "catalog/controller/api/coupon.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/currency",
+    "controller_file": "catalog/controller/api/currency.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/customer",
+    "controller_file": "catalog/controller/api/customer.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/login",
+    "controller_file": "catalog/controller/api/login.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/order/add",
+    "controller_file": "catalog/controller/api/order.php",
+    "method": "add",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/order/edit",
+    "controller_file": "catalog/controller/api/order.php",
+    "method": "edit",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/order/delete",
+    "controller_file": "catalog/controller/api/order.php",
+    "method": "delete",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/order/info",
+    "controller_file": "catalog/controller/api/order.php",
+    "method": "info",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/order/history",
+    "controller_file": "catalog/controller/api/order.php",
+    "method": "history",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/payment/address",
+    "controller_file": "catalog/controller/api/payment.php",
+    "method": "address",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/payment/methods",
+    "controller_file": "catalog/controller/api/payment.php",
+    "method": "methods",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/payment/method",
+    "controller_file": "catalog/controller/api/payment.php",
+    "method": "method",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/reward",
+    "controller_file": "catalog/controller/api/reward.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/reward/maximum",
+    "controller_file": "catalog/controller/api/reward.php",
+    "method": "maximum",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/reward/available",
+    "controller_file": "catalog/controller/api/reward.php",
+    "method": "available",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/shipping/address",
+    "controller_file": "catalog/controller/api/shipping.php",
+    "method": "address",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/shipping/methods",
+    "controller_file": "catalog/controller/api/shipping.php",
+    "method": "methods",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/shipping/method",
+    "controller_file": "catalog/controller/api/shipping.php",
+    "method": "method",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/voucher",
+    "controller_file": "catalog/controller/api/voucher.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "api/voucher/add",
+    "controller_file": "catalog/controller/api/voucher.php",
+    "method": "add",
+    "views": [],
+    "data_keys": []
+  },
+  {
+    "route": "tool/upload",
+    "controller_file": "catalog/controller/tool/upload.php",
+    "method": "index",
+    "views": [],
+    "data_keys": []
+  }
+]

@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDIC FORM — OpenCart Header Architect (Split-Screen)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --menu-gap: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: #F3F4F6;
+      color: #111111;
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A1A1AA;
+    }
+
+    /* Тумблер в стиле Japandi */
+    .jp-switch-track {
+      width: 36px;
+      height: 20px;
+      border-radius: 9999px;
+      background-color: #D4D4D8;
+      position: relative;
+      transition: background-color 0.2s var(--ease-expo);
+      flex-shrink: 0;
+    }
+    .jp-switch-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s var(--ease-expo);
+    }
+    .jp-switch-btn[aria-checked="true"] .jp-switch-track,
+    input:checked + .jp-switch-track {
+      background-color: #16A34A;
+    }
+    .jp-switch-btn[aria-checked="true"] .jp-switch-thumb,
+    input:checked + .jp-switch-track .jp-switch-thumb {
+      transform: translateX(16px);
+    }
+
+    /* Карточка выбора в левом сайдбаре */
+    .sb-card {
+      transition: all 0.18s var(--ease-expo);
+    }
+    .sb-card:hover {
+      border-color: #A1A1AA;
+    }
+    .sb-card.active {
+      border-color: #111111;
+      background-color: #FAFAFA;
+    }
+    .sb-card.active .sb-check {
+      background-color: #16A34A;
+      border-color: #16A34A;
+      color: #FFFFFF;
+    }
+
+    /* Воздушные списки в мега-меню */
+    .air-menu-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--menu-gap);
+    }
+    .air-menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 0;
+      line-height: 1.5;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .air-menu-item:hover {
+      color: #111111;
+      transform: translateX(3px);
+    }
+
+    /* Анимации дропдаунов и шторок */
+    .anim-drop {
+      animation: animDrop 0.2s var(--ease-expo);
+    }
+    @keyframes animDrop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .anim-slide-left {
+      animation: animSlideLeft 0.24s var(--ease-expo);
+    }
+    @keyframes animSlideLeft {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .anim-slide-right {
+      animation: animSlideRight 0.24s var(--ease-expo);
+    }
+    @keyframes animSlideRight {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .anim-modal {
+      animation: animModal 0.22s var(--ease-expo);
+    }
+    @keyframes animModal {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased flex flex-col h-screen overflow-hidden">
+
+  <!-- Плавающая кнопка возврата из чистого режима витрины (показывается только в режиме "Сайт 100%") -->
+  <button
+    type="button"
+    id="exitFullscreenSiteBtn"
+    class="hidden fixed bottom-5 right-5 z-50 h-10 px-4 rounded-xl bg-[#111111] hover:bg-[#16A34A] text-white text-xs font-medium shadow-xl flex items-center gap-2 transition-colors"
+  >
+    <span class="w-2 h-2 rounded-full bg-[#16A34A]"></span>
+    <span>← Вернуться к настройкам</span>
+  </button>
+
+  <!-- ==================== 1. ВЕРХНЯЯ ПАНЕЛЬ СТУДИИ (52px) ==================== -->
+  <header id="studioTopBar" class="h-[52px] bg-white border-b border-[#E5E5E5] px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-40">
+    
+    <!-- Левый блок: мобильный триггер сайдбара + логотип -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button
+        type="button"
+        id="openMobileSidebarBtn"
+        class="lg:hidden h-9 px-2.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111] flex items-center gap-1.5 text-xs font-medium shrink-0"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <span>Настройки</span>
+      </button>
+
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-sm bg-[#16A34A] shrink-0"></span>
+        <span class="font-display font-bold text-xs sm:text-sm tracking-[0.12em] uppercase text-[#111111] whitespace-nowrap">
+          NORDIC FORM
+        </span>
+        <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[10px] text-neutral-500">
+          3-Tier Header · OpenCart
+        </span>
+      </div>
+    </div>
+
+    <!-- Центр: переключатель режимов работы -->
+    <div class="hidden md:flex items-center bg-[#FAFAFA] border border-[#E5E5E5] p-0.5 rounded-xl font-mono text-[11px] gap-0.5">
+      <button
+        type="button"
+        data-studio-mode="split"
+        class="studio-mode-btn px-3 py-1 rounded-lg bg-[#111111] text-white font-semibold transition-colors"
+      >
+        Split-Screen
+      </button>
+      <button
+        type="button"
+        data-studio-mode="storefront"
+        class="studio-mode-btn px-3 py-1 rounded-lg text-neutral-600 hover:text-[#111111] transition-colors"
+      >
+        Только витрина (header.twig)
+      </button>
+      <button
+        type="button"
+        data-studio-mode="code"
+        class="studio-mode-btn px-3 py-1 rounded-lg text-neutral-600 hover:text-[#111111] transition-colors"
+      >
+        Код Twig &amp; PHP
+      </button>
+    </div>
+
+    <!-- Правый блок: Режим сайта, Сброс и Сохранить -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button
+        type="button"
+        id="btnEnterFullscreenSite"
+        class="h-8 px-3 rounded-lg bg-[#111111] hover:bg-neutral-800 text-white text-[11px] font-medium flex items-center gap-1.5 transition-colors whitespace-nowrap"
+      >
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        <span>Сайт 100%</span>
+      </button>
+
+      <button
+        type="button"
+        id="btnResetAll"
+        class="h-8 px-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#DC2626] hover:text-[#DC2626] text-[11px] font-medium text-neutral-600 transition-colors"
+      >
+        Сброс
+      </button>
+
+      <button
+        type="button"
+        id="btnSaveAll"
+        class="h-8 px-3 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-medium flex items-center gap-1.5 transition-colors shadow-2xs"
+      >
+        <span class="hidden sm:inline">Сохранить в oc_setting</span>
+        <span class="sm:hidden">Сохранить</span>
+        <span id="diffCounterBadge" class="hidden px-1.5 rounded-full bg-black/20 font-mono text-[10px]">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 2. ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ SPLIT-SCREEN ==================== -->
+  <div id="splitWorkspace" class="flex-1 flex overflow-hidden relative" style="height: calc(100vh - 52px);">
+
+    <!-- Бэкдроп мобильного сайдбара (<1024px) -->
+    <div id="sidebarBackdrop" class="hidden fixed inset-0 bg-black/40 z-40 lg:hidden"></div>
+
+    <!-- ЛЕВЫЙ САЙДБАР НАСТРОЕК (430px на десктопе, выдвижной Drawer на мобильном) -->
+    <aside
+      id="leftSettingsSidebar"
+      class="fixed lg:static inset-y-0 left-0 z-50 lg:z-20 w-[88vw] max-w-[430px] lg:w-[430px] bg-white border-r border-[#E5E5E5] flex flex-col shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-300"
+    >
+      <!-- Шапка мобильного Drawer -->
+      <div class="lg:hidden h-12 px-4 border-b border-[#E5E5E5] bg-[#FAFAFA] flex items-center justify-between shrink-0">
+        <span class="font-mono text-xs font-semibold uppercase">Параметры OpenCart</span>
+        <button type="button" id="closeMobileSidebarBtn" class="w-8 h-8 rounded-lg bg-white border border-[#E5E5E5] flex items-center justify-center text-xs">✕</button>
+      </div>
+
+      <!-- 4 логичные вкладки архитектуры «3 фиксированных этажа» -->
+      <div class="p-2.5 bg-[#FAFAFA] border-b border-[#E5E5E5] grid grid-cols-2 gap-1.5 shrink-0 font-mono text-[10px] sm:text-[11px]">
+        <button type="button" data-sec-tab="01" class="sec-tab-btn py-2 px-2.5 rounded-xl bg-[#111111] text-white font-semibold text-left truncate transition-colors">
+          01. Компоновка шапки
+        </button>
+        <button type="button" data-sec-tab="02" class="sec-tab-btn py-2 px-2.5 rounded-xl bg-white border border-[#E5E5E5] text-neutral-600 hover:border-[#111111] text-left truncate transition-colors">
+          02. Верхняя полоса
+        </button>
+        <button type="button" data-sec-tab="03" class="sec-tab-btn py-2 px-2.5 rounded-xl bg-white border border-[#E5E5E5] text-neutral-600 hover:border-[#111111] text-left truncate transition-colors">
+          03. Мега-меню (8)
+        </button>
+        <button type="button" data-sec-tab="04" class="sec-tab-btn py-2 px-2.5 rounded-xl bg-white border border-[#E5E5E5] text-neutral-600 hover:border-[#111111] text-left truncate transition-colors">
+          04. Моб. вид и Контакты
+        </button>
+      </div>
+
+      <!-- Прокручиваемое содержимое активной вкладки сайдбара -->
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+
+        <!-- ВКЛАДКА 01: КОМПОНОВКА ШАПКИ (3 ПРОВЕРЕННЫЕ СХЕМЫ ЯДРА + ЭТАЖ 3 + МОДУЛИ) -->
+        <div id="sec-pane-01" class="sec-pane space-y-5">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-sm text-[#111111]">Схема основного ядра (Этаж 2)</h2>
+              <span class="font-mono text-[10px] text-[#16A34A]">3 схемы</span>
+            </div>
+            <p class="text-[11px] text-neutral-500 leading-relaxed">
+              Выберите проверенную структуру основного ряда — элементы не перекрывают друг друга ни при каких комбинациях.
+            </p>
+            <div id="coreSchemesList" class="space-y-2"></div>
+          </div>
+
+          <!-- Оболочка и Полоса категорий (Этаж 3) -->
+          <div class="space-y-3 pt-3 border-t border-[#E5E5E5]">
+            <div>
+              <span class="block font-mono text-[10px] text-neutral-400 mb-1.5">ОБОЛОЧКА ШАПКИ</span>
+              <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                <button type="button" data-cfg="shellStyle" data-val="full" class="sb-pill py-2 px-2.5 rounded-xl border border-[#111111] bg-[#FAFAFA] font-semibold text-center">
+                  Во всю ширину 100%
+                </button>
+                <button type="button" data-cfg="shellStyle" data-val="capsule" class="sb-pill py-2 px-2.5 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  Капсула rounded-2xl
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <span class="block font-mono text-[10px] text-neutral-400 mb-1.5">ПОЛОСА КАТЕГОРИЙ (ЭТАЖ 3 · COMMON/MENU)</span>
+              <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+                <button type="button" data-cfg="navBarMode" data-val="bottom-row" class="sb-pill py-2 px-2 rounded-xl border border-[#111111] bg-[#FAFAFA] font-semibold text-center">
+                  Снизу ряд
+                </button>
+                <button type="button" data-cfg="navBarMode" data-val="inline" class="sb-pill py-2 px-2 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  В 2-м ряду
+                </button>
+                <button type="button" data-cfg="navBarMode" data-val="hidden" class="sb-pill py-2 px-2 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  Скрыта
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="block font-mono text-[10px] text-neutral-400">ТИП КОРЗИНЫ (COMMON/CART)</span>
+                <span class="font-mono text-[10px] text-[#16A34A]">Клик по корзине →</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+                <button type="button" data-cfg="cartStyle" data-val="dropdown" class="sb-pill py-2 px-2 rounded-xl border border-[#111111] bg-[#FAFAFA] font-semibold text-center">
+                  Выпадающая
+                </button>
+                <button type="button" data-cfg="cartStyle" data-val="drawer" class="sb-pill py-2 px-2 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  Шторка
+                </button>
+                <button type="button" data-cfg="cartStyle" data-val="modal" class="sb-pill py-2 px-2 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  Попап-окно
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="block font-mono text-[10px] text-neutral-400">ТИП АККАУНТА (ACCOUNT/LOGIN)</span>
+                <span class="font-mono text-[10px] text-[#16A34A]">Клик по профилю →</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+                <button type="button" data-cfg="accountStyle" data-val="dropdown" class="sb-pill py-2 px-2 rounded-xl border border-[#111111] bg-[#FAFAFA] font-semibold text-center">
+                  Выпадающее
+                </button>
+                <button type="button" data-cfg="accountStyle" data-val="drawer" class="sb-pill py-2 px-2 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  Шторка
+                </button>
+                <button type="button" data-cfg="accountStyle" data-val="modal" class="sb-pill py-2 px-2 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                  Попап-окно
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Брендинг, акцент и поиск -->
+          <div class="space-y-3 pt-3 border-t border-[#E5E5E5]">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <span class="block font-mono text-[10px] text-neutral-400 mb-1">НАЗВАНИЕ БРЕНДА</span>
+                <input type="text" data-field="brandName" class="jp-field w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none font-display font-bold text-xs" />
+              </div>
+              <div>
+                <span class="block font-mono text-[10px] text-neutral-400 mb-1">ДЕСКРИПТОР</span>
+                <input type="text" data-field="tagline" class="jp-field w-full px-3 py-2 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none font-mono text-[11px]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <span class="block font-mono text-[10px] text-neutral-400 mb-1.5">АКЦЕНТ КНОПКИ</span>
+                <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                  <button type="button" data-cfg="accentColor" data-val="#111111" class="sb-pill py-1.5 rounded-xl border border-[#111111] bg-[#FAFAFA] flex items-center justify-center">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#111111]"></span>
+                  </button>
+                  <button type="button" data-cfg="accentColor" data-val="#16A34A" class="sb-pill py-1.5 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-center">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#16A34A]"></span>
+                  </button>
+                  <button type="button" data-cfg="accentColor" data-val="#2563EB" class="sb-pill py-1.5 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-center">
+                    <span class="w-3.5 h-3.5 rounded-full bg-[#2563EB]"></span>
+                  </button>
+                </div>
+              </div>
+              <div>
+                <span class="block font-mono text-[10px] text-neutral-400 mb-1.5">СТИЛЬ ПОИСКА</span>
+                <div class="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+                  <button type="button" data-cfg="searchStyle" data-val="pill" class="sb-pill py-1.5 rounded-xl border border-[#111111] bg-[#FAFAFA] font-semibold">Капсула</button>
+                  <button type="button" data-cfg="searchStyle" data-val="line" class="sb-pill py-1.5 rounded-xl border border-[#E5E5E5] bg-white">Линия 1px</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Тумблеры элементов 2-го и 3-го этажей -->
+          <div class="space-y-2 pt-3 border-t border-[#E5E5E5]">
+            <div class="font-mono text-[10px] uppercase text-neutral-400">Элементы основного ряда и навигации</div>
+
+            <button type="button" role="switch" aria-checked="false" data-toggle="showTagline" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Дескриптор под логотипом</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showCatalogBtn" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Кнопка «Каталог»</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showSearch" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Строка поиска (common/search)</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="false" data-toggle="showMainContacts" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Телефон и мессенджеры в 2-м ряду</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showAccount" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Личный кабинет</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="false" data-toggle="showCompare" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Сравнение товаров</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showWishlist" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Избранное (Wishlist)</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showCartTotal" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Сумма рядом с корзиной</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="false" data-toggle="showVatToggle" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">B2B переключатель «С НДС / Без НДС»</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showSaleBadge" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Акцентный пункт «Архив %» в меню</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 02: ВЕРХНЯЯ ПОЛОСА (ЭТАЖ 1 · TOP BAR) -->
+        <div id="sec-pane-02" class="sec-pane hidden space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-sm text-[#111111]">Этаж 1: Верхняя полоса (Top Bar)</h2>
+              <span class="font-mono text-[10px] text-neutral-400">top_bar</span>
+            </div>
+            <p class="text-[11px] text-neutral-500">Фиксированная сетка: геолокация и ссылки слева, анонс по центру, контакты и валюта справа.</p>
+            <div class="grid grid-cols-3 gap-2 font-mono text-[11px]">
+              <button type="button" data-cfg="topStyle" data-val="light" class="sb-pill py-2 px-2 rounded-xl border border-[#111111] bg-[#FAFAFA] font-semibold text-center">
+                Светлый
+              </button>
+              <button type="button" data-cfg="topStyle" data-val="dark" class="sb-pill py-2 px-2 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                Темный #111
+              </button>
+              <button type="button" data-cfg="topStyle" data-val="hidden" class="sb-pill py-2 px-2 rounded-xl border border-[#E5E5E5] bg-white text-center">
+                Скрыт
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-[#E5E5E5]">
+            <div class="font-mono text-[10px] uppercase text-neutral-400">Элементы Top Bar</div>
+
+            <button type="button" role="switch" aria-checked="true" data-toggle="showTopCity" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Выбор города (GeoIP)</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showTopLinks" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Сервисные ссылки (Доставка / Шоурумы)</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="false" data-toggle="showTopPromo" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Промо-строка по центру</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showTopPhone" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Телефон в Top Bar</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showTopHours" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">График работы шоурума</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showTopSocials" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Иконки соцсетей и мессенджеров</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+            <button type="button" role="switch" aria-checked="true" data-toggle="showTopLocale" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Валюта (RUB/USD/EUR) и язык (RU/EN)</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ВКЛАДКА 03: МЕГА-МЕНЮ (8 ВАРИАНТОВ) -->
+        <div id="sec-pane-03" class="sec-pane hidden space-y-5">
+          <div class="p-3.5 rounded-2xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] uppercase font-semibold text-[#111111]">Параметры раскрытия</span>
+              <span class="font-mono text-[10px] text-[#16A34A]">Live Preview →</span>
+            </div>
+
+            <div>
+              <span class="block font-mono text-[10px] text-neutral-400 mb-1.5">ВОЗДУШНОСТЬ СТРОК (ROW SPACING)</span>
+              <div class="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+                <button type="button" data-cfg="menuRowGap" data-val="12" class="sb-pill py-1.5 rounded-lg border border-[#E5E5E5] bg-white">12px</button>
+                <button type="button" data-cfg="menuRowGap" data-val="16" class="sb-pill py-1.5 rounded-lg border border-[#111111] bg-[#FAFAFA] font-semibold">16px</button>
+                <button type="button" data-cfg="menuRowGap" data-val="20" class="sb-pill py-1.5 rounded-lg border border-[#E5E5E5] bg-white">20px</button>
+              </div>
+            </div>
+
+            <button type="button" role="switch" aria-checked="true" data-toggle="menuShowCounters" class="jp-switch-btn w-full flex items-center justify-between p-2 rounded-xl border border-[#E5E5E5] bg-white hover:border-[#111111] transition-colors text-left">
+              <span class="text-xs font-medium">Счетчики товаров у категорий</span>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+          </div>
+
+          <div id="megaMenuTiersContainer" class="space-y-4"></div>
+        </div>
+
+        <!-- ВКЛАДКА 04: МОБИЛЬНЫЙ ВИД И КОНТАКТЫ -->
+        <div id="sec-pane-04" class="sec-pane hidden space-y-5">
+          <div class="space-y-3">
+            <h2 class="font-display font-bold text-sm text-[#111111]">Мобильная шапка (390px)</h2>
+
+            <div>
+              <span class="block font-mono text-[10px] text-neutral-400 mb-1.5">ВЫСОТА И КОМПОНОВКА МОБИЛЬНОЙ ШАПКИ</span>
+              <div class="grid grid-cols-2 gap-2 font-mono text-[11px]">
+                <button type="button" data-cfg="mobileHeaderStyle" data-val="compact-56" class="sb-pill py-2 px-2.5 rounded-xl border border-[#111111] bg-[#FAFAFA] font-semibold">
+                  Компакт 56px
+                </button>
+                <button type="button" data-cfg="mobileHeaderStyle" data-val="search-bar-96" class="sb-pill py-2 px-2.5 rounded-xl border border-[#E5E5E5] bg-white">
+                  С поиском 96px
+                </button>
+              </div>
+            </div>
+
+            <button type="button" role="switch" aria-checked="true" data-toggle="showMobileTabBar" class="jp-switch-btn w-full flex items-center justify-between p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] transition-colors text-left">
+              <div>
+                <div class="text-xs font-medium">Нижний мобильный Tab Bar</div>
+                <div class="text-[10px] text-neutral-500">Главная, Каталог, Поиск, Избранное, Корзина</div>
+              </div>
+              <span class="jp-switch-track"><span class="jp-switch-thumb"></span></span>
+            </button>
+
+            <button
+              type="button"
+              id="btnSwitchToMobilePreview"
+              class="w-full py-2 px-3 rounded-xl bg-[#111111] hover:bg-neutral-800 text-white text-xs font-medium transition-colors"
+            >
+              Открыть Mobile 390px в превью →
+            </button>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-[#E5E5E5]">
+            <h3 class="font-display font-bold text-sm text-[#111111]">Контакты и города GeoIP</h3>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <span class="block font-mono text-[10px] text-neutral-400 mb-1">ТЕЛЕФОН</span>
+                <input type="text" data-field="phone" class="jp-field w-full px-2.5 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none font-mono text-xs" />
+              </div>
+              <div>
+                <span class="block font-mono text-[10px] text-neutral-400 mb-1">ГРАФИК РАБОТЫ</span>
+                <input type="text" data-field="hours" class="jp-field w-full px-2.5 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none font-mono text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <span class="block font-mono text-[10px] text-neutral-400 mb-1">СПИСОК ГОРОДОВ (ЧЕРЕЗ ЗАПЯТУЮ)</span>
+              <input type="text" data-field="citiesCsv" class="jp-field w-full px-2.5 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none text-xs" />
+            </div>
+
+            <div>
+              <span class="block font-mono text-[10px] text-neutral-400 mb-1">ПРОМО-ТЕКСТ В TOP BAR</span>
+              <input type="text" data-field="promoText" class="jp-field w-full px-2.5 py-1.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none text-xs" />
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-4 border-t border-[#E5E5E5]">
+            <h3 class="font-display font-bold text-sm text-[#111111]">Соцсети и мессенджеры (6)</h3>
+            <div id="socialsEditorList" class="space-y-2"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Нижняя статусная строка левого сайдбара -->
+      <div class="px-4 py-2.5 bg-[#FAFAFA] border-t border-[#E5E5E5] flex items-center justify-between font-mono text-[10px] text-neutral-500 shrink-0">
+        <span>oc_setting: theme_nordic_header</span>
+        <span class="text-[#16A34A] font-semibold">● 3-Tier Sync</span>
+      </div>
+    </aside>
+
+    <!-- ПРАВАЯ ОБЛАСТЬ: LIVE PREVIEW ВИТРИНЫ + ГЕНЕРАТОР КОДА -->
+    <main class="flex-1 min-w-0 flex flex-col overflow-hidden bg-[#F3F4F6]">
+
+      <!-- Панель управления вьюпортом над превью -->
+      <div id="previewControlBar" class="bg-white border-b border-[#E5E5E5] px-3 sm:px-5 py-2 flex items-center justify-between gap-2 shrink-0 min-w-0">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <div class="hidden sm:flex items-center gap-1 shrink-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-neutral-300"></span>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[10px] text-neutral-500 min-w-0 truncate block">
+            https://nordicform.store/index.php?route=common/header
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            type="button"
+            id="quickToggleMegaBtn"
+            class="h-7 px-2.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111] font-mono text-[10px] text-[#111111] flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-[#16A34A] shrink-0"></span>
+            <span id="quickToggleMegaLabel">Открыть мега-меню</span>
+          </button>
+
+          <div class="flex items-center bg-[#FAFAFA] border border-[#E5E5E5] p-0.5 rounded-lg font-mono text-[10px] shrink-0">
+            <button type="button" data-vp="desktop" class="vp-btn px-2 py-0.5 rounded-md bg-[#111111] text-white font-semibold whitespace-nowrap">
+              Desktop 100%
+            </button>
+            <button type="button" data-vp="tablet" class="vp-btn px-2 py-0.5 rounded-md text-neutral-600 hover:text-[#111111] whitespace-nowrap">
+              Tablet 768px
+            </button>
+            <button type="button" data-vp="mobile" class="vp-btn px-2 py-0.5 rounded-md text-neutral-600 hover:text-[#111111] whitespace-nowrap">
+              Mobile 390px
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Контейнер прокрутки Live Preview с пропорциональным масштабированием -->
+      <div id="livePreviewScrollArea" class="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-5">
+        <div id="previewScaleWrapper" class="mx-auto w-full relative">
+          <div
+            id="storefrontPreviewFrame"
+            class="mx-auto w-full min-h-full bg-[#FAFAFA] rounded-2xl border border-[#E5E5E5] shadow-md overflow-hidden flex flex-col relative origin-top-left"
+          >
+            <!-- Монтирование шапки -->
+            <div id="renderedHeaderMount" class="w-full relative z-30"></div>
+
+            <!-- Монтирование мега-меню -->
+            <div id="renderedMegaMenuMount" class="w-full relative z-20"></div>
+
+            <!-- Монтирование шторки / попап-окна корзины (common/cart) -->
+            <div id="renderedCartOverlayMount"></div>
+
+            <!-- Монтирование шторки / попап-окна аккаунта (account/login) -->
+            <div id="renderedAccountOverlayMount"></div>
+
+            <!-- Контекст страницы магазина под шапкой -->
+            <div class="p-4 sm:p-6 space-y-5 flex-1">
+              <nav class="flex flex-wrap items-center gap-2 font-mono text-[10px] text-neutral-400">
+                <span>Главная</span>
+                <span>/</span>
+                <span>Каталог OpenCart</span>
+                <span>/</span>
+                <span class="text-[#111111]">Коллекция Japandi 2026</span>
+              </nav>
+
+              <div class="rounded-2xl bg-white border border-[#E5E5E5] p-5 sm:p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <div class="md:col-span-7 space-y-2.5">
+                  <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[10px] text-neutral-500">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#16A34A]"></span>
+                    <span id="previewHeroBadge">Классика E-commerce · Мега-меню #06</span>
+                  </div>
+                  <h1 id="previewHeroTitle" class="font-display text-lg sm:text-xl font-bold text-[#111111]">
+                    NORDIC FORM — архитектурная мебель и предметный дизайн
+                  </h1>
+                  <p class="text-xs text-neutral-500 leading-relaxed">
+                    Сбалансированная 3-этажная архитектура OpenCart: <strong>Этаж 1</strong> (Top Bar), <strong>Этаж 2</strong> (3 проверенные схемы ядра без наложений) и <strong>Этаж 3</strong> (полоса категорий с 8 вариантами мега-меню).
+                  </p>
+                  <div class="pt-1 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      id="heroToggleMenuBtn"
+                      class="px-4 py-2 rounded-xl bg-[#111111] hover:bg-neutral-800 text-white text-xs font-medium transition-colors"
+                    >
+                      Открыть / закрыть мега-меню
+                    </button>
+                    <button
+                      type="button"
+                      id="heroAddCartBtn"
+                      class="px-4 py-2 rounded-xl bg-white border border-[#E5E5E5] hover:border-[#111111] text-xs font-medium transition-colors"
+                    >
+                      + Добавить в корзину
+                    </button>
+                  </div>
+                </div>
+
+                <div class="md:col-span-5">
+                  <div class="rounded-xl overflow-hidden border border-[#E5E5E5] bg-[#F5F5F4] aspect-[16/10]">
+                    <img
+                      src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=80"
+                      alt="NORDIC FORM"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Нижний мобильный Tab Bar (в режиме Mobile 390px) -->
+            <div id="mobileBottomTabBar" class="hidden bg-white border-t border-[#E5E5E5] px-2 py-1.5 grid grid-cols-5 text-center shrink-0">
+              <button type="button" class="flex flex-col items-center justify-center py-1 text-[#111111]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <span class="text-[9px] font-medium mt-0.5">Главная</span>
+              </button>
+              <button type="button" id="mobTabCatalogBtn" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#111111]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                <span class="text-[9px] font-medium mt-0.5">Каталог</span>
+              </button>
+              <button type="button" id="mobTabSearchBtn" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#111111]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span class="text-[9px] font-medium mt-0.5">Поиск</span>
+              </button>
+              <button type="button" id="mobTabWishlistBtn" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#111111]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="text-[9px] font-medium mt-0.5">Избранное</span>
+              </button>
+              <button type="button" id="mobTabCartBtn" class="flex flex-col items-center justify-center py-1 text-neutral-600 hover:text-[#111111]">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+                <span class="text-[9px] font-medium mt-0.5">Корзина (<span id="mobTabCartBadge">2</span>)</span>
+              </button>
+            </div>
+
+            <!-- Полновысотная мобильная шторка (тап-зоны 48px) -->
+            <div id="mobileSlideDrawer" class="hidden absolute inset-0 z-50 bg-black/45 backdrop-blur-[1px]">
+              <div class="w-[88%] max-w-[330px] h-full bg-white border-r border-[#E5E5E5] flex flex-col justify-between overflow-y-auto anim-slide-left">
+                <div>
+                  <div class="h-14 px-4 border-b border-[#E5E5E5] flex items-center justify-between">
+                    <span id="mobDrawerBrand" class="font-display font-bold text-xs tracking-[0.14em] uppercase">NORDIC FORM</span>
+                    <button type="button" id="closeMobDrawerBtn" class="w-9 h-9 rounded-xl border border-[#E5E5E5] flex items-center justify-center text-xs">✕</button>
+                  </div>
+                  <div class="p-3.5 bg-[#FAFAFA] border-b border-[#E5E5E5]">
+                    <input type="text" placeholder="Поиск по каталогу..." class="w-full h-11 px-3.5 rounded-xl bg-white border border-[#E5E5E5] text-xs focus:border-[#111111] focus:outline-none" />
+                  </div>
+                  <div class="divide-y divide-[#E5E5E5] text-sm font-medium">
+                    <a href="#m1" class="min-h-[48px] px-4 flex items-center justify-between"><span>Лаунж-кресла и пуфы</span><span class="font-mono text-xs text-neutral-400">14</span></a>
+                    <a href="#m2" class="min-h-[48px] px-4 flex items-center justify-between"><span>Модульные диваны</span><span class="font-mono text-xs text-neutral-400">09</span></a>
+                    <a href="#m3" class="min-h-[48px] px-4 flex items-center justify-between"><span>Обеденные столы</span><span class="font-mono text-xs text-neutral-400">18</span></a>
+                    <a href="#m4" class="min-h-[48px] px-4 flex items-center justify-between"><span>Освещение</span><span class="font-mono text-xs text-neutral-400">22</span></a>
+                    <a href="#m5" class="min-h-[48px] px-4 flex items-center justify-between text-[#DC2626]"><span>Архивная распродажа %</span><span class="font-mono text-xs">15</span></a>
+                  </div>
+                </div>
+                <div class="p-4 bg-[#FAFAFA] border-t border-[#E5E5E5] space-y-2.5 text-xs">
+                  <div class="flex justify-between">
+                    <span class="text-neutral-500">Город: <strong id="mobDrawerCity" class="text-[#111111]">Москва</strong></span>
+                    <span class="font-mono text-[11px]" id="mobDrawerLocale">RUB ₽ · RU</span>
+                  </div>
+                  <div id="mobDrawerPhone" class="font-mono font-semibold text-sm text-[#111111]">+7 (495) 120-44-80</div>
+                  <div id="mobDrawerSocials" class="flex flex-wrap gap-1.5 pt-1"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Секция генератора кода Twig & PHP (показывается при выборе вкладки "Код Twig & PHP") -->
+      <div id="codeExportArea" class="hidden flex-1 overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden flex flex-col">
+            <div class="px-4 py-3 bg-[#FAFAFA] border-b border-[#E5E5E5] flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-[#111111] truncate">catalog/view/theme/nordic_form/template/common/header.twig</span>
+              <button type="button" data-copy-id="twigOutput" class="copy-btn px-3 py-1 rounded-lg bg-[#111111] hover:bg-[#16A34A] text-white text-xs font-medium shrink-0 transition-colors">
+                Копировать Twig
+              </button>
+            </div>
+            <pre id="twigOutput" class="p-4 bg-[#18181B] text-neutral-100 font-mono text-[11px] leading-relaxed overflow-auto max-h-[560px] m-0"></pre>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-[#E5E5E5] overflow-hidden flex flex-col">
+            <div class="px-4 py-3 bg-[#FAFAFA] border-b border-[#E5E5E5] flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-semibold text-[#111111] truncate">admin/controller/extension/module/nordic_header.php</span>
+              <button type="button" data-copy-id="phpOutput" class="copy-btn px-3 py-1 rounded-lg bg-[#111111] hover:bg-[#16A34A] text-white text-xs font-medium shrink-0 transition-colors">
+                Копировать PHP
+              </button>
+            </div>
+            <pre id="phpOutput" class="p-4 bg-[#18181B] text-neutral-100 font-mono text-[11px] leading-relaxed overflow-auto max-h-[560px] m-0"></pre>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast уведомления -->
+  <div id="toastArea" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'nordic_header_3tier_v1';
+
+      // 3 проверенные схемы основного ядра (Этаж 2)
+      const coreSchemes = [
+        {
+          id: 'ecommerce',
+          name: '1. Классика E-commerce',
+          desc: '[Логотип] → [Каталог] → [Широкий поиск] → [Кабинет, Избранное, Корзина]'
+        },
+        {
+          id: 'gallery',
+          name: '2. Галерейный (Лого по центру)',
+          desc: '[Каталог + ссылки] | [Логотип по центру] | [Компактный поиск + иконки]'
+        },
+        {
+          id: 'compact-strip',
+          name: '3. Однострочный компакт (60px)',
+          desc: '[Логотип] → [Каталог] → [Категории в ряд] → [Поиск] → [Иконки]'
+        }
+      ];
+
+      // 8 вариантов мега-меню в 2 группах
+      const megaMenuTiers = [
+        {
+          tier: 'Простые (4 варианта)',
+          items: [
+            { id: '01', name: '01 · Компактный список', desc: 'Узкое выпадающее меню в 1 колонку для небольшого каталога' },
+            { id: '02', name: '02 · Двухколоночный поповер', desc: 'Компактная плашка с 2 группами разделов и быстрыми тегами' },
+            { id: '03', name: '03 · Горизонтальная лента капсул', desc: 'Плитки-капсулы с миниатюрами без длинных текстовых списков' },
+            { id: '04', name: '04 · Минимал-линия подкатегорий', desc: 'Тонкая горизонтальная панель подкатегорий под шапкой' }
+          ]
+        },
+        {
+          tier: 'Средние и структурные (4 варианта)',
+          items: [
+            { id: '05', name: '05 · Боковая шторка Split-Drawer', desc: 'Выезд слева с переключением подкатегорий в правой колонке' },
+            { id: '06', name: '06 · Матрица 4 колонки + Бренды', desc: 'Классическая сетка common/menu с полосой производителей' },
+            { id: '07', name: '07 · Вкладки по пространствам', desc: 'Интерактивные вкладки: Гостиная, Столовая, Спальня, Кабинет' },
+            { id: '08', name: '08 · Алфавитный индекс и серии', desc: 'Фильтрация коллекций и брендов по алфавиту' }
+          ]
+        }
+      ];
+
+      const defaultState = {
+        coreScheme: 'ecommerce', // ecommerce | gallery | compact-strip
+        shellStyle: 'full', // full | capsule
+        navBarMode: 'bottom-row', // bottom-row | inline | hidden
+
+        topStyle: 'light', // light | dark | hidden
+        showTopCity: true,
+        showTopLinks: true,
+        showTopPromo: false,
+        showTopPhone: true,
+        showTopHours: true,
+        showTopSocials: true,
+        showTopLocale: true,
+
+        brandName: 'NORDIC FORM',
+        tagline: 'ARCHITECTURAL STUDIO',
+        accentColor: '#111111',
+        cartStyle: 'dropdown', // dropdown | drawer | modal
+        accountStyle: 'modal', // dropdown | drawer | modal
+        searchStyle: 'pill', // pill | line
+        showTagline: false,
+        showCatalogBtn: true,
+        showSearch: true,
+        showMainContacts: false,
+        showAccount: true,
+        showCompare: false,
+        showWishlist: true,
+        showCartTotal: true,
+        showVatToggle: false,
+        showSaleBadge: true,
+
+        megaMenuVariant: '06',
+        menuRowGap: '16',
+        menuShowCounters: true,
+
+        mobileHeaderStyle: 'compact-56', // compact-56 | search-bar-96
+        showMobileTabBar: true,
+
+        phone: '+7 (495) 120-44-80',
+        hours: '10:00–21:00',
+        citiesCsv: 'Москва, Санкт-Петербург, Казань, Екатеринбург',
+        promoText: 'БЕСПЛАТНАЯ ДОСТАВКА ОТ 50 000 ₽ · ПРОМОКОД NORDIC10',
+        city: 'Москва',
+        currency: 'RUB',
+        lang: 'RU',
+        vatIncluded: true,
+
+        activeSplitCat: 'Мягкая мебель',
+        activeRoomTab: 'Гостиная',
+        activeAlphaLetter: 'Все',
+
+        socials: [
+          { code: 'TG', name: 'Telegram', active: true, url: 'https://t.me/nordicform' },
+          { code: 'WA', name: 'WhatsApp', active: true, url: 'https://wa.me/74951204480' },
+          { code: 'IG', name: 'Instagram', active: false, url: 'https://instagram.com/nordicform' },
+          { code: 'YT', name: 'YouTube', active: true, url: 'https://youtube.com/@nordicform' },
+          { code: 'VK', name: 'VK', active: false, url: 'https://vk.com/nordicform' },
+          { code: 'PI', name: 'Pinterest', active: true, url: 'https://pinterest.com/nordicform' }
+        ]
+      };
+
+      let state = JSON.parse(JSON.stringify(defaultState));
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              ...state,
+              ...parsed,
+              socials: Array.isArray(parsed.socials) ? parsed.socials : defaultState.socials
+            };
+          }
+        }
+        if (Number(state.megaMenuVariant) > 8) state.megaMenuVariant = '06';
+      } catch (e) {
+        state = JSON.parse(JSON.stringify(defaultState));
+      }
+
+      let viewportMode = 'desktop'; // desktop | tablet | mobile
+      let effectiveBreakpoint = 'desktop';
+      let isFullscreenSite = false;
+      let isMegaMenuOpen = true;
+      let isCityDropdownOpen = false;
+      let isSearchDropdownOpen = false;
+      let isCartDropdownOpen = false;
+      let isAccountOpen = false;
+      let accountTab = 'login'; // login | register
+      let isUserLoggedIn = false;
+      let userName = 'Александр Волков';
+      let wishlistCount = 3;
+      let compareCount = 2;
+      let searchQuery = '';
+
+      const DESKTOP_VIRTUAL_WIDTH = 1360;
+
+      const computeEffectiveBreakpoint = () => {
+        if (viewportMode === 'mobile') return 'mobile';
+        if (viewportMode === 'tablet') return 'tablet';
+        return 'desktop';
+      };
+
+      const updatePreviewScale = () => {
+        const scrollArea = document.getElementById('livePreviewScrollArea');
+        const wrapper = document.getElementById('previewScaleWrapper');
+        const frame = document.getElementById('storefrontPreviewFrame');
+        if (!scrollArea || !wrapper || !frame) return;
+
+        if (isFullscreenSite) {
+          wrapper.style.width = '100%';
+          wrapper.style.height = 'auto';
+          frame.style.width = '100%';
+          frame.style.maxWidth = '100%';
+          frame.style.transform = 'none';
+          return;
+        }
+
+        const style = getComputedStyle(scrollArea);
+        const padX = parseFloat(style.paddingLeft || 0) + parseFloat(style.paddingRight || 0);
+        const padY = parseFloat(style.paddingTop || 0) + parseFloat(style.paddingBottom || 0);
+        const availWidth = Math.max(300, scrollArea.clientWidth - padX);
+        const availHeight = Math.max(420, scrollArea.clientHeight - padY);
+
+        const targetWidth =
+          viewportMode === 'mobile'
+            ? 390
+            : viewportMode === 'tablet'
+              ? 768
+              : Math.max(DESKTOP_VIRTUAL_WIDTH, availWidth);
+
+        const scale = availWidth < targetWidth ? availWidth / targetWidth : 1;
+
+        frame.style.width = `${targetWidth}px`;
+        frame.style.maxWidth = 'none';
+        frame.style.minHeight = `${Math.ceil(availHeight / scale)}px`;
+        frame.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+
+        const frameHeight = Math.max(frame.scrollHeight, frame.offsetHeight, 480);
+        wrapper.style.width = `${Math.round(targetWidth * scale)}px`;
+        wrapper.style.height = `${Math.ceil(frameHeight * scale)}px`;
+      };
+
+      let cartItems = [
+        { id: 1, title: 'Кресло NORDIC AERO 04', sku: 'NF-AERO-04', price: 89000, qty: 1 },
+        { id: 2, title: 'Пуф AERO Ottoman', sku: 'NF-OTT-04', price: 19500, qty: 1 }
+      ];
+
+      const sampleProducts = [
+        {
+          id: 101,
+          sku: 'NF-AERO-04',
+          name: 'Кресло лаунж NORDIC AERO 04',
+          price: 89000,
+          inStock: true,
+          img: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=160&q=80'
+        },
+        {
+          id: 102,
+          sku: 'NF-OTT-04',
+          name: 'Пуф AERO Ottoman (Буклее)',
+          price: 19500,
+          inStock: true,
+          img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=160&q=80'
+        },
+        {
+          id: 103,
+          sku: 'NF-TBL-02',
+          name: 'Столик SORA Side Table (Дуб)',
+          price: 21000,
+          inStock: true,
+          img: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=160&q=80'
+        },
+        {
+          id: 104,
+          sku: 'NF-LMP-11',
+          name: 'Торшер HALO Floor Lamp',
+          price: 34000,
+          inStock: false,
+          img: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=160&q=80'
+        }
+      ];
+
+      const showToast = (msg, isRed = false) => {
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#111111] text-white text-xs shadow-lg';
+        el.innerHTML = `<span class="w-2 h-2 rounded-full ${isRed ? 'bg-[#DC2626]' : 'bg-[#16A34A]'}"></span><span>${msg}</span>`;
+        document.getElementById('toastArea').appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      };
+
+      const formatPrice = (rub) => {
+        const val = state.vatIncluded ? rub : Math.round(rub / 1.2);
+        if (state.currency === 'EUR') return `${Math.round(val / 100).toLocaleString('ru-RU')} €`;
+        if (state.currency === 'USD') return `$${Math.round(val / 92).toLocaleString('ru-RU')}`;
+        return `${val.toLocaleString('ru-RU')} ₽`;
+      };
+
+      // Общий рендер содержимого корзины OpenCart (common/cart) для Dropdown, Drawer и Modal
+      const renderCartItemsBody = (mode = 'dropdown') => {
+        const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+        const totalSum = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const freeShipThreshold = 150000;
+        const leftToFree = Math.max(0, freeShipThreshold - totalSum);
+        const progressPct = Math.min(100, Math.round((totalSum / freeShipThreshold) * 100));
+
+        const shippingBarHTML =
+          mode !== 'dropdown'
+            ? `<div class="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] space-y-1.5">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-neutral-600">${
+                    leftToFree === 0
+                      ? 'Бесплатная доставка и сборка активированы'
+                      : `До бесплатной доставки: <strong class="font-mono text-[#111111]">${formatPrice(leftToFree)}</strong>`
+                  }</span>
+                  <span class="font-mono text-[10px] text-[#16A34A] font-semibold">${progressPct}%</span>
+                </div>
+                <div class="h-1.5 w-full rounded-full bg-[#E5E5E5] overflow-hidden">
+                  <div class="h-full bg-[#16A34A] transition-all duration-300" style="width:${progressPct}%"></div>
+                </div>
+              </div>`
+            : '';
+
+        if (!cartItems.length) {
+          return `
+            <div class="py-8 text-center space-y-2.5">
+              <div class="text-xs text-neutral-500">Ваша корзина OpenCart пуста</div>
+              <button type="button" id="restoreDemoCartBtn" class="px-3.5 py-1.5 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111] font-mono text-[11px]">
+                + Вернуть демо-товары
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          ${shippingBarHTML}
+          <div class="space-y-2.5 ${mode === 'dropdown' ? 'max-h-56 overflow-y-auto pr-0.5' : 'flex-1 overflow-y-auto'}">
+            ${cartItems
+              .map(
+                (it) => `<div class="p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA]/70 flex items-center justify-between gap-2.5 text-xs">
+                  <div class="min-w-0 flex-1">
+                    <div class="font-medium text-[#111111] truncate">${it.title}</div>
+                    <div class="font-mono text-[10px] text-neutral-400 mt-0.5">${it.sku} · ${formatPrice(it.price)}</div>
+                  </div>
+                  <div class="flex items-center gap-1 bg-white border border-[#E5E5E5] rounded-lg px-1 py-0.5 shrink-0 font-mono text-[11px]">
+                    <button type="button" data-qty-cart="${it.id}" data-delta="-1" class="w-5 h-5 rounded hover:bg-[#FAFAFA] flex items-center justify-center">−</button>
+                    <span class="px-1.5 font-semibold">${it.qty}</span>
+                    <button type="button" data-qty-cart="${it.id}" data-delta="1" class="w-5 h-5 rounded hover:bg-[#FAFAFA] flex items-center justify-center">+</button>
+                  </div>
+                  <button type="button" data-del-cart="${it.id}" title="Удалить" class="text-neutral-400 hover:text-[#DC2626] px-1 shrink-0">✕</button>
+                </div>`
+              )
+              .join('')}
+          </div>
+          <div class="pt-3 border-t border-[#E5E5E5] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-neutral-500">Итого (${totalQty} тов.):</span>
+              <span class="font-mono text-sm font-bold text-[#111111] whitespace-nowrap">${formatPrice(totalSum)}</span>
+            </div>
+            <div class="grid ${mode === 'dropdown' ? 'grid-cols-1' : 'grid-cols-2'} gap-2">
+              ${
+                mode !== 'dropdown'
+                  ? `<button type="button" id="closeCartOverlayBtn" class="h-10 px-3 rounded-xl bg-white border border-[#E5E5E5] hover:border-[#111111] text-xs font-medium transition-colors">
+                      Продолжить покупки
+                    </button>`
+                  : ''
+              }
+              <button type="button" id="checkoutDemoBtn" class="h-10 px-4 rounded-xl text-white text-xs font-medium transition-opacity hover:opacity-90" style="background:${state.accentColor}">
+                Оформить заказ →
+              </button>
+            </div>
+          </div>
+        `;
+      };
+
+      const renderCartOverlay = () => {
+        const mount = document.getElementById('renderedCartOverlayMount');
+        if (!mount) return;
+        const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+
+        if (!isCartDropdownOpen || state.cartStyle === 'dropdown') {
+          mount.innerHTML = '';
+          return;
+        }
+
+        if (state.cartStyle === 'drawer') {
+          mount.innerHTML = `
+            <div id="cartBackdropOverlay" class="absolute inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex justify-end">
+              <div class="w-full max-w-[380px] h-full bg-white border-l border-[#E5E5E5] shadow-2xl p-5 flex flex-col justify-between gap-4 anim-slide-right">
+                <div class="flex items-center justify-between pb-3 border-b border-[#E5E5E5] shrink-0">
+                  <div>
+                    <div class="font-display font-bold text-sm text-[#111111]">Корзина OpenCart (${totalQty})</div>
+                    <div class="font-mono text-[10px] text-[#16A34A]">● Режим: Боковая шторка (Drawer)</div>
+                  </div>
+                  <button type="button" id="closeCartOverlayBtn" class="w-9 h-9 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111] flex items-center justify-center text-xs">✕</button>
+                </div>
+                ${renderCartItemsBody('drawer')}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.cartStyle === 'modal') {
+          mount.innerHTML = `
+            <div id="cartBackdropOverlay" class="absolute inset-0 z-50 bg-black/45 backdrop-blur-[1px] p-4 flex items-center justify-center">
+              <div class="w-full max-w-lg bg-white rounded-2xl border border-[#E5E5E5] shadow-2xl p-5 sm:p-6 flex flex-col gap-4 max-h-[88%] anim-modal">
+                <div class="flex items-center justify-between pb-3 border-b border-[#E5E5E5] shrink-0">
+                  <div>
+                    <div class="font-display font-bold text-sm sm:text-base text-[#111111]">Корзина покупателя (${totalQty})</div>
+                    <div class="font-mono text-[10px] text-[#16A34A]">● Режим: Попап-окно (Modal)</div>
+                  </div>
+                  <button type="button" id="closeCartOverlayBtn" class="w-9 h-9 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111] flex items-center justify-center text-xs">✕</button>
+                </div>
+                ${renderCartItemsBody('modal')}
+              </div>
+            </div>
+          `;
+        }
+      };
+
+      // Содержимое модуля аккаунта OpenCart (account/login & account/register)
+      const renderAccountBody = (compact = false) => {
+        if (isUserLoggedIn) {
+          return `
+            <div class="space-y-3">
+              <div class="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-xs text-[#111111]">${userName}</div>
+                  <div class="font-mono text-[10px] text-[#16A34A]">● B2C / Дизайнер · Скидка 10%</div>
+                </div>
+                <span class="w-8 h-8 rounded-xl bg-[#111111] text-white font-mono text-xs flex items-center justify-center">АВ</span>
+              </div>
+              <div class="divide-y divide-[#E5E5E5] text-xs font-medium text-neutral-700">
+                <a href="#orders" class="py-2.5 flex items-center justify-between hover:text-[#111111]"><span>История заказов</span><span class="font-mono text-[10px] text-neutral-400">4</span></a>
+                <a href="#wish" class="py-2.5 flex items-center justify-between hover:text-[#111111]"><span>Избранные товары</span><span class="font-mono text-[10px] text-neutral-400">${wishlistCount}</span></a>
+                <a href="#addr" class="py-2.5 flex items-center justify-between hover:text-[#111111]"><span>Адреса доставки</span><span class="font-mono text-[10px] text-neutral-400">→</span></a>
+                <a href="#edit" class="py-2.5 flex items-center justify-between hover:text-[#111111]"><span>Настройки профиля</span><span class="font-mono text-[10px] text-neutral-400">→</span></a>
+              </div>
+              <button type="button" id="demoLogoutBtn" class="w-full h-9 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#DC2626] hover:text-[#DC2626] text-xs font-medium transition-colors">
+                Выйти из аккаунта
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="space-y-3.5">
+            <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[11px]">
+              <button type="button" data-acc-tab="login" class="py-1.5 rounded-lg transition-colors ${accountTab === 'login' ? 'bg-[#111111] text-white font-semibold' : 'text-neutral-600'}">Вход</button>
+              <button type="button" data-acc-tab="register" class="py-1.5 rounded-lg transition-colors ${accountTab === 'register' ? 'bg-[#111111] text-white font-semibold' : 'text-neutral-600'}">Регистрация</button>
+            </div>
+            ${
+              accountTab === 'register'
+                ? `<div>
+                    <label class="block font-mono text-[10px] text-neutral-400 mb-1">ИМЯ И ФАМИЛИЯ</label>
+                    <input type="text" id="accNameInput" value="${userName}" class="w-full h-9 px-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none text-xs" />
+                  </div>`
+                : ''
+            }
+            <div>
+              <label class="block font-mono text-[10px] text-neutral-400 mb-1">E-MAIL ИЛИ ТЕЛЕФОН</label>
+              <input type="text" value="client@nordicform.store" class="w-full h-9 px-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none font-mono text-xs" />
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <label class="font-mono text-[10px] text-neutral-400">ПАРОЛЬ</label>
+                ${accountTab === 'login' && !compact ? `<a href="#forgotten" class="font-mono text-[10px] text-neutral-400 hover:text-[#111111]">Забыли пароль?</a>` : ''}
+              </div>
+              <input type="password" value="••••••••••" class="w-full h-9 px-3 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] focus:bg-white focus:border-[#111111] focus:outline-none text-xs" />
+            </div>
+            <button type="button" id="demoLoginSubmitBtn" class="w-full h-10 rounded-xl text-white text-xs font-medium transition-opacity hover:opacity-90" style="background:${state.accentColor}">
+              ${accountTab === 'login' ? 'Войти в личный кабинет' : 'Создать аккаунт OpenCart'}
+            </button>
+          </div>
+        `;
+      };
+
+      const renderAccountOverlay = () => {
+        const mount = document.getElementById('renderedAccountOverlayMount');
+        if (!mount) return;
+        if (!isAccountOpen || state.accountStyle === 'dropdown') {
+          mount.innerHTML = '';
+          return;
+        }
+
+        if (state.accountStyle === 'drawer') {
+          mount.innerHTML = `
+            <div id="accountBackdropOverlay" class="absolute inset-0 z-50 bg-black/40 backdrop-blur-[1px] flex justify-end">
+              <div class="w-full max-w-[360px] h-full bg-white border-l border-[#E5E5E5] shadow-2xl p-5 flex flex-col justify-between gap-4 anim-slide-right">
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+                    <div>
+                      <div class="font-display font-bold text-sm text-[#111111]">Личный кабинет</div>
+                      <div class="font-mono text-[10px] text-[#16A34A]">● Режим: Шторка (Drawer)</div>
+                    </div>
+                    <button type="button" id="closeAccountOverlayBtn" class="w-9 h-9 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111] flex items-center justify-center text-xs">✕</button>
+                  </div>
+                  ${renderAccountBody(false)}
+                </div>
+                <div class="p-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] font-mono text-[10px] text-neutral-500">
+                  route=account/login · Синхронизация бонусов и 3D-библиотеки
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (state.accountStyle === 'modal') {
+          mount.innerHTML = `
+            <div id="accountBackdropOverlay" class="absolute inset-0 z-50 bg-black/45 backdrop-blur-[1px] p-4 flex items-center justify-center">
+              <div class="w-full max-w-md bg-white rounded-2xl border border-[#E5E5E5] shadow-2xl p-5 sm:p-6 space-y-4 anim-modal">
+                <div class="flex items-center justify-between pb-3 border-b border-[#E5E5E5]">
+                  <div>
+                    <div class="font-display font-bold text-sm sm:text-base text-[#111111]">Аккаунт покупателя</div>
+                    <div class="font-mono text-[10px] text-[#16A34A]">● Режим: Попап-окно (Modal)</div>
+                  </div>
+                  <button type="button" id="closeAccountOverlayBtn" class="w-9 h-9 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111] flex items-center justify-center text-xs">✕</button>
+                </div>
+                ${renderAccountBody(false)}
+              </div>
+            </div>
+          `;
+        }
+      };
+
+      const renderSocialLinks = (isDark = false) =>
+        state.socials
+          .filter((s) => s.active)
+          .map(
+            (s) =>
+              `<a href="${s.url}" target="_blank" rel="noopener noreferrer" title="${s.name}" class="px-1.5 py-0.5 rounded border font-mono text-[9px] font-semibold transition-colors whitespace-nowrap ${
+                isDark
+                  ? 'border-white/20 text-white hover:bg-white hover:text-[#111111]'
+                  : 'border-[#E5E5E5] bg-white text-[#111111] hover:border-[#111111]'
+              }">${s.code}</a>`
+          )
+          .join('');
+
+      // Рендер 3-этажной шапки
+      const renderHeader = () => {
+        const mount = document.getElementById('renderedHeaderMount');
+        const bp = effectiveBreakpoint;
+        const cleanTel = state.phone.replace(/[^+\d]/g, '');
+        const totalQty = cartItems.reduce((sum, item) => sum + item.qty, 0);
+        const totalSum = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+        document.getElementById('mobTabCartBadge').textContent = totalQty;
+
+        // Мобильный режим (Mobile 390px)
+        if (bp === 'mobile') {
+          const isTwoRowMob = state.mobileHeaderStyle === 'search-bar-96';
+          mount.innerHTML = `
+            <header class="w-full bg-white border-b border-[#E5E5E5]">
+              <div class="h-14 px-3.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <button type="button" id="openMobDrawerBtn" class="w-10 h-10 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="16" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+                  </button>
+                  <span class="font-display font-bold text-xs tracking-[0.14em] uppercase truncate whitespace-nowrap">${state.brandName}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="mobSearchTrigger" class="w-10 h-10 rounded-xl border border-[#E5E5E5] bg-white flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  </button>
+                  <button type="button" id="mobCartTrigger" class="h-10 px-3 rounded-xl text-white font-mono text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0" style="background:${state.accentColor}">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+                    <span>${totalQty}</span>
+                  </button>
+                </div>
+              </div>
+              ${
+                isTwoRowMob
+                  ? `<div class="px-3.5 pb-2.5">
+                      <input type="text" placeholder="Поиск по каталогу OpenCart..." class="w-full h-9 px-3 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] text-xs" />
+                    </div>`
+                  : ''
+              }
+            </header>
+          `;
+          return;
+        }
+
+        // ЭТАЖ 1: TOP BAR (фиксированный Flex: Лево / Центр / Право)
+        const isDarkTop = state.topStyle === 'dark';
+        const isDesktop = bp === 'desktop';
+        const isGalleryScheme = state.coreScheme === 'gallery';
+        const isCompactScheme = state.coreScheme === 'compact-strip';
+        const citiesList = state.citiesCsv
+          .split(',')
+          .map((c) => c.trim())
+          .filter(Boolean);
+
+        const topBarHTML =
+          state.topStyle === 'hidden'
+            ? ''
+            : `
+            <div class="w-full border-b ${
+              isDarkTop ? 'bg-[#111111] text-white border-white/10' : 'bg-[#FAFAFA] text-[#111111] border-[#E5E5E5]'
+            }">
+              <div class="max-w-[1440px] mx-auto px-4 sm:px-6 min-h-[34px] py-1 flex items-center justify-between gap-3 text-[11px] min-w-0">
+                <div class="flex items-center gap-4 min-w-0">
+                  ${
+                    state.showTopCity
+                      ? `<div class="relative shrink-0">
+                          <button type="button" id="sfCityBtn" class="flex items-center gap-1.5 font-medium hover:opacity-75 whitespace-nowrap">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#16A34A] shrink-0"></span>
+                            <span>${state.city}</span>
+                            <span class="opacity-50">▾</span>
+                          </button>
+                          ${
+                            isCityDropdownOpen
+                              ? `<div class="anim-drop absolute left-0 mt-2 w-48 bg-white text-[#111111] border border-[#E5E5E5] rounded-xl shadow-xl p-1.5 z-50">
+                                  ${citiesList
+                                    .map(
+                                      (c) =>
+                                        `<button type="button" data-pick-city="${c}" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-[#FAFAFA] flex justify-between whitespace-nowrap"><span>${c}</span>${
+                                          c === state.city ? '<span class="text-[#16A34A]">●</span>' : ''
+                                        }</button>`
+                                    )
+                                    .join('')}
+                                </div>`
+                              : ''
+                          }
+                        </div>`
+                      : ''
+                  }
+                  ${
+                    state.showTopLinks && isDesktop
+                      ? `<nav class="flex items-center gap-4 opacity-75 shrink-0">
+                          <a href="#deliv" class="hover:opacity-100 whitespace-nowrap">Доставка</a>
+                          <a href="#show" class="hover:opacity-100 whitespace-nowrap">Шоурумы</a>
+                          <a href="#b2b" class="hover:opacity-100 whitespace-nowrap">Дизайнерам 3D</a>
+                        </nav>`
+                      : ''
+                  }
+                </div>
+
+                ${
+                  (state.showTopPromo || isDarkTop) && isDesktop
+                    ? `<div class="font-mono text-[10px] tracking-wide truncate min-w-0">${state.promoText}</div>`
+                    : ''
+                }
+
+                <div class="flex items-center gap-3 shrink-0">
+                  ${state.showTopPhone ? `<a href="tel:${cleanTel}" class="font-mono font-medium whitespace-nowrap">${state.phone}</a>` : ''}
+                  ${state.showTopHours && isDesktop ? `<span class="opacity-60 whitespace-nowrap">${state.hours}</span>` : ''}
+                  ${state.showTopSocials ? `<div class="flex items-center gap-1 shrink-0">${renderSocialLinks(isDarkTop)}</div>` : ''}
+                  ${
+                    state.showTopLocale
+                      ? `<div class="flex items-center gap-1 pl-2 border-l border-current/15 font-mono text-[10px] shrink-0">
+                          <button type="button" id="sfCurrencyBtn" class="px-1 rounded hover:bg-black/5 whitespace-nowrap">${
+                            state.currency === 'EUR' ? 'EUR €' : state.currency === 'USD' ? 'USD $' : 'RUB ₽'
+                          }</button>
+                          <span class="opacity-30">/</span>
+                          <button type="button" id="sfLangBtn" class="px-1 rounded hover:bg-black/5 whitespace-nowrap">${state.lang}</button>
+                        </div>`
+                      : ''
+                  }
+                </div>
+              </div>
+            </div>
+          `;
+
+        // ЭТАЖ 2: MAIN HEADER
+        const logoHTML = `
+          <a href="#home" class="inline-flex flex-col justify-center shrink-0 ${isGalleryScheme ? 'items-center text-center' : 'items-start text-left'} max-w-[185px] overflow-hidden">
+            <span class="font-display font-bold ${isCompactScheme ? 'text-sm' : 'text-base'} tracking-[0.14em] uppercase text-[#111111] leading-none whitespace-nowrap">${state.brandName}</span>
+            ${state.showTagline && !isCompactScheme ? `<span class="block font-mono text-[8.5px] text-neutral-400 tracking-[0.08em] uppercase leading-none mt-1 truncate max-w-full">${state.tagline}</span>` : ''}
+          </a>
+        `;
+
+        const catalogBtnHTML = state.showCatalogBtn
+          ? `<button type="button" id="sfCatalogBtn" class="h-10 px-3.5 rounded-xl text-white text-xs font-medium flex items-center gap-2 transition-opacity hover:opacity-90 shrink-0 whitespace-nowrap" style="background:${state.accentColor}">
+              <span class="shrink-0">${isMegaMenuOpen ? '✕' : '☰'}</span>
+              <span>Каталог</span>
+            </button>`
+          : '';
+
+        const filteredProds = sampleProducts.filter(
+          (p) =>
+            p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.sku.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+
+        const searchInputClass =
+          state.searchStyle === 'line'
+            ? 'w-full min-w-[120px] h-10 pl-9 pr-11 bg-transparent border-b border-[#E5E5E5] focus:border-[#111111] focus:outline-none text-xs'
+            : 'w-full min-w-[120px] h-10 pl-9 pr-11 rounded-xl bg-[#FAFAFA] border border-[#E5E5E5] focus:bg-white focus:border-[#111111] focus:outline-none text-xs';
+
+        const isCompactSearch = isGalleryScheme || isCompactScheme || state.navBarMode === 'inline';
+        const searchPlaceholder = !isDesktop ? 'Поиск...' : 'Поиск по каталогу или SKU...';
+
+        const searchHTML = !state.showSearch
+          ? ''
+          : `<div class="relative min-w-0 ${isCompactSearch ? 'w-44 xl:w-56 shrink-0' : 'flex-1 max-w-xl'}">
+              <div class="relative flex items-center min-w-0">
+                <svg class="w-4 h-4 text-neutral-400 absolute left-3 pointer-events-none shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="sfSearchInput" value="${searchQuery}" placeholder="${searchPlaceholder}" class="${searchInputClass}" />
+                <span class="hidden sm:inline-block absolute right-2.5 px-1.5 py-0.5 rounded bg-white border border-[#E5E5E5] font-mono text-[9px] text-neutral-400 pointer-events-none">⌘K</span>
+              </div>
+              ${
+                isSearchDropdownOpen
+                  ? `<div class="anim-drop absolute left-0 right-0 mt-2 min-w-[320px] bg-white border border-[#E5E5E5] rounded-2xl shadow-2xl p-3.5 z-50 space-y-2.5">
+                      <div class="flex justify-between items-center font-mono text-[10px] text-neutral-400">
+                        <span>ЖИВОЙ ПОИСК OPENCART (${filteredProds.length})</span>
+                        <button type="button" id="closeSearchDropBtn" class="text-neutral-500 hover:text-[#111111]">✕</button>
+                      </div>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${['AERO', 'SORA', 'HALO', 'Дуб']
+                          .map(
+                            (tag) =>
+                              `<button type="button" data-search-tag="${tag}" class="px-2 py-0.5 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] hover:border-[#111111] font-mono text-[10px] text-neutral-600">${tag}</button>`
+                          )
+                          .join('')}
+                      </div>
+                      <div class="divide-y divide-[#E5E5E5]">
+                        ${
+                          filteredProds.length
+                            ? filteredProds
+                                .map(
+                                  (p) => `<div class="py-2 flex items-center justify-between gap-2.5 text-xs">
+                                    <img src="${p.img}" alt="${p.name}" class="w-10 h-10 rounded-lg object-cover border border-[#E5E5E5] shrink-0" />
+                                    <div class="min-w-0 flex-1">
+                                      <div class="font-medium truncate">${p.name}</div>
+                                      <div class="flex items-center gap-2 font-mono text-[10px] mt-0.5">
+                                        <span class="text-neutral-400">${p.sku}</span>
+                                        <span class="${p.inStock ? 'text-[#16A34A]' : 'text-neutral-400'}">${p.inStock ? '● В наличии' : '○ Под заказ'}</span>
+                                      </div>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                      <span class="font-mono font-semibold whitespace-nowrap">${formatPrice(p.price)}</span>
+                                      <button type="button" data-add-search-prod="${p.id}" title="Добавить в корзину" class="w-7 h-7 rounded-lg bg-[#111111] hover:bg-[#16A34A] text-white font-mono text-xs flex items-center justify-center transition-colors">+</button>
+                                    </div>
+                                  </div>`
+                                )
+                                .join('')
+                            : `<div class="py-4 text-center text-xs text-neutral-400">По запросу «${searchQuery}» ничего не найдено</div>`
+                        }
+                      </div>
+                    </div>`
+                  : ''
+              }
+            </div>`;
+
+        const mainContactsHTML =
+          state.showMainContacts && isDesktop
+            ? `<div class="flex items-center gap-2.5 shrink-0 pr-1">
+                <a href="tel:${cleanTel}" class="font-mono text-xs font-semibold text-[#111111] whitespace-nowrap">${state.phone}</a>
+                <div class="flex items-center gap-1 shrink-0">${renderSocialLinks(false)}</div>
+              </div>`
+            : '';
+
+        const actionsHTML = `
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            ${mainContactsHTML}
+            ${
+              state.showVatToggle && isDesktop
+                ? `<button type="button" id="sfVatBtn" class="flex items-center gap-1.5 h-10 px-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] hover:border-[#111111] font-mono text-[10px] whitespace-nowrap shrink-0">
+                    <span class="w-1.5 h-1.5 rounded-full ${state.vatIncluded ? 'bg-[#16A34A]' : 'bg-neutral-400'}"></span>
+                    <span>${state.vatIncluded ? 'С НДС' : 'Без НДС'}</span>
+                  </button>`
+                : ''
+            }
+            ${
+              state.showAccount
+                ? `<div class="relative shrink-0">
+                    <button type="button" id="sfAccountBtn" title="Личный кабинет" class="h-10 ${isUserLoggedIn ? 'px-2.5 gap-1.5' : 'w-10'} rounded-xl border border-[#E5E5E5] hover:border-[#111111] bg-white flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      ${isUserLoggedIn ? `<span class="font-mono text-[10px] font-semibold text-[#16A34A]">● АВ</span>` : ''}
+                    </button>
+                    ${
+                      isAccountOpen && state.accountStyle === 'dropdown'
+                        ? `<div class="anim-drop absolute right-0 mt-2 w-72 bg-white border border-[#E5E5E5] rounded-2xl shadow-2xl p-4 z-50 space-y-3">
+                            <div class="flex justify-between items-center pb-2 border-b border-[#E5E5E5]">
+                              <span class="font-display font-bold text-xs">${isUserLoggedIn ? 'Мой кабинет' : 'Вход в аккаунт'}</span>
+                              <button type="button" id="closeAccountOverlayBtn" class="text-xs text-neutral-400 hover:text-[#111111]">✕</button>
+                            </div>
+                            ${renderAccountBody(true)}
+                          </div>`
+                        : ''
+                    }
+                  </div>`
+                : ''
+            }
+            ${
+              state.showCompare && isDesktop
+                ? `<button type="button" id="sfCompareBtn" title="Сравнение" class="relative w-10 h-10 rounded-xl border border-[#E5E5E5] hover:border-[#111111] bg-white flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-neutral-800 text-white font-mono text-[9px] flex items-center justify-center">${compareCount}</span>
+                  </button>`
+                : ''
+            }
+            ${
+              state.showWishlist
+                ? `<button type="button" id="sfWishlistBtn" title="Избранное" class="relative w-10 h-10 rounded-xl border border-[#E5E5E5] hover:border-[#111111] bg-white flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#16A34A] text-white font-mono text-[9px] flex items-center justify-center">${wishlistCount}</span>
+                  </button>`
+                : ''
+            }
+
+            <div class="relative shrink-0">
+              <button type="button" id="sfCartBtn" class="h-10 px-3 rounded-xl border border-[#E5E5E5] hover:border-[#111111] bg-white flex items-center gap-2 whitespace-nowrap shrink-0">
+                <div class="relative shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+                  <span class="absolute -top-2 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-[#111111] text-white font-mono text-[9px] flex items-center justify-center">${totalQty}</span>
+                </div>
+                ${state.showCartTotal ? `<span class="font-mono text-xs font-semibold whitespace-nowrap">${formatPrice(totalSum)}</span>` : ''}
+              </button>
+
+              ${
+                isCartDropdownOpen && state.cartStyle === 'dropdown'
+                  ? `<div class="anim-drop absolute right-0 mt-2 w-80 bg-white border border-[#E5E5E5] rounded-2xl shadow-2xl p-4 z-50 space-y-3">
+                      <div class="flex justify-between items-center pb-2 border-b border-[#E5E5E5]">
+                        <span class="font-display font-bold text-xs">Корзина OpenCart (${totalQty})</span>
+                        <button type="button" id="closeCartOverlayBtn" class="text-xs text-neutral-400 hover:text-[#111111]">✕</button>
+                      </div>
+                      ${renderCartItemsBody('dropdown')}
+                    </div>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+
+        const shortCats = ['Новинки', 'Кресла', 'Диваны', 'Столы', 'Свет'];
+        const fullCats = ['Новинки 2026', 'Лаунж-кресла', 'Модульные диваны', 'Обеденные столы', 'Освещение', 'Декор и керамика'];
+
+        const inlineNavHTML =
+          state.navBarMode === 'inline' && isDesktop
+            ? `<nav class="flex items-center gap-4 text-xs font-medium text-neutral-600 shrink-0">
+                ${(isGalleryScheme ? shortCats.slice(0, 3) : shortCats)
+                  .map(
+                    (c, idx) =>
+                      `<a href="#in-${idx}" class="${idx === 0 ? 'text-[#111111] font-semibold' : 'hover:text-[#111111]'} whitespace-nowrap">${c}</a>`
+                  )
+                  .join('')}
+                ${state.showSaleBadge && !isGalleryScheme ? `<a href="#sale" class="text-[#DC2626] whitespace-nowrap">Архив %</a>` : ''}
+              </nav>`
+            : '';
+
+        let mainRowHTML = '';
+        if (isGalleryScheme) {
+          // Схема 2: Галерейный (Лого по центру в честном 3-колоночном grid)
+          mainRowHTML = `
+            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 min-w-0">
+              <div class="flex items-center gap-3.5 min-w-0">
+                ${catalogBtnHTML}
+                ${inlineNavHTML}
+              </div>
+              <div class="flex justify-center shrink-0">${logoHTML}</div>
+              <div class="flex items-center justify-end gap-2 min-w-0">
+                ${searchHTML}
+                ${actionsHTML}
+              </div>
+            </div>
+          `;
+        } else if (isCompactScheme) {
+          // Схема 3: Однострочный компакт (60px)
+          mainRowHTML = `
+            <div class="flex items-center justify-between gap-3 min-w-0">
+              <div class="flex items-center gap-3.5 min-w-0 shrink-0">
+                ${logoHTML}
+                ${catalogBtnHTML}
+                ${inlineNavHTML}
+              </div>
+              <div class="flex items-center gap-2 min-w-0">
+                ${searchHTML}
+                ${actionsHTML}
+              </div>
+            </div>
+          `;
+        } else {
+          // Схема 1: Классика E-commerce
+          mainRowHTML = `
+            <div class="flex items-center justify-between gap-4 min-w-0">
+              <div class="flex items-center gap-3.5 min-w-0 shrink-0">
+                ${logoHTML}
+                ${catalogBtnHTML}
+                ${inlineNavHTML}
+              </div>
+              ${searchHTML}
+              ${actionsHTML}
+            </div>
+          `;
+        }
+
+        // ЭТАЖ 3: ПОЛОСА КАТЕГОРИЙ (Bottom Row)
+        const shouldShowBottomNav =
+          state.navBarMode === 'bottom-row' || (state.navBarMode === 'inline' && !isDesktop);
+
+        const bottomRowHTML = shouldShowBottomNav
+          ? `<div class="border-t border-[#E5E5E5] bg-white">
+              <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+                <nav class="flex items-center gap-6 text-xs font-medium text-neutral-600">
+                  ${fullCats
+                    .map(
+                      (cat, idx) =>
+                        `<a href="#bcat-${idx}" class="py-2.5 ${
+                          idx === 0 ? 'text-[#111111] font-semibold' : 'hover:text-[#111111]'
+                        } whitespace-nowrap">${cat}</a>`
+                    )
+                    .join('')}
+                  ${
+                    state.showSaleBadge
+                      ? `<a href="#sale" class="py-2.5 text-[#DC2626] whitespace-nowrap">Архив %</a>`
+                      : ''
+                  }
+                </nav>
+              </div>
+            </div>`
+          : '';
+
+        const isCapsule = state.shellStyle === 'capsule';
+        const headerWrapClass = isCapsule
+          ? 'mx-3 sm:mx-5 mt-3 rounded-2xl border border-[#E5E5E5] shadow-md overflow-hidden bg-white'
+          : 'w-full border-b border-[#E5E5E5] bg-white';
+
+        mount.innerHTML = `
+          <header class="${headerWrapClass}">
+            ${topBarHTML}
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 ${isCompactScheme ? 'py-2' : 'py-3'}">
+              ${mainRowHTML}
+            </div>
+            ${bottomRowHTML}
+          </header>
+        `;
+      };
+
+      const cntBadge = (n) =>
+        state.menuShowCounters
+          ? `<span class="font-mono text-[10px] text-neutral-400 shrink-0">${n}</span>`
+          : '';
+
+      // Рендер 8 вариантов мега-меню
+      const renderMegaMenu = () => {
+        const host = document.getElementById('renderedMegaMenuMount');
+        const bp = effectiveBreakpoint;
+        const isDesktop = bp === 'desktop';
+        document.documentElement.style.setProperty('--menu-gap', `${state.menuRowGap}px`);
+
+        if (!isMegaMenuOpen || bp === 'mobile') {
+          host.innerHTML = '';
+          return;
+        }
+
+        const v = state.megaMenuVariant;
+
+        if (v === '01') {
+          const rows = [
+            ['Лаунж-кресла и пуфы', '14'],
+            ['Модульные диваны', '09'],
+            ['Обеденные и журнальные столы', '18'],
+            ['Освещение и торшеры', '22'],
+            ['Авторская керамика и декор', '24'],
+            ['Архивная распродажа %', '15']
+          ];
+          host.innerHTML = `
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-2">
+              <div class="w-full max-w-xs bg-white rounded-2xl border border-[#E5E5E5] shadow-xl p-5 anim-drop space-y-3">
+                <div class="flex items-center justify-between font-mono text-[10px] text-neutral-400 pb-2 border-b border-[#E5E5E5]">
+                  <span>01 · КОМПАКТНЫЙ СПИСОК</span>
+                  <button type="button" id="closeMegaMenuBtn" class="hover:text-[#111111]">✕</button>
+                </div>
+                <div class="air-menu-stack text-xs sm:text-[13px] font-medium text-neutral-700">
+                  ${rows
+                    .map(
+                      ([t, c], idx) =>
+                        `<a href="#r-${idx}" class="air-menu-item ${idx === 5 ? 'text-[#DC2626]' : ''}"><span>${t}</span>${cntBadge(c)}</a>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (v === '02') {
+          host.innerHTML = `
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-2">
+              <div class="w-full max-w-xl bg-white rounded-2xl border border-[#E5E5E5] shadow-xl p-6 anim-drop space-y-5">
+                <div class="flex items-center justify-between font-mono text-[10px] text-neutral-400 pb-2 border-b border-[#E5E5E5]">
+                  <span>02 · ДВУХКОЛОНОЧНЫЙ ПОПОВЕР</span>
+                  <button type="button" id="closeMegaMenuBtn" class="hover:text-[#111111]">✕</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <div class="air-menu-stack text-xs sm:text-[13px] font-medium text-neutral-700">
+                    <div class="font-mono text-[10px] uppercase text-neutral-400">Мебель</div>
+                    <a href="#m1" class="air-menu-item"><span>Лаунж-кресла AERO</span>${cntBadge('14')}</a>
+                    <a href="#m2" class="air-menu-item"><span>Модульные диваны</span>${cntBadge('09')}</a>
+                    <a href="#m3" class="air-menu-item"><span>Столы из дуба FSC</span>${cntBadge('18')}</a>
+                  </div>
+                  <div class="air-menu-stack text-xs sm:text-[13px] font-medium text-neutral-700">
+                    <div class="font-mono text-[10px] uppercase text-neutral-400">Свет и декор</div>
+                    <a href="#m4" class="air-menu-item"><span>Подвесной свет</span>${cntBadge('16')}</a>
+                    <a href="#m5" class="air-menu-item"><span>Напольные торшеры</span>${cntBadge('08')}</a>
+                    <a href="#m6" class="air-menu-item"><span>Керамика TERRA</span>${cntBadge('24')}</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (v === '03') {
+          const pills = [
+            { title: 'Кресла', cnt: '14', img: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=200&q=80' },
+            { title: 'Диваны', cnt: '09', img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=200&q=80' },
+            { title: 'Столы', cnt: '18', img: 'https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=200&q=80' },
+            { title: 'Освещение', cnt: '22', img: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=200&q=80' },
+            { title: 'Керамика', cnt: '24', img: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=200&q=80' }
+          ];
+          host.innerHTML = `
+            <div class="w-full bg-white border-b border-[#E5E5E5] shadow-lg anim-drop">
+              <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-3">
+                <div class="flex justify-between items-center font-mono text-[10px] text-neutral-400">
+                  <span>03 · ГОРИЗОНТАЛЬНАЯ ЛЕНТА КАПСУЛ</span>
+                  <button type="button" id="closeMegaMenuBtn" class="text-[#111111]">✕ Закрыть</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                  ${pills
+                    .map(
+                      (p) => `<a href="#pill" class="flex items-center gap-3 p-2.5 rounded-2xl border border-[#E5E5E5] hover:border-[#111111] bg-[#FAFAFA] transition-colors">
+                        <img src="${p.img}" alt="${p.title}" class="w-11 h-11 rounded-xl object-cover shrink-0" />
+                        <div>
+                          <div class="font-display font-bold text-xs">${p.title}</div>
+                          ${state.menuShowCounters ? `<div class="font-mono text-[10px] text-neutral-400">${p.cnt} тов.</div>` : ''}
+                        </div>
+                      </a>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (v === '04') {
+          const tags = ['Все модели', 'Кресла AERO', 'Диваны NORD', 'Столы SORA', 'Светильники HALO', 'Текстиль и ковры', 'В наличии', 'Архив %'];
+          host.innerHTML = `
+            <div class="w-full bg-[#FAFAFA] border-b border-[#E5E5E5] anim-drop">
+              <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
+                <div class="flex items-center gap-2">
+                  ${tags
+                    .map(
+                      (t, i) =>
+                        `<a href="#t-${i}" class="px-3 py-1.5 rounded-xl text-xs whitespace-nowrap border transition-colors ${
+                          i === 0 ? 'bg-[#111111] text-white border-[#111111] font-medium' : 'bg-white border-[#E5E5E5] hover:border-[#111111] text-neutral-700'
+                        }">${t}</a>`
+                    )
+                    .join('')}
+                </div>
+                <button type="button" id="closeMegaMenuBtn" class="font-mono text-xs text-neutral-400 hover:text-[#111111] shrink-0">✕</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (v === '05') {
+          const map = {
+            'Мягкая мебель': ['Лаунж-кресла AERO', 'Модульные диваны NORD', 'Пуфы и оттоманки', 'Кушетки и банкетки'],
+            'Столы и консоли': ['Обеденные столы из дуба', 'Журнальные столики SORA', 'Письменные столы', 'Консоли для прихожей'],
+            'Освещение': ['Подвесные светильники', 'Напольные торшеры HALO', 'Настольные лампы', 'Настенные бра'],
+            'Декор и текстиль': ['Авторская керамика TERRA', 'Шерстяные ковры', 'Архитектурные зеркала', 'Пледы из мериноса']
+          };
+          const list = map[state.activeSplitCat] || map['Мягкая мебель'];
+          host.innerHTML = `
+            <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-2">
+              <div class="w-full max-w-3xl bg-white rounded-2xl border border-[#E5E5E5] shadow-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12 anim-slide-left">
+                <div class="sm:col-span-5 bg-[#FAFAFA] border-b sm:border-b-0 sm:border-r border-[#E5E5E5] p-5 air-menu-stack">
+                  <div class="flex items-center justify-between font-mono text-[10px] text-neutral-400 pb-2 border-b border-[#E5E5E5]">
+                    <span>05 · SPLIT-DRAWER</span>
+                    <button type="button" id="closeMegaMenuBtn" class="hover:text-[#111111]">✕</button>
+                  </div>
+                  ${Object.keys(map)
+                    .map(
+                      (k) => `<button type="button" data-split-cat="${k}" class="w-full px-3 py-2 rounded-xl text-left text-xs flex items-center justify-between transition-colors ${
+                        state.activeSplitCat === k ? 'bg-[#111111] text-white font-semibold' : 'text-neutral-700 hover:bg-white'
+                      }"><span>${k}</span><span>→</span></button>`
+                    )
+                    .join('')}
+                </div>
+                <div class="sm:col-span-7 p-6 space-y-4">
+                  <div class="font-display font-bold text-sm text-[#111111]">${state.activeSplitCat}</div>
+                  <div class="air-menu-stack text-xs sm:text-[13px] text-neutral-600">
+                    ${list
+                      .map((sub, i) => `<a href="#s-${i}" class="air-menu-item"><span>${sub}</span>${cntBadge(String(8 + i * 3))}</a>`)
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (v === '06') {
+          const cols = [
+            { title: 'Гостиная', items: ['Лаунж-кресла', 'Модульные диваны', 'Журнальные столики', 'Пуфы'] },
+            { title: 'Столовая', items: ['Обеденные столы', 'Стулья из дуба', 'Полукресла', 'Буфеты'] },
+            { title: 'Освещение', items: ['Подвесные лампы', 'Напольные торшеры', 'Настольные лампы', 'Бра'] },
+            { title: 'Предметы', items: ['Керамика ручной работы', 'Ковры из шерсти', 'Зеркала', 'Пледы'] }
+          ];
+          host.innerHTML = `
+            <div class="w-full bg-white border-b border-[#E5E5E5] shadow-xl anim-drop">
+              <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-6">
+                <div class="flex justify-between items-center font-mono text-[10px] text-neutral-400 pb-2 border-b border-[#E5E5E5]">
+                  <span>06 · МАТРИЦА ${isDesktop ? '4 КОЛОНКИ' : '2 КОЛОНКИ'} + БРЕНДЫ</span>
+                  <button type="button" id="closeMegaMenuBtn" class="text-[#111111] whitespace-nowrap">✕ Закрыть</button>
+                </div>
+                <div class="grid ${isDesktop ? 'grid-cols-4' : 'grid-cols-2'} gap-8">
+                  ${cols
+                    .map(
+                      (c) => `<div class="air-menu-stack text-xs sm:text-[13px] text-neutral-600">
+                        <div class="font-display font-bold text-xs uppercase tracking-wider text-[#111111]">${c.title}</div>
+                        ${c.items.map((it, idx) => `<a href="#c6-${idx}" class="air-menu-item"><span>${it}</span>${cntBadge(String(6 + idx * 4))}</a>`).join('')}
+                      </div>`
+                    )
+                    .join('')}
+                </div>
+                <div class="pt-4 border-t border-[#E5E5E5] flex flex-wrap items-center gap-3 font-mono text-[11px] text-neutral-500">
+                  <span class="text-neutral-400">БРЕНДЫ:</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] whitespace-nowrap">AERO DENMARK</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] whitespace-nowrap">SORA WOODWORKS</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] whitespace-nowrap">HALO LIGHTING</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#FAFAFA] border border-[#E5E5E5] whitespace-nowrap">TERRA KYOTO</span>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (v === '07') {
+          const rooms = {
+            'Гостиная': ['Лаунж-кресла AERO (14)', 'Модульные диваны NORD (09)', 'Журнальные столики SORA (12)', 'Шерстяные ковры (11)'],
+            'Столовая': ['Обеденные столы из массива (11)', 'Обеденные стулья (21)', 'Буфеты и витрины (06)', 'Подвесные светильники (16)'],
+            'Спальня': ['Кровати с мягким изголовьем (08)', 'Прикроватные тумбы (10)', 'Комоды из дуба (07)', 'Настольные лампы (12)'],
+            'Кабинет': ['Письменные столы (06)', 'Рабочие кресла (09)', 'Стеллажи модульные (05)', 'Настольный свет (10)']
+          };
+          const activeList = rooms[state.activeRoomTab] || rooms['Гостиная'];
+
+          host.innerHTML = `
+            <div class="w-full bg-white border-b border-[#E5E5E5] shadow-xl anim-drop">
+              <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E5E5E5]">
+                  <div class="flex flex-wrap gap-2">
+                    ${Object.keys(rooms)
+                      .map(
+                        (r) => `<button type="button" data-room-tab="${r}" class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors ${
+                          state.activeRoomTab === r ? 'bg-[#111111] text-white' : 'bg-[#FAFAFA] border border-[#E5E5E5] text-neutral-600 hover:text-[#111111]'
+                        }">${r}</button>`
+                      )
+                      .join('')}
+                  </div>
+                  <button type="button" id="closeMegaMenuBtn" class="font-mono text-xs text-neutral-400 hover:text-[#111111] whitespace-nowrap">✕ Закрыть</button>
+                </div>
+                <div class="grid ${isDesktop ? 'grid-cols-4' : 'grid-cols-2'} gap-4" style="row-gap: ${state.menuRowGap}px;">
+                  ${activeList
+                    .map(
+                      (item) => `<a href="#room-item" class="p-3.5 rounded-xl border border-[#E5E5E5] hover:border-[#111111] bg-[#FAFAFA] flex items-center justify-between text-xs font-medium transition-colors">
+                        <span>${item}</span>
+                        <span class="font-mono text-neutral-400 shrink-0 ml-2">→</span>
+                      </a>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        if (v === '08') {
+          const series = [
+            { ltr: 'A', name: 'AERO Lounge Series', count: '14' },
+            { ltr: 'H', name: 'HALO Architectural Light', count: '16' },
+            { ltr: 'K', name: 'KOVA Solid Oak Tables', count: '11' },
+            { ltr: 'N', name: 'NORD Modular Sofas', count: '09' },
+            { ltr: 'S', name: 'SORA Side & Coffee Tables', count: '12' },
+            { ltr: 'T', name: 'TERRA Handcrafted Ceramics', count: '24' }
+          ];
+          const filtered = state.activeAlphaLetter === 'Все' ? series : series.filter((s) => s.ltr === state.activeAlphaLetter);
+
+          host.innerHTML = `
+            <div class="w-full bg-white border-b border-[#E5E5E5] shadow-xl anim-drop">
+              <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E5E5E5]">
+                  <div class="flex flex-wrap gap-1.5 font-mono text-xs">
+                    ${['Все', 'A', 'H', 'K', 'N', 'S', 'T']
+                      .map(
+                        (ltr) => `<button type="button" data-alpha-ltr="${ltr}" class="px-2.5 py-1 rounded-lg border whitespace-nowrap ${
+                          state.activeAlphaLetter === ltr ? 'bg-[#111111] text-white border-[#111111]' : 'bg-[#FAFAFA] border-[#E5E5E5]'
+                        }">${ltr}</button>`
+                      )
+                      .join('')}
+                  </div>
+                  <button type="button" id="closeMegaMenuBtn" class="font-mono text-xs text-neutral-400 hover:text-[#111111] whitespace-nowrap">✕ Закрыть</button>
+                </div>
+                <div class="grid ${isDesktop ? 'grid-cols-3' : 'grid-cols-2'} gap-x-8" style="row-gap: ${state.menuRowGap}px;">
+                  ${filtered
+                    .map(
+                      (s) => `<a href="#ser" class="air-menu-item border-b border-[#E5E5E5] pb-2 text-xs sm:text-[13px] font-medium">
+                        <span><strong class="font-mono text-neutral-400 mr-2">${s.ltr}</strong>${s.name}</span>
+                        ${cntBadge(s.count)}
+                      </a>`
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      };
+
+      // Рендер списков в левом сайдбаре
+      const renderSidebarLists = () => {
+        document.getElementById('coreSchemesList').innerHTML = coreSchemes
+          .map(
+            (sc) => `
+            <button type="button" data-pick-scheme="${sc.id}" class="sb-card ${
+              state.coreScheme === sc.id ? 'active' : ''
+            } w-full p-3 rounded-2xl border border-[#E5E5E5] bg-white text-left space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display font-bold text-xs text-[#111111]">${sc.name}</span>
+                <span class="sb-check w-4 h-4 rounded-full border border-neutral-300 flex items-center justify-center text-[9px] shrink-0">✓</span>
+              </div>
+              <p class="font-mono text-[10px] text-neutral-500 leading-snug">${sc.desc}</p>
+            </button>
+          `
+          )
+          .join('');
+
+        document.getElementById('megaMenuTiersContainer').innerHTML = megaMenuTiers
+          .map(
+            (group) => `
+            <div class="space-y-2">
+              <div class="font-mono text-[10px] uppercase tracking-wider text-neutral-400">${group.tier}</div>
+              <div class="space-y-2">
+                ${group.items
+                  .map(
+                    (m) => `
+                    <button type="button" data-pick-megamenu="${m.id}" class="sb-card ${
+                      state.megaMenuVariant === m.id ? 'active' : ''
+                    } w-full p-3 rounded-xl border border-[#E5E5E5] bg-white text-left space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="font-display font-bold text-xs text-[#111111]">${m.name}</span>
+                        <span class="sb-check w-4 h-4 rounded-full border border-neutral-300 flex items-center justify-center text-[9px] shrink-0">✓</span>
+                      </div>
+                      <p class="text-[11px] text-neutral-500 leading-snug">${m.desc}</p>
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+          )
+          .join('');
+
+        document.getElementById('socialsEditorList').innerHTML = state.socials
+          .map(
+            (s, idx) => `
+            <div class="p-2.5 rounded-xl border border-[#E5E5E5] bg-[#FAFAFA] flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-white border border-[#E5E5E5] font-mono text-[10px] font-bold flex items-center justify-center shrink-0">${s.code}</span>
+              <input type="text" data-social-url="${idx}" value="${s.url}" class="soc-url-input flex-1 min-w-0 px-2.5 py-1.5 rounded-lg border border-[#E5E5E5] bg-white focus:border-[#111111] focus:outline-none font-mono text-[11px]" />
+              <button type="button" role="switch" aria-checked="${s.active ? 'true' : 'false'}" data-social-active="${idx}" class="jp-switch-btn soc-active-btn shrink-0">
+                <span class="jp-switch-track block"><span class="jp-switch-thumb"></span></span>
+              </button>
+            </div>
+          `
+          )
+          .join('');
+      };
+
+      // Генерация чистого 3-этажного кода Twig и PHP
+      const renderCodeBlocks = () => {
+        const cleanTel = state.phone.replace(/[^+\d]/g, '');
+        const twig = `{# catalog/view/theme/nordic_form/template/common/header.twig #}
+{# 3-Tier Architecture: core_scheme=${state.coreScheme} | nav_bar=${state.navBarMode} | cart=${state.cartStyle} | megamenu=${state.megaMenuVariant} #}
+<!DOCTYPE html>
+<html dir="{{ direction }}" lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ title }}</title>
+  <base href="{{ base }}" />
+  {{ styles }}
+  {{ scripts }}
+</head>
+<body class="bg-[#FAFAFA] text-[#111111]">
+<header class="${state.shellStyle === 'capsule' ? 'mx-4 mt-3 rounded-2xl border border-[#E5E5E5] shadow-md bg-white' : 'w-full border-b border-[#E5E5E5] bg-white sticky top-0 z-40'}">
+${
+  state.topStyle !== 'hidden'
+    ? `  {# ЭТАЖ 1: TOP BAR #}
+  <div class="w-full border-b ${state.topStyle === 'dark' ? 'bg-[#111111] text-white border-white/10' : 'bg-[#FAFAFA] text-[#111111] border-[#E5E5E5]'}">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between text-[11px]">
+      <div class="flex items-center gap-4">
+        ${state.showTopCity ? `<span>{{ geoip_city|default('${state.city}') }}</span>` : ''}
+        ${state.showTopLinks ? `<nav class="hidden md:flex gap-4"><a href="{{ delivery }}">Доставка</a><a href="{{ showrooms }}">Шоурумы</a></nav>` : ''}
+      </div>
+      ${state.showTopPromo ? `<div class="hidden xl:block font-mono text-[10px]">${state.promoText}</div>` : ''}
+      <div class="flex items-center gap-3">
+        ${state.showTopPhone ? `<a href="tel:${cleanTel}" class="font-mono">${state.phone}</a>` : ''}
+        ${state.showTopLocale ? `{{ currency }} {{ language }}` : ''}
+      </div>
+    </div>
+  </div>`
+    : ''
+}
+
+  {# ЭТАЖ 2: MAIN HEADER (${state.coreScheme}) #}
+  <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+      <a href="{{ home }}" class="font-bold tracking-[0.14em] uppercase">${state.brandName}</a>
+      ${state.showCatalogBtn ? `<button type="button" data-megamenu="${state.megaMenuVariant}" style="background:${state.accentColor}" class="h-10 px-3.5 rounded-xl text-white text-xs">{{ text_category }}</button>` : ''}
+      ${state.navBarMode === 'inline' ? `{{ menu }}` : ''}
+    </div>
+    ${state.showSearch ? `<div class="flex-1 max-w-md">{{ search }}</div>` : ''}
+    <div class="flex items-center gap-2" data-cart-style="${state.cartStyle}">
+      ${state.showAccount ? `<a href="{{ account }}">{{ text_account }}</a>` : ''}
+      ${state.showWishlist ? `<a href="{{ wishlist }}">{{ text_wishlist }}</a>` : ''}
+      {{ cart }}
+    </div>
+  </div>
+${
+  state.cartStyle !== 'dropdown'
+    ? `  {# Контейнер ${state.cartStyle === 'drawer' ? 'боковой шторки' : 'модального окна'} common/cart #}
+  <div id="nordic-cart-${state.cartStyle}" class="hidden fixed inset-0 z-50 bg-black/40">{{ cart_overlay }}</div>\n`
+    : ''
+}${
+  state.navBarMode === 'bottom-row'
+    ? `  {# ЭТАЖ 3: NAVIGATION BAR #}
+  {% if categories %}
+  <nav class="border-t border-[#E5E5E5] py-2.5">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 flex items-center gap-6 text-xs overflow-x-auto">
+      {% for category in categories %}
+        <a href="{{ category.href }}">{{ category.name }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+  {% endif %}`
+    : ''
+}
+</header>`;
+
+        const php = `<?php
+// admin/controller/extension/module/nordic_header.php
+$config = [
+    'core_scheme'         => '${state.coreScheme}',
+    'shell_style'         => '${state.shellStyle}',
+    'nav_bar_mode'        => '${state.navBarMode}',
+    'cart_style'          => '${state.cartStyle}',
+    'top_style'           => '${state.topStyle}',
+    'megamenu_variant'    => '${state.megaMenuVariant}',
+    'menu_row_gap'        => ${Number(state.menuRowGap)},
+    'menu_show_counters'  => ${state.menuShowCounters ? 1 : 0},
+    'accent_color'        => '${state.accentColor}',
+    'mobile_header_style' => '${state.mobileHeaderStyle}',
+    'show_mobile_tabbar'  => ${state.showMobileTabBar ? 1 : 0},
+    'brand_name'          => '${state.brandName.replace(/'/g, "\\'")}',
+    'phone'               => '${state.phone.replace(/'/g, "\\'")}',
+];
+
+$this->model_setting_setting->editSetting('theme_nordic_header', [
+    'theme_nordic_header_status' => 1,
+    'theme_nordic_header_config' => $config,
+]);`;
+
+        document.getElementById('twigOutput').textContent = twig;
+        document.getElementById('phpOutput').textContent = php;
+      };
+
+      const sidebarEl = document.getElementById('leftSettingsSidebar');
+      const backdropEl = document.getElementById('sidebarBackdrop');
+
+      const openSidebar = () => {
+        sidebarEl.classList.remove('-translate-x-full');
+        backdropEl.classList.remove('hidden');
+      };
+      const closeSidebar = () => {
+        sidebarEl.classList.add('-translate-x-full');
+        backdropEl.classList.add('hidden');
+      };
+
+      // Переключение чистого полноэкранного режима сайта
+      const applyFullscreenSiteMode = (enabled) => {
+        isFullscreenSite = enabled;
+        const studioTopBar = document.getElementById('studioTopBar');
+        const splitWorkspace = document.getElementById('splitWorkspace');
+        const previewControlBar = document.getElementById('previewControlBar');
+        const scrollArea = document.getElementById('livePreviewScrollArea');
+        const frame = document.getElementById('storefrontPreviewFrame');
+        const exitBtn = document.getElementById('exitFullscreenSiteBtn');
+
+        studioTopBar.classList.toggle('hidden', enabled);
+        sidebarEl.classList.toggle('hidden', enabled);
+        previewControlBar.classList.toggle('hidden', enabled);
+        exitBtn.classList.toggle('hidden', !enabled);
+
+        if (enabled) {
+          splitWorkspace.style.height = '100vh';
+          scrollArea.classList.remove('p-3', 'sm:p-5');
+          scrollArea.classList.add('p-0');
+          frame.classList.remove('rounded-2xl', 'border', 'border-[#E5E5E5]', 'shadow-md');
+          viewportMode = 'desktop';
+          closeSidebar();
+        } else {
+          splitWorkspace.style.height = 'calc(100vh - 52px)';
+          scrollArea.classList.remove('p-0');
+          scrollArea.classList.add('p-3', 'sm:p-5');
+          frame.classList.add('rounded-2xl', 'border', 'border-[#E5E5E5]', 'shadow-md');
+          setViewport(viewportMode);
+        }
+        renderAll();
+      };
+
+      // Главная функция синхронизации интерфейса
+      const renderAll = () => {
+        try {
+          effectiveBreakpoint = computeEffectiveBreakpoint();
+          const activeScheme = coreSchemes.find((s) => s.id === state.coreScheme) || coreSchemes[0];
+          document.getElementById('previewHeroBadge').textContent = `${activeScheme.name} · Мега-меню #${state.megaMenuVariant}`;
+          document.getElementById('previewHeroTitle').textContent = `${state.brandName} — архитектурная мебель и предметный дизайн`;
+          document.getElementById('quickToggleMegaLabel').textContent = isMegaMenuOpen ? 'Закрыть мега-меню' : 'Открыть мега-меню';
+
+          document.getElementById('mobDrawerBrand').textContent = state.brandName;
+          document.getElementById('mobDrawerCity').textContent = state.city;
+          document.getElementById('mobDrawerPhone').textContent = state.phone;
+          document.getElementById('mobDrawerLocale').textContent = `${state.currency} · ${state.lang}`;
+          document.getElementById('mobDrawerSocials').innerHTML = renderSocialLinks(false);
+
+          document
+            .getElementById('mobileBottomTabBar')
+            .classList.toggle('hidden', !(effectiveBreakpoint === 'mobile' && state.showMobileTabBar));
+
+          renderHeader();
+          renderMegaMenu();
+          renderCartOverlay();
+          renderAccountOverlay();
+          renderSidebarLists();
+          renderCodeBlocks();
+
+          document.querySelectorAll('.sb-pill').forEach((pill) => {
+            const act = String(state[pill.dataset.cfg]) === String(pill.dataset.val);
+            pill.classList.toggle('border-[#111111]', act);
+            pill.classList.toggle('bg-[#FAFAFA]', act);
+            pill.classList.toggle('font-semibold', act);
+            pill.classList.toggle('border-[#E5E5E5]', !act);
+            pill.classList.toggle('bg-white', !act);
+          });
+
+          document.querySelectorAll('.jp-switch-btn[data-toggle]').forEach((btn) => {
+            btn.setAttribute('aria-checked', state[btn.dataset.toggle] ? 'true' : 'false');
+          });
+
+          document.querySelectorAll('.jp-field').forEach((inp) => {
+            if (document.activeElement !== inp) {
+              inp.value = state[inp.dataset.field] || '';
+            }
+          });
+
+          let diff = 0;
+          Object.keys(defaultState).forEach((k) => {
+            if (JSON.stringify(state[k]) !== JSON.stringify(defaultState[k])) diff++;
+          });
+          const badge = document.getElementById('diffCounterBadge');
+          badge.textContent = diff;
+          badge.classList.toggle('hidden', diff === 0);
+
+          updatePreviewScale();
+          requestAnimationFrame(updatePreviewScale);
+        } catch (err) {
+          console.error('Render error:', err);
+          showToast('Ошибка отрисовки: проверьте параметры', true);
+        }
+      };
+
+      // ==================== СОБЫТИЯ ====================
+      document.getElementById('openMobileSidebarBtn').addEventListener('click', openSidebar);
+      document.getElementById('closeMobileSidebarBtn').addEventListener('click', closeSidebar);
+      backdropEl.addEventListener('click', closeSidebar);
+
+      document.querySelectorAll('.sec-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.secTab;
+          document.querySelectorAll('.sec-tab-btn').forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('bg-[#111111]', act);
+            b.classList.toggle('text-white', act);
+            b.classList.toggle('font-semibold', act);
+            b.classList.toggle('bg-white', !act);
+            b.classList.toggle('border', !act);
+            b.classList.toggle('border-[#E5E5E5]', !act);
+            b.classList.toggle('text-neutral-600', !act);
+          });
+          document.querySelectorAll('.sec-pane').forEach((pane) => {
+            pane.classList.toggle('hidden', pane.id !== `sec-pane-${id}`);
+          });
+        });
+      });
+
+      document.querySelectorAll('.studio-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.studioMode;
+          document.querySelectorAll('.studio-mode-btn').forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('bg-[#111111]', act);
+            b.classList.toggle('text-white', act);
+            b.classList.toggle('font-semibold', act);
+            b.classList.toggle('text-neutral-600', !act);
+          });
+
+          const showSidebar = mode === 'split';
+          sidebarEl.classList.toggle('lg:hidden', !showSidebar);
+          document.getElementById('previewControlBar').classList.toggle('hidden', mode === 'code');
+          document.getElementById('livePreviewScrollArea').classList.toggle('hidden', mode === 'code');
+          document.getElementById('codeExportArea').classList.toggle('hidden', mode !== 'code');
+          requestAnimationFrame(updatePreviewScale);
+        });
+      });
+
+      document.getElementById('btnEnterFullscreenSite').addEventListener('click', () => applyFullscreenSiteMode(true));
+      document.getElementById('exitFullscreenSiteBtn').addEventListener('click', () => applyFullscreenSiteMode(false));
+
+      const setViewport = (vp) => {
+        viewportMode = vp;
+        document.querySelectorAll('.vp-btn').forEach((b) => {
+          const act = b.dataset.vp === vp;
+          b.classList.toggle('bg-[#111111]', act);
+          b.classList.toggle('text-white', act);
+          b.classList.toggle('font-semibold', act);
+          b.classList.toggle('text-neutral-600', !act);
+        });
+        isCityDropdownOpen = false;
+        isSearchDropdownOpen = false;
+        isCartDropdownOpen = false;
+        renderAll();
+      };
+
+      const scrollAreaEl = document.getElementById('livePreviewScrollArea');
+      const previewFrameEl = document.getElementById('storefrontPreviewFrame');
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => {
+          updatePreviewScale();
+        });
+        if (scrollAreaEl) ro.observe(scrollAreaEl);
+        if (previewFrameEl) ro.observe(previewFrameEl);
+      }
+
+      document.querySelectorAll('.vp-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setViewport(btn.dataset.vp));
+      });
+      document.getElementById('btnSwitchToMobilePreview').addEventListener('click', () => {
+        setViewport('mobile');
+        closeSidebar();
+      });
+
+      document.addEventListener('click', (e) => {
+        const schemeBtn = e.target.closest('[data-pick-scheme]');
+        if (schemeBtn) {
+          state.coreScheme = schemeBtn.dataset.pickScheme;
+          if (state.coreScheme === 'compact-strip') {
+            state.navBarMode = 'inline';
+          }
+          renderAll();
+          return;
+        }
+
+        const mmBtn = e.target.closest('[data-pick-megamenu]');
+        if (mmBtn) {
+          state.megaMenuVariant = mmBtn.dataset.pickMegamenu;
+          isMegaMenuOpen = true;
+          renderAll();
+          return;
+        }
+
+        const pill = e.target.closest('.sb-pill');
+        if (pill) {
+          state[pill.dataset.cfg] = pill.dataset.val;
+          renderAll();
+          return;
+        }
+
+        const switchBtn = e.target.closest('.jp-switch-btn');
+        if (switchBtn) {
+          if (switchBtn.dataset.toggle) {
+            state[switchBtn.dataset.toggle] = !state[switchBtn.dataset.toggle];
+            renderAll();
+          } else if (switchBtn.dataset.socialActive !== undefined) {
+            const idx = Number(switchBtn.dataset.socialActive);
+            state.socials[idx].active = !state.socials[idx].active;
+            renderAll();
+          }
+          return;
+        }
+
+        if (
+          e.target.closest('#sfCatalogBtn') ||
+          e.target.closest('#quickToggleMegaBtn') ||
+          e.target.closest('#heroToggleMenuBtn')
+        ) {
+          isMegaMenuOpen = !isMegaMenuOpen;
+          renderAll();
+          return;
+        }
+        if (e.target.closest('#closeMegaMenuBtn')) {
+          isMegaMenuOpen = false;
+          renderAll();
+          return;
+        }
+
+        const spCat = e.target.closest('[data-split-cat]');
+        if (spCat) {
+          state.activeSplitCat = spCat.dataset.splitCat;
+          renderMegaMenu();
+          return;
+        }
+        const rmTab = e.target.closest('[data-room-tab]');
+        if (rmTab) {
+          state.activeRoomTab = rmTab.dataset.roomTab;
+          renderMegaMenu();
+          return;
+        }
+        const alLtr = e.target.closest('[data-alpha-ltr]');
+        if (alLtr) {
+          state.activeAlphaLetter = alLtr.dataset.alphaLtr;
+          renderMegaMenu();
+          return;
+        }
+
+        if (e.target.closest('#sfCityBtn')) {
+          isCityDropdownOpen = !isCityDropdownOpen;
+          isCartDropdownOpen = false;
+          renderHeader();
+          return;
+        }
+        const pCity = e.target.closest('[data-pick-city]');
+        if (pCity) {
+          state.city = pCity.dataset.pickCity;
+          isCityDropdownOpen = false;
+          renderAll();
+          showToast(`Город доставки: ${state.city}`);
+          return;
+        }
+
+        if (e.target.closest('#sfCurrencyBtn')) {
+          const seq = ['RUB', 'USD', 'EUR'];
+          state.currency = seq[(seq.indexOf(state.currency) + 1) % seq.length];
+          renderAll();
+          return;
+        }
+        if (e.target.closest('#sfLangBtn')) {
+          state.lang = state.lang === 'RU' ? 'EN' : 'RU';
+          renderAll();
+          return;
+        }
+        if (e.target.closest('#sfVatBtn')) {
+          state.vatIncluded = !state.vatIncluded;
+          renderAll();
+          return;
+        }
+
+        if (e.target.closest('#closeSearchDropBtn')) {
+          isSearchDropdownOpen = false;
+          renderHeader();
+          return;
+        }
+        const sTag = e.target.closest('[data-search-tag]');
+        if (sTag) {
+          searchQuery = sTag.dataset.searchTag;
+          isSearchDropdownOpen = true;
+          renderHeader();
+          return;
+        }
+        const addSearchProd = e.target.closest('[data-add-search-prod]');
+        if (addSearchProd) {
+          const prod = sampleProducts.find((p) => p.id === Number(addSearchProd.dataset.addSearchProd));
+          if (prod) {
+            const existing = cartItems.find((c) => c.sku === prod.sku);
+            if (existing) {
+              existing.qty += 1;
+            } else {
+              cartItems.push({ id: Date.now(), title: prod.name, sku: prod.sku, price: prod.price, qty: 1 });
+            }
+            renderHeader();
+            renderCartOverlay();
+            showToast(`Добавлено: ${prod.name}`);
+          }
+          return;
+        }
+        if (e.target.closest('#sfAccountBtn')) {
+          isAccountOpen = !isAccountOpen;
+          isCartDropdownOpen = false;
+          isCityDropdownOpen = false;
+          isSearchDropdownOpen = false;
+          renderHeader();
+          renderAccountOverlay();
+          return;
+        }
+        if (e.target.closest('#closeAccountOverlayBtn') || e.target.id === 'accountBackdropOverlay') {
+          isAccountOpen = false;
+          renderHeader();
+          renderAccountOverlay();
+          return;
+        }
+        const accTabBtn = e.target.closest('[data-acc-tab]');
+        if (accTabBtn) {
+          accountTab = accTabBtn.dataset.accTab;
+          renderHeader();
+          renderAccountOverlay();
+          return;
+        }
+        if (e.target.closest('#demoLoginSubmitBtn')) {
+          const nameInp = document.getElementById('accNameInput');
+          if (nameInp && nameInp.value.trim()) userName = nameInp.value.trim();
+          isUserLoggedIn = true;
+          isAccountOpen = false;
+          renderHeader();
+          renderAccountOverlay();
+          showToast(`Добро пожаловать, ${userName}`);
+          return;
+        }
+        if (e.target.closest('#demoLogoutBtn')) {
+          isUserLoggedIn = false;
+          isAccountOpen = false;
+          renderHeader();
+          renderAccountOverlay();
+          showToast('Вы вышли из аккаунта', true);
+          return;
+        }
+        if (e.target.closest('#sfWishlistBtn') || e.target.closest('#mobTabWishlistBtn')) {
+          wishlistCount += 1;
+          renderHeader();
+          showToast(`В избранном: ${wishlistCount} тов.`);
+          return;
+        }
+        if (e.target.closest('#sfCompareBtn')) {
+          compareCount += 1;
+          renderHeader();
+          showToast(`В списке сравнения: ${compareCount} тов.`);
+          return;
+        }
+        if (e.target.closest('#sfCartBtn') || e.target.closest('#mobCartTrigger') || e.target.closest('#mobTabCartBtn')) {
+          isCartDropdownOpen = !isCartDropdownOpen;
+          isAccountOpen = false;
+          isCityDropdownOpen = false;
+          isSearchDropdownOpen = false;
+          renderHeader();
+          renderCartOverlay();
+          return;
+        }
+        if (e.target.closest('#closeCartOverlayBtn') || e.target.id === 'cartBackdropOverlay') {
+          isCartDropdownOpen = false;
+          renderHeader();
+          renderCartOverlay();
+          return;
+        }
+        const qtyCart = e.target.closest('[data-qty-cart]');
+        if (qtyCart) {
+          const id = Number(qtyCart.dataset.qtyCart);
+          const delta = Number(qtyCart.dataset.delta);
+          cartItems = cartItems
+            .map((item) => (item.id === id ? { ...item, qty: item.qty + delta } : item))
+            .filter((item) => item.qty > 0);
+          renderHeader();
+          renderCartOverlay();
+          return;
+        }
+        const delCart = e.target.closest('[data-del-cart]');
+        if (delCart) {
+          cartItems = cartItems.filter((item) => item.id !== Number(delCart.dataset.delCart));
+          renderHeader();
+          renderCartOverlay();
+          return;
+        }
+        if (e.target.closest('#restoreDemoCartBtn')) {
+          cartItems = [
+            { id: 1, title: 'Кресло NORDIC AERO 04', sku: 'NF-AERO-04', price: 89000, qty: 1 },
+            { id: 2, title: 'Пуф AERO Ottoman', sku: 'NF-OTT-04', price: 19500, qty: 1 }
+          ];
+          renderHeader();
+          renderCartOverlay();
+          return;
+        }
+        if (e.target.closest('#checkoutDemoBtn')) {
+          isCartDropdownOpen = false;
+          renderHeader();
+          renderCartOverlay();
+          showToast('Переход на checkout/checkout');
+          return;
+        }
+
+        if (
+          e.target.closest('#openMobDrawerBtn') ||
+          e.target.closest('#mobSearchTrigger') ||
+          e.target.closest('#mobTabCatalogBtn') ||
+          e.target.closest('#mobTabSearchBtn')
+        ) {
+          document.getElementById('mobileSlideDrawer').classList.remove('hidden');
+          return;
+        }
+        if (e.target.closest('#closeMobDrawerBtn') || e.target.id === 'mobileSlideDrawer') {
+          document.getElementById('mobileSlideDrawer').classList.add('hidden');
+          return;
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.classList.contains('jp-toggle') && e.target.dataset.toggle) {
+          state[e.target.dataset.toggle] = e.target.checked;
+          renderAll();
+        }
+      });
+
+      document.addEventListener('input', (e) => {
+        if (e.target.classList.contains('jp-field')) {
+          state[e.target.dataset.field] = e.target.value;
+          renderAll();
+        }
+        if (e.target.classList.contains('soc-url-input')) {
+          const idx = Number(e.target.dataset.socialUrl);
+          state.socials[idx].url = e.target.value;
+          renderHeader();
+        }
+        if (e.target.id === 'sfSearchInput') {
+          searchQuery = e.target.value;
+          isSearchDropdownOpen = true;
+          renderHeader();
+          const inp = document.getElementById('sfSearchInput');
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(searchQuery.length, searchQuery.length);
+          }
+        }
+      });
+
+      document.addEventListener('focusin', (e) => {
+        if (e.target.id === 'sfSearchInput' && !isSearchDropdownOpen) {
+          isSearchDropdownOpen = true;
+          renderHeader();
+          const inp = document.getElementById('sfSearchInput');
+          if (inp) inp.focus();
+        }
+      });
+
+      document.getElementById('heroAddCartBtn').addEventListener('click', () => {
+        cartItems.push({ id: Date.now(), title: 'Столик SORA Oak', sku: 'NF-TBL-02', price: 21000, qty: 1 });
+        renderAll();
+        showToast('Товар добавлен в корзину');
+      });
+
+      document.getElementById('btnSaveAll').addEventListener('click', () => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        showToast('Настройки сохранены в oc_setting');
+      });
+
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(defaultState));
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        isMegaMenuOpen = true;
+        isCityDropdownOpen = false;
+        isCartDropdownOpen = false;
+        isSearchDropdownOpen = false;
+        renderAll();
+        showToast('Настройки сброшены к стандарту', true);
+      });
+
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.copyId);
+          if (!target) return;
+          const ta = document.createElement('textarea');
+          ta.value = target.textContent;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Код скопирован в буфер обмена');
+        });
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
