@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-shell nf-page">
+  <div class="nf-page-head"><h1>Journal</h1><p class="nf-lede">Studio notes</p></div>
+  <div class="nf-product-grid" id="blogGrid"></div>
+</div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('blogGrid').innerHTML = NFCatalog.blog.map(b => `
+    <article class="nf-product">
+      <a class="nf-product__media" href="blog-article.html?id=${b.id}"><img src="${b.image}" alt="" /></a>
+      <div class="nf-product__body">
+        <div class="nf-product__sku">${b.category} · ${b.date}</div>
+        <h3 class="nf-product__name"><a href="blog-article.html?id=${b.id}">${b.title}</a></h3>
+        <p class="nf-product__meta">${b.excerpt}</p>
+      </div>
+    </article>`).join('');
+});
+</script>
+
+</body>
+</html>

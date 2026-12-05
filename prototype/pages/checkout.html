@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-shell nf-page">
+  <div class="nf-page-head"><h1>Checkout</h1><p class="nf-lede">Demo accordion — preserves OC-like step structure without server payments.</p></div>
+  <div class="nf-catalog-layout">
+    <div class="nf-checkout-steps" id="checkoutSteps">
+      <div class="nf-checkout-step is-open" data-step="1"><div class="nf-checkout-step__head">1 · Checkout options</div><div class="nf-checkout-step__body">
+        <label class="nf-radio"><input type="radio" name="co" checked /><span class="nf-radio__dot"></span><span>Guest</span></label>
+        <label class="nf-radio" style="margin-left:16px"><input type="radio" name="co" /><span class="nf-radio__dot"></span><span>Login / Register</span></label>
+        <button type="button" class="nf-btn nf-btn--accent" style="margin-top:12px" data-next>Continue</button>
+      </div></div>
+      <div class="nf-checkout-step" data-step="2"><div class="nf-checkout-step__head">2 · Billing details</div><div class="nf-checkout-step__body">
+        <form class="nf-form nf-form-row nf-form-row--2">
+          <div class="nf-field"><label class="nf-field__label">First name</label><input class="nf-input" value="Alex" /></div>
+          <div class="nf-field"><label class="nf-field__label">Last name</label><input class="nf-input" value="Nordic" /></div>
+          <div class="nf-field"><label class="nf-field__label">Email</label><input class="nf-input" value="alex@nordic.form" /></div>
+          <div class="nf-field"><label class="nf-field__label">Telephone</label><input class="nf-input" value="+7 495 000-00-00" /></div>
+          <div class="nf-field" style="grid-column:1/-1"><label class="nf-field__label">Address</label><input class="nf-input" value="Tverskaya 1" /></div>
+        </form>
+        <button type="button" class="nf-btn nf-btn--accent" data-next>Continue</button>
+      </div></div>
+      <div class="nf-checkout-step" data-step="3"><div class="nf-checkout-step__head">3 · Delivery details</div><div class="nf-checkout-step__body">
+        <label class="nf-check"><input type="checkbox" checked /><span class="nf-check__box"></span><span>Same as billing</span></label>
+        <button type="button" class="nf-btn nf-btn--accent" style="margin-top:12px" data-next>Continue</button>
+      </div></div>
+      <div class="nf-checkout-step" data-step="4"><div class="nf-checkout-step__head">4 · Delivery method</div><div class="nf-checkout-step__body">
+        <label class="nf-radio"><input type="radio" name="ship" checked /><span class="nf-radio__dot"></span><span>Courier — free from 50 000 ₽</span></label>
+        <label class="nf-radio"><input type="radio" name="ship" /><span class="nf-radio__dot"></span><span>Pickup — 0 ₽</span></label>
+        <button type="button" class="nf-btn nf-btn--accent" style="margin-top:12px" data-next>Continue</button>
+      </div></div>
+      <div class="nf-checkout-step" data-step="5"><div class="nf-checkout-step__head">5 · Payment method</div><div class="nf-checkout-step__body">
+        <label class="nf-radio"><input type="radio" name="pay" checked /><span class="nf-radio__dot"></span><span>Card (demo)</span></label>
+        <label class="nf-radio"><input type="radio" name="pay" /><span class="nf-radio__dot"></span><span>Invoice (demo)</span></label>
+        <button type="button" class="nf-btn nf-btn--accent" style="margin-top:12px" data-next>Continue</button>
+      </div></div>
+      <div class="nf-checkout-step" data-step="6"><div class="nf-checkout-step__head">6 · Confirm</div><div class="nf-checkout-step__body">
+        <p class="nf-lede">Review totals and place order. Demo can succeed or fail.</p>
+        <div class="nf-between"><span>Total</span><strong class="nf-mono" id="coTotal"></strong></div>
+        <div class="nf-row-wrap" style="margin-top:12px">
+          <a class="nf-btn nf-btn--accent" href="success.html" id="placeOrder">Confirm order</a>
+          <a class="nf-btn nf-btn--ghost" href="failure.html">Simulate failure</a>
+        </div>
+      </div></div>
+    </div>
+    <aside class="nf-plane" style="padding:1rem;height:fit-content" id="coSummary"></aside>
+  </div>
+</div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('coTotal').textContent = NFStore.formatMoney(NFStore.cartTotal());
+  document.getElementById('coSummary').innerHTML = NFChrome.cartHTML();
+  document.getElementById('placeOrder').addEventListener('click', () => { NFStore.clearCart(); });
+  const steps = [...document.querySelectorAll('.nf-checkout-step')];
+  document.getElementById('checkoutSteps').addEventListener('click', e => {
+    if (e.target.closest('.nf-checkout-step__head')) {
+      const step = e.target.closest('.nf-checkout-step');
+      steps.forEach(s => s.classList.toggle('is-open', s === step));
+    }
+    if (e.target.closest('[data-next]')) {
+      const cur = e.target.closest('.nf-checkout-step');
+      const i = steps.indexOf(cur);
+      if (i < steps.length - 1) {
+        steps.forEach(s => s.classList.remove('is-open'));
+        steps[i+1].classList.add('is-open');
+      }
+    }
+  });
+});
+</script>
+
+</body>
+</html>

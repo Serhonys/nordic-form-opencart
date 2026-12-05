@@ -2,49 +2,41 @@
 
 ## 2026-12-05 (Europe/Warsaw)
 
-### Done — Stage 1 research
+### Done — Stage 1–3
 
-- Cloned and pinned **ocStore v3.0.4.1** (`e4b129eeb008003c229d5568d4224df6c6b81b35`).
-- Evidence-based docs written under Project store `research/` + root registries.
-- Catalog extract: **186** controller files, **441** public methods, **203** with Twig views, **201** default Twigs.
-- Prototypes copied unchanged to repo `references/`.
-- Existing `packages/opencart3` theme scaffold inventoried (coverage gap vs default: **122** Twigs missing → fallback).
+- ocStore 3.0.4.1 research; prototype audits; design system tokens/components/docs.
+- Accent **D6** unified palette.
 
-### Done — Stage 2 prototype audit
+### Done — Stage 4 HTML store (~22:45 Europe/Warsaw)
 
-- AERO + Header Architect inventories; `FEATURE_MATRIX.md` / `SETTINGS_REGISTRY.md` in Project store.
-- Accent conflict flagged (AERO red vs header blue) → resolved in Stage 3 as **D6**.
+Independent multi-page store under `prototype/` (no Twig, no server settings persistence).
 
-### Done — Stage 3 design system (~22:00 Europe/Warsaw)
-
-| Deliverable | Path |
+| Area | Path |
 |---|---|
-| Tokens | `/agent/repos/nordic-form-opencart/design-system/css/tokens.css` |
-| Base | `/agent/repos/nordic-form-opencart/design-system/css/base.css` |
-| Components | `/agent/repos/nordic-form-opencart/design-system/css/components.css` |
-| Bundle | `/agent/repos/nordic-form-opencart/design-system/css/nordic-form.css` |
-| JS helpers | `/agent/repos/nordic-form-opencart/design-system/js/nordic-form.js` |
-| Interactive docs | `/agent/repos/nordic-form-opencart/design-system/docs/index.html` |
-| Spec | `/agent/repos/nordic-form-opencart/DESIGN_SYSTEM.md` (+ store mirror) |
+| Store root | `/agent/repos/nordic-form-opencart/prototype/` |
+| Pages (53) | `/agent/repos/nordic-form-opencart/prototype/pages/` |
+| Inventory | `/agent/repos/nordic-form-opencart/prototype/PAGE_INVENTORY.md` |
+| Mock data | `/agent/repos/nordic-form-opencart/prototype/mock-data/catalog.js` |
+| Chrome / PDP / catalog JS | `/agent/repos/nordic-form-opencart/prototype/scripts/` |
+| Store CSS | `/agent/repos/nordic-form-opencart/prototype/styles/store.css` |
+| README | `/agent/repos/nordic-form-opencart/prototype/README.md` |
 
-**D6:** Unified accent palette ink / forest / crimson / azure; single `nf_accent_color` for header + PDP; semantic crimson/forest remain fixed.
+Reuses `/agent/repos/nordic-form-opencart/design-system/` (no token duplication).
 
-**Not started:** Stage 4 full HTML store.
-
-### Open docs locally
+**Serve locally (repo root):**
 
 ```bash
-cd /agent/repos/nordic-form-opencart/design-system
+cd /agent/repos/nordic-form-opencart
 python3 -m http.server 8765 --bind 127.0.0.1
-# http://127.0.0.1:8765/docs/
+# http://127.0.0.1:8765/prototype/pages/home.html
 ```
 
 ### Shipped
 
-- Stage 1 PR: https://github.com/Serhonys/nordic-form-opencart/pull/1 (`cursor/ocstore-3041-research-dfd2`)
-- Stage 3 PR: (this branch `cursor/design-system-stage3-5f07` → research base)
+- Stage 1: https://github.com/Serhonys/nordic-form-opencart/pull/1
+- Stage 3: https://github.com/Serhonys/nordic-form-opencart/pull/2 (`cursor/design-system-stage3-5f07`)
+- Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3 (`cursor/html-store-stage4-5f07`, stacked on #2)
 
 ### Next
 
-- Stage 4 HTML storefront on design-system tokens (no Bootstrap-card simplification).
-- Then Stage 5 Twig/theme install on ocStore 3.0.4.1.
+- Stage 5: Twig theme + `oc_setting` persistence on ocStore 3.0.4.1.
