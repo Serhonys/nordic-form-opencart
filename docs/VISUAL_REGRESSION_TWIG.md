@@ -4,7 +4,7 @@
 **Baseline:** Stage 6 LOCKED (`docs/VISUAL_AUDIT_STAGE6.md`, `prototype/`, `media/stage6/`)  
 **Twig under test:** live ocStore 3.0.4.1 + `theme/ocstore-3.0.4.1` (recreated local install)  
 **Branch / PR:** `cursor/twig-visual-regression-55de` → [#8](https://github.com/Serhonys/nordic-form-opencart/pull/8) (stacked on #7)  
-**1.0.0 visual gate: FAIL** (chrome majors TR-03/04/06 closed; TR-05/07 + content parity remain)
+**1.0.0 visual gate: FAIL** (TR-01–04, TR-06–07 chrome closed; TR-05 checkout + demo-content parity remain)
 
 ---
 
@@ -16,7 +16,7 @@
 | Theme | rsync of `theme/ocstore-3.0.4.1/upload/` + DB theme activate + event `nordic_form` |
 | Serve | `php -S 127.0.0.1:8080 router.php` |
 | HTML baseline | `python3 -m http.server 8765` → `prototype/pages` |
-| Capture | Playwright Chromium — `screenshots/twig-regression/capture.mjs` |
+| Capture | Playwright Chromium — `screenshots/twig-regression/capture.mjs` (+ focused PDP re-capture) |
 | Viewports | **1440×900** and **390×844** |
 | Pages | home, category, PDP, cart (empty + filled), checkout |
 | Outputs | Repo `screenshots/twig-regression/` + store `media/twig-regression/` |
@@ -34,11 +34,11 @@ Content caveat: HTML baseline uses furniture mock data (AERO). Live Twig uses oc
 | Header chrome (wordmark + mega closed) | Pass after TR-01/02 | Pass | **PASS** (locale density still differs) |
 | Home modular composition | Pass structure | Pass structure | **PASS** (TR-03) |
 | Category filters / toolbar | Pass structure | Pass structure | **PASS** (TR-04) |
-| PDP AERO shell | Pass structure | Pass structure | **PASS** structure / polish open (TR-07) |
+| PDP AERO shell + option chrome | Pass structure | Pass structure | **PASS** (TR-07 — OC→NF map) |
 | Cart empty + coupon/shipping/gift | Pass structure | Pass structure | **PASS** (TR-06) |
 | Checkout deep composition | Partial | Partial | **FAIL** (TR-05 — sibling #7) |
 
-**1.0.0 visual gate: FAIL** — TR-05 checkout deep redesign + TR-07 option chrome + demo-content parity still open.
+**1.0.0 visual gate: FAIL** — TR-05 checkout deep redesign + demo-content parity still open. TR-07 option chrome closed on this PR; overall gate not earned.
 
 ---
 
@@ -52,8 +52,8 @@ Content caveat: HTML baseline uses furniture mock data (AERO). Live Twig uses oc
 | TR-04 | Major | Category | Filter rail / chips / sort-limit-grid toolbar | **Fixed** — `nf-catalog-layout` + filters panel + toolbar |
 | TR-05 | Major | Checkout | Bootstrap accordion under NF shell | **Left to sibling #7** — not redesigned here |
 | TR-06 | Major | Cart | Empty-state + coupon/shipping/gift blocks | **Fixed** — empty cart via `error/not_found` detection → `nf-empty`; totals as stacked `nf-cart-tool-block` (no Bootstrap panels) |
-| TR-07 | Major | PDP | Option chrome ≠ AERO swatches/pills | Open (structure OK) |
-| TR-08–10 | Minor/Info | — | Locale, demo catalog, RU fact copy | Documented |
+| TR-07 | Major | PDP | Option chrome ≠ AERO swatches/pills | **Fixed** — OC type map to NF swatches/pills/select/fields/extras; no furniture color invent; server price/option authority kept |
+| TR-08–10 | Minor/Info | — | Locale, demo catalog | Documented; PDP fact/plan RU hardcodes → language keys (en/uk/ru/pl) |
 
 ---
 
@@ -69,6 +69,17 @@ Content caveat: HTML baseline uses furniture mock data (AERO). Live Twig uses oc
 4. Scoped CSS for cart tools / filter bar only (no `.nf-checkout` rewrite).  
 5. Mirrored under `packages/opencart3/`.
 
+### Pass 3 (TR-07)
+1. **PDP options** — map OC types closer to AERO `pdp.js`:
+   - `radio` + option images → `.nf-swatches` / `.nf-swatch` (no invented furniture color map)
+   - `radio` without images / `select` (≤8 values) → `.nf-option-grid` / `.nf-option` pills with server `price_prefix`+`price` meta
+   - `select` (>8) → native `.nf-input` `<select>`
+   - `checkbox` → `.nf-accordion` + `.nf-extra` / `.nf-check`
+   - text/textarea/file/date/time/datetime → `.nf-field`
+2. ATC still posts real `option[product_option_id]` radios/checkboxes/selects/text — server validates; no client BASE_PRICE.
+3. Fact / plan / ship / installment / urgency / extras strings moved to theme language keys (en/uk/ru/pl); Cyrillic removed from Twig source.
+4. PDP shots re-captured: `twig-pdp-{1440,390}.png` (+ folds) vs HTML AERO baseline.
+
 ---
 
 ## Evidence paths
@@ -76,7 +87,8 @@ Content caveat: HTML baseline uses furniture mock data (AERO). Live Twig uses oc
 **Store media:** `/cursor/stores/bc-0f10f417-48fa-4521-97eb-c07f23618729/media/twig-regression/`  
 **Repo:** `/agent/repos/nordic-form-opencart/screenshots/twig-regression/`  
 
-Includes empty-cart shots: `twig-cart-empty-{1440,390}.png` (+ folds).
+Includes empty-cart shots: `twig-cart-empty-{1440,390}.png` (+ folds).  
+PDP re-capture: `twig-pdp-{1440,390}.png`, `html-pdp-{1440,390}.png` (+ folds).
 
 ---
 
@@ -93,6 +105,4 @@ TWIG_BASE=http://127.0.0.1:8080 node screenshots/twig-regression/capture.mjs
 ## What still blocks 1.0.0 visual parity
 
 1. **TR-05** Checkout deep composition (sibling #7).  
-2. **TR-07** PDP option chrome closer to AERO swatches when types allow.  
-3. Demo catalog / locale content vs furniture baseline (not architecture).  
-4. Optional: remaining RU marketing hardcodes in PDP fact/plan panes.
+2. Demo catalog / locale content vs furniture baseline (not architecture).  

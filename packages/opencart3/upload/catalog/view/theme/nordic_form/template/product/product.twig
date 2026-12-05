@@ -67,9 +67,9 @@
         <div class="nf-aero-pane" data-nf-pane="desc">
           <div class="nf-aero-prose">{{ description }}</div>
           <div class="nf-aero-facts">
-            <article><b>85 000+ ЦИКЛОВ</b><strong>Износостойкость</strong><p>Тест Мартиндейла для коммерческих и жилых пространств.</p></article>
-            <article><b>FSC ДРЕВЕСИНА</b><strong>Массив дуба и ореха</strong><p>Ручная шлифовка и покрытие натуральным матовым маслом.</p></article>
-            <article><b>БЕЗ СБОРКИ</b><strong>Цельный каркас</strong><p>Поставляется в готовом виде в усиленной защитной упаковке.</p></article>
+            <article><b>{{ text_fact_1_kicker }}</b><strong>{{ text_fact_1_title }}</strong><p>{{ text_fact_1_text }}</p></article>
+            <article><b>{{ text_fact_2_kicker }}</b><strong>{{ text_fact_2_title }}</strong><p>{{ text_fact_2_text }}</p></article>
+            <article><b>{{ text_fact_3_kicker }}</b><strong>{{ text_fact_3_title }}</strong><p>{{ text_fact_3_text }}</p></article>
           </div>
         </div>
         <div class="nf-aero-pane" data-nf-pane="spec" hidden>
@@ -82,7 +82,7 @@
           {% else %}<p class="nf-aero-lead">{{ text_spec_empty|default('Specifications appear when they are filled in on the product.') }}</p>{% endif %}
         </div>
         <div class="nf-aero-pane" data-nf-pane="plan" hidden>
-          <div class="nf-aero-planhead"><b>Техническая проекция</b><span>см</span></div>
+          <div class="nf-aero-planhead"><b>{{ text_plan_head }}</b><span>{{ text_unit_cm }}</span></div>
           <div class="nf-aero-plan">
             <svg viewBox="0 0 420 220" class="nf-aero-svg">
               <path d="M55 45 L78 135 L175 135" stroke-width="2.5" stroke-linecap="round"/>
@@ -90,12 +90,12 @@
               <line x1="82" y1="135" x2="66" y2="178" stroke-width="2"/>
               <line x1="162" y1="135" x2="178" y2="178" stroke-width="2"/>
               <line x1="34" y1="45" x2="34" y2="178" stroke="#DC2626"/>
-              <text x="6" y="115" fill="#DC2626" stroke="none">{{ attribute_groups ? 'см' : '76 см' }}</text>
+              <text x="6" y="115" fill="#DC2626" stroke="none">{{ text_unit_cm }}</text>
               <line x1="66" y1="195" x2="178" y2="195" stroke="#DC2626"/>
-              <text x="100" y="212" fill="#DC2626" stroke="none">глубина</text>
+              <text x="100" y="212" fill="#DC2626" stroke="none">{{ text_dim_depth }}</text>
               <rect x="245" y="55" width="125" height="80" rx="12" stroke-width="2"/>
               <line x1="245" y1="195" x2="370" y2="195" stroke="#DC2626"/>
-              <text x="285" y="212" fill="#DC2626" stroke="none">ширина</text>
+              <text x="285" y="212" fill="#DC2626" stroke="none">{{ text_dim_width }}</text>
             </svg>
             {% if attribute_groups %}
             <div class="nf-aero-dims">
@@ -127,9 +127,9 @@
         </div>
         {% endif %}
         <div class="nf-aero-pane" data-nf-pane="ship" hidden>
-          <div class="nf-aero-shipnote">При заказе от 50 000 — бесплатная доставка, подъём и распаковка.</div>
+          <div class="nf-aero-shipnote">{{ text_ship_threshold }}</div>
           <p>{{ text_ship_body }}</p>
-          <p>Возврат и обмен в течение 14 дней, если сохранены товарный вид и упаковка.</p>
+          <p>{{ text_return_body }}</p>
         </div>
       </section>
     </section>
@@ -138,7 +138,7 @@
       <div class="nf-aero-card">
         <div class="nf-aero-meta">
           <span class="nf-aero-sku">SKU · {{ model }}</span>
-          <span class="nf-stock-pill"><i></i>{{ stock }} · Отправка сегодня</span>
+          <span class="nf-stock-pill"><i></i>{{ stock }} · {{ text_ships_today }}</span>
         </div>
         <h1>{{ heading_title }}</h1>
         <p class="nf-aero-lead">{{ description|striptags|replace({"\n":" "})|slice(0, 160) }}</p>
@@ -150,37 +150,65 @@
             <span class="nf-aero-old">{{ price }}</span>
             {% else %}<span class="nf-aero-price">{{ price }}</span>{% endif %}
           </div>
-          {% if nf.installment|default(1) %}<div class="nf-aero-strip"><span>Рассрочка 0% без переплат</span><b>4 платежа</b></div>{% endif %}
-          {% if nf.urgency|default(0) %}<div class="nf-aero-limit"><span></span>Лимитированная серия</div>{% endif %}
+          {% if nf.installment|default(1) %}<div class="nf-aero-strip"><span>{{ text_installment }}</span><b>{{ text_installment_parts }}</b></div>{% endif %}
+          {% if nf.urgency|default(0) %}<div class="nf-aero-limit"><span></span>{{ text_urgency }}</div>{% endif %}
         </div>
         {% endif %}
         <div id="product">
-          {% set swatches = {'Red':'#b91c1c','Blue':'#1d4ed8','Буклее Айвори':'#F3EFEA','Буклее Графит':'#3A3A3C','Терракота':'#B85D43','Буклее Шалфей':'#7D8C7D','Кожа Коньяк':'#8B4513','Кожа Обсидиан':'#18181B','Беленый дуб':'#D8C7B0','Орех американский':'#5C3A21','Черный металл':'#1F1F22','Латунь браш':'#C5A059'} %}
-          {% set radios = [] %}
-          {% set fields = [] %}
-          {% set checks = [] %}
+          {% set choice_opts = [] %}
+          {% set field_opts = [] %}
+          {% set check_opts = [] %}
           {% for option in options %}
-            {% if option.type == 'radio' or option.type == 'select' %}{% set radios = radios|merge([option]) %}{% endif %}
-            {% if option.type == 'text' or option.type == 'textarea' or option.type == 'file' or option.type == 'date' or option.type == 'datetime' or option.type == 'time' %}{% set fields = fields|merge([option]) %}{% endif %}
-            {% if option.type == 'checkbox' %}{% set checks = checks|merge([option]) %}{% endif %}
+            {% if option.type == 'radio' or option.type == 'select' %}{% set choice_opts = choice_opts|merge([option]) %}{% endif %}
+            {% if option.type == 'text' or option.type == 'textarea' or option.type == 'file' or option.type == 'date' or option.type == 'datetime' or option.type == 'time' %}{% set field_opts = field_opts|merge([option]) %}{% endif %}
+            {% if option.type == 'checkbox' %}{% set check_opts = check_opts|merge([option]) %}{% endif %}
           {% endfor %}
-          {% for option in radios %}
-          <div class="nf-aero-opt form-group{% if option.required %} required{% endif %}">
-            <div class="nf-aero-opt-h"><b>{{ loop.index }}. {{ option.name }}</b></div>
-            <div class="nf-aero-choices{{ loop.index == 3 ? ' is-3' : '' }}" id="input-option{{ option.product_option_id }}">
+          {% for option in choice_opts %}
+          {% set img_hits = [] %}
+          {% for ov in option.product_option_value %}
+            {% if ov.image %}{% set img_hits = img_hits|merge(['1']) %}{% endif %}
+          {% endfor %}
+          {% set use_swatch = (option.type == 'radio' and img_hits|length > 0) %}
+          {% set use_pills = (not use_swatch) and (option.type == 'radio' or (option.type == 'select' and option.product_option_value|length <= 8)) %}
+          <div class="nf-options form-group{% if option.required %} required{% endif %}">
+            <div class="nf-options__head">
+              <h3 class="nf-options__title">{{ loop.index }}. {{ option.name }}</h3>
+              {% if use_swatch or use_pills %}
+              <span class="nf-options__value">{{ text_option_selected }} <strong data-nf-opt-label="{{ option.product_option_id }}"></strong></span>
+              {% endif %}
+            </div>
+            {% if use_swatch %}
+            <div class="nf-swatches" id="input-option{{ option.product_option_id }}">
               {% for option_value in option.product_option_value %}
-              <label class="nf-aero-choice">
-                <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" />
-                {% if option_value.image %}<img src="{{ option_value.image }}" alt="" />{% else %}<span class="nf-aero-dot" style="background:{{ swatches[option_value.name]|default('#e7e5e4') }}"></span>{% endif %}
-                <span><strong>{{ option_value.name }}</strong><em>{% if option_value.price %}{{ option_value.price_prefix }}{{ option_value.price }}{% else %}База{% endif %}</em></span>
+              <label class="nf-swatch" title="{{ option_value.name }}{% if option_value.price %} · {{ option_value.price_prefix }}{{ option_value.price }}{% endif %}">
+                <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" data-nf-opt-name="{{ option_value.name }}" />
+                {% if option_value.image %}<img src="{{ option_value.image }}" alt="{{ option_value.name }}" />{% else %}<span></span>{% endif %}
               </label>
               {% endfor %}
             </div>
+            {% elseif use_pills %}
+            <div class="nf-option-grid nf-option-grid--2" id="input-option{{ option.product_option_id }}">
+              {% for option_value in option.product_option_value %}
+              <label class="nf-option">
+                <input type="radio" name="option[{{ option.product_option_id }}]" value="{{ option_value.product_option_value_id }}" data-nf-opt-name="{{ option_value.name }}" />
+                <span class="nf-option__name">{{ option_value.name }}</span>
+                <span class="nf-option__meta">{% if option_value.price %}{{ option_value.price_prefix }}{{ option_value.price }}{% else %}{{ text_option_base }}{% endif %}</span>
+              </label>
+              {% endfor %}
+            </div>
+            {% else %}
+            <select name="option[{{ option.product_option_id }}]" id="input-option{{ option.product_option_id }}" class="nf-input">
+              <option value="">{{ text_select }}</option>
+              {% for option_value in option.product_option_value %}
+              <option value="{{ option_value.product_option_value_id }}">{{ option_value.name }}{% if option_value.price %} ({{ option_value.price_prefix }}{{ option_value.price }}){% endif %}</option>
+              {% endfor %}
+            </select>
+            {% endif %}
           </div>
           {% endfor %}
-          {% for option in fields %}
-          <div class="nf-aero-opt form-group{% if option.required %} required{% endif %}">
-            <div class="nf-aero-opt-h"><b>{{ option.name }}</b></div>
+          {% for option in field_opts %}
+          <div class="nf-field form-group{% if option.required %} required{% endif %}">
+            <label class="nf-field__label" for="input-option{{ option.product_option_id }}">{{ option.name }}</label>
             {% if option.type == 'text' %}<input class="nf-input" type="text" name="option[{{ option.product_option_id }}]" value="{{ option.value }}" id="input-option{{ option.product_option_id }}" />{% endif %}
             {% if option.type == 'textarea' %}<textarea class="nf-input" name="option[{{ option.product_option_id }}]" rows="3" id="input-option{{ option.product_option_id }}">{{ option.value }}</textarea>{% endif %}
             {% if option.type == 'file' %}
@@ -192,21 +220,32 @@
             {% endif %}
           </div>
           {% endfor %}
-          {% for option in checks %}
-          {% if loop.first %}
-          <div class="nf-aero-acc">
-            <button type="button" class="nf-aero-acc-btn" data-nf-acc>4. Дополнительные опции <span>+</span></button>
-            <div class="nf-aero-acc-body" hidden>
-          {% endif %}
-            <div class="nf-aero-opt form-group{% if option.required %} required{% endif %}">
-              <div class="nf-aero-checks" id="input-option{{ option.product_option_id }}">
-                {% for option_value in option.product_option_value %}
-                <label class="nf-aero-check"><input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" /><span>{{ option_value.name }}</span><em>{% if option_value.price %}{{ option_value.price_prefix }}{{ option_value.price }}{% endif %}</em></label>
+          {% if check_opts %}
+          <div class="nf-accordion" data-nf-acc-wrap>
+            <div class="nf-accordion__item">
+              <button type="button" class="nf-accordion__trigger" data-nf-acc aria-expanded="false">{{ choice_opts|length + 1 }}. {{ text_option_extras }} <span class="nf-accordion__icon">+</span></button>
+              <div class="nf-accordion__panel" hidden>
+                {% for option in check_opts %}
+                <div class="nf-options form-group{% if option.required %} required{% endif %}">
+                  <div class="nf-options__head"><h3 class="nf-options__title">{{ option.name }}</h3></div>
+                  <div class="nf-extra-list" id="input-option{{ option.product_option_id }}">
+                    {% for option_value in option.product_option_value %}
+                    <div class="nf-extra">
+                      <label class="nf-check">
+                        <input type="checkbox" name="option[{{ option.product_option_id }}][]" value="{{ option_value.product_option_value_id }}" />
+                        <span class="nf-check__box"></span>
+                        <span>{{ option_value.name }}</span>
+                      </label>
+                      <span class="nf-option__meta">{% if option_value.price %}{{ option_value.price_prefix }}{{ option_value.price }}{% endif %}</span>
+                    </div>
+                    {% endfor %}
+                  </div>
+                </div>
                 {% endfor %}
               </div>
             </div>
-          {% if loop.last %}</div></div>{% endif %}
-          {% endfor %}
+          </div>
+          {% endif %}
           {% if attribute_groups %}
           <div class="nf-aero-blueprint">
             <svg viewBox="0 0 120 80" class="nf-aero-minisvg"><path d="M24 16 L36 50 L88 50" stroke-width="2"/><line x1="38" y1="50" x2="30" y2="68"/><line x1="80" y1="50" x2="88" y2="68"/><line x1="14" y1="16" x2="14" y2="68" stroke="#DC2626"/><line x1="30" y1="74" x2="88" y2="74" stroke="#DC2626"/></svg>
@@ -257,7 +296,6 @@
   {% endif %}
   {{ content_bottom }}
 </main>
-{{ footer }}
 <script>
 document.querySelectorAll('[data-nf-filter]').forEach(function (btn) {
   btn.addEventListener('click', function () {
@@ -268,22 +306,54 @@ document.querySelectorAll('[data-nf-filter]').forEach(function (btn) {
 });
 document.querySelectorAll('[data-nf-acc]').forEach(function (btn) {
   btn.addEventListener('click', function () {
+    var item = btn.closest('.nf-accordion__item');
     var body = btn.nextElementSibling;
     var open = body.hasAttribute('hidden');
-    if (open) body.removeAttribute('hidden'); else body.setAttribute('hidden', '');
-    btn.querySelector('span').textContent = open ? '−' : '+';
+    if (open) {
+      body.removeAttribute('hidden');
+      if (item) item.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      body.setAttribute('hidden', '');
+      if (item) item.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
   });
 });
 (function () {
-  var first = document.querySelector('.nf-aero-opt .nf-aero-choice strong');
+  function syncLabel(inp) {
+    if (!inp) return;
+    var name = inp.getAttribute('data-nf-opt-name') || '';
+    var wrap = inp.closest('.nf-options');
+    if (wrap) {
+      var label = wrap.querySelector('[data-nf-opt-label]');
+      if (label) label.textContent = name;
+    }
+    var group = inp.closest('.nf-swatches, .nf-option-grid');
+    if (group) {
+      group.querySelectorAll('.nf-swatch, .nf-option').forEach(function (el) {
+        var on = el.contains(inp) && inp.checked;
+        el.classList.toggle('is-active', on);
+        el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+  }
   var badge = document.getElementById('nf-fabric-badge');
-  if (first && badge) badge.textContent = first.textContent;
-  document.querySelectorAll('.nf-aero-choice input').forEach(function (inp) {
+  var firstGroup = document.querySelector('#product .nf-options');
+  document.querySelectorAll('#product .nf-swatch input, #product .nf-option input').forEach(function (inp, idx) {
     inp.addEventListener('change', function () {
-      var name = inp.closest('label').querySelector('strong');
-      if (badge && name && inp.closest('.nf-aero-opt') === document.querySelector('.nf-aero-opt')) badge.textContent = name.textContent;
+      syncLabel(inp);
+      if (badge && firstGroup && inp.closest('.nf-options') === firstGroup) {
+        badge.textContent = inp.getAttribute('data-nf-opt-name') || badge.textContent;
+      }
     });
+    if (idx === 0 && !document.querySelector('#product .nf-swatch input:checked, #product .nf-option input:checked')) {
+      /* leave unselected — server validates required options */
+    }
+    if (inp.checked) syncLabel(inp);
   });
+  var firstName = document.querySelector('#product .nf-swatch input, #product .nf-option input');
+  if (firstName && badge) badge.textContent = firstName.getAttribute('data-nf-opt-name') || badge.textContent;
 })();
 </script>
 <script type="text/javascript"><!--

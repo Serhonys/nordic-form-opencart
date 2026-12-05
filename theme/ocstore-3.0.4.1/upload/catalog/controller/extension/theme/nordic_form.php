@@ -24,7 +24,15 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			'text_usp_1_title','text_usp_1_text','text_usp_2_title','text_usp_2_text',
 			'text_usp_3_title','text_usp_3_text','text_usp_4_title','text_usp_4_text',
 			'text_filters','text_availability','text_in_stock','text_on_sale','text_sort','text_show',
-			'text_grid','text_list','text_cart_empty','text_continue_shopping'
+			'text_grid','text_list','text_cart_empty','text_continue_shopping',
+			'text_fact_1_kicker','text_fact_1_title','text_fact_1_text',
+			'text_fact_2_kicker','text_fact_2_title','text_fact_2_text',
+			'text_fact_3_kicker','text_fact_3_title','text_fact_3_text',
+			'text_plan_head','text_unit_cm','text_dim_depth','text_dim_width',
+			'text_ship_threshold','text_return_body','text_ships_today',
+			'text_installment','text_installment_parts','text_urgency',
+			'text_option_base','text_option_selected','text_option_extras',
+			'text_qv_has_options','text_qv_add'
 		) as $key) {
 			if (!isset($data[$key])) {
 				$data[$key] = $this->language->get($key);

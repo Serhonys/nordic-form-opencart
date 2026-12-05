@@ -1611,6 +1611,8 @@ body.nf-body ::selection {
   gap: 0.5rem;
 }
 .nf-swatch {
+  position: relative;
+  display: inline-flex;
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
@@ -1619,6 +1621,13 @@ body.nf-body ::selection {
   background: var(--nf-surface);
   cursor: pointer;
   transition: border-color var(--nf-duration) ease, transform var(--nf-duration) var(--nf-ease-spring);
+}
+.nf-swatch > input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 .nf-swatch span,
 .nf-swatch img {
@@ -1631,7 +1640,8 @@ body.nf-body ::selection {
 }
 .nf-swatch:hover { border-color: var(--nf-ink); }
 .nf-swatch.is-active,
-.nf-swatch[aria-pressed="true"] {
+.nf-swatch[aria-pressed="true"],
+.nf-swatch:has(> input:checked) {
   border-color: var(--nf-ink);
   border-width: 1.5px;
   transform: scale(1.05);
@@ -1646,6 +1656,7 @@ body.nf-body ::selection {
   .nf-option-grid--2 { grid-template-columns: 1fr 1fr; }
 }
 .nf-option {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1659,12 +1670,22 @@ body.nf-body ::selection {
   text-align: left;
   transition: border-color var(--nf-duration) ease, background-color var(--nf-duration) ease;
 }
+.nf-option > input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
 .nf-option:hover { border-color: var(--nf-ink); }
 .nf-option.is-active,
-.nf-option[aria-pressed="true"] {
+.nf-option[aria-pressed="true"],
+.nf-option:has(> input:checked) {
   border-color: var(--nf-ink);
   background: var(--nf-canvas);
 }
+.nf-aero-buy .nf-options { margin-top: 16px; }
+.nf-aero-buy .nf-accordion { margin-top: 14px; }
 .nf-option__name { font-size: var(--nf-text-xs); font-weight: var(--nf-weight-medium); }
 .nf-option__meta {
   font-family: var(--nf-font-mono);

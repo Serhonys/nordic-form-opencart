@@ -78,7 +78,10 @@
         var bodyEl = qs('#nf-quick-body');
         if (!box || !bodyEl || !json) return;
         if (json.error) { toast(json.error, true); return; }
-        bodyEl.innerHTML = '<a href="' + json.href + '"><img src="' + json.thumb + '" alt="" style="width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover"></a><h3 class="nf-display" style="margin:10px 0 4px">' + json.name + '</h3><div class="nf-price">' + (json.special || json.price) + '</div><p style="color:#737373;font-size:12px">' + (json.model || '') + '</p>' + (json.has_options ? '<p style="font-size:12px">У товара есть опции — откройте карточку.</p>' : '<button type="button" class="nf-btn nf-btn-accent nf-btn-block" id="nf-qv-add">В корзину</button>');
+        var i18n = window.NF_I18N || {};
+        var qvOpts = i18n.qv_has_options || 'This product has options — open the product page.';
+        var qvAdd = i18n.qv_add || 'Add to cart';
+        bodyEl.innerHTML = '<a href="' + json.href + '"><img src="' + json.thumb + '" alt="" style="width:100%;border-radius:12px;aspect-ratio:4/3;object-fit:cover"></a><h3 class="nf-display" style="margin:10px 0 4px">' + json.name + '</h3><div class="nf-price">' + (json.special || json.price) + '</div><p style="color:#737373;font-size:12px">' + (json.model || '') + '</p>' + (json.has_options ? '<p style="font-size:12px">' + qvOpts + '</p>' : '<button type="button" class="nf-btn nf-btn-accent nf-btn-block" id="nf-qv-add">' + qvAdd + '</button>');
         box.classList.add('is-open');
         var add = qs('#nf-qv-add');
         if (add) add.onclick = function () { cartAdd(json.product_id, json.minimum || 1); box.classList.remove('is-open'); };
