@@ -430,3 +430,66 @@ textarea.nf-input { height: auto; min-height: 120px; padding: 10px 12px; }
   .nf-doc-grid, .nf-cart-doc, .nf-line { grid-template-columns: 1fr; }
   .nf-sheet { position: static; }
 }
+
+/* AERO 04 composition from the source mock, not the generic product sheet */
+.nf-aero { width: min(1440px, calc(100% - 48px)); margin: 0 auto; padding: 28px 0 72px; }
+.nf-aero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid #e5e5e5; }
+.nf-aero-utils { display: flex; gap: 8px; }
+.nf-aero-pill { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e5e5e5; background: #fff; font-size: 12px; cursor: pointer; }
+.nf-aero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(300px, 5fr); gap: 40px; align-items: start; }
+.nf-aero-filters { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid #e5e5e5; }
+.nf-aero-filters .is-on { background: #111; color: #fff; border-radius: 999px; padding: 6px 14px; font-size: 12px; }
+.nf-aero-zoomnote { font-family: var(--nf-mono); font-size: 11px; letter-spacing: 0.06em; color: #a3a3a3; }
+.nf-aero-gallery { display: flex; flex-direction: column; gap: 18px; }
+.nf-aero-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.nf-aero-shot { margin: 0; background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; overflow: hidden; }
+.nf-aero-shot a { display: block; background: #f5f5f4; }
+.nf-aero-hero img { width: 100%; aspect-ratio: 16 / 12; object-fit: cover; display: block; }
+.nf-aero-pair img, .nf-aero-wide img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.nf-aero-wide img { aspect-ratio: 16 / 10; }
+.nf-aero-shot figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid #e5e5e5; font-size: 12px; color: #737373; }
+.nf-aero-tabs { margin-top: 22px; background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; overflow: hidden; }
+.nf-aero-tabbar { display: flex; border-bottom: 1px solid #e5e5e5; overflow-x: auto; }
+.nf-aero-tabbar button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 16px 18px; font-size: 12px; color: #737373; cursor: pointer; white-space: nowrap; }
+.nf-aero-tabbar button.is-on { color: #111; border-bottom-color: #111; }
+.nf-aero-pane { padding: 18px 20px 22px; }
+.nf-aero-buy { position: sticky; top: 24px; }
+.nf-aero-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 28px 26px; }
+.nf-aero-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.nf-aero-sku { font-family: var(--nf-mono); font-size: 12px; color: #a3a3a3; }
+.nf-stock-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(22,163,74,.1); color: #16a34a; font-size: 12px; font-weight: 500; }
+.nf-stock-pill i { width: 8px; height: 8px; border-radius: 50%; background: #16a34a; display: block; }
+.nf-aero-card h1 { font-family: var(--nf-display); font-size: 30px; line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; margin: 14px 0 8px; }
+.nf-aero-lead { margin: 0 0 8px; color: #737373; font-size: 13px; line-height: 1.5; }
+.nf-aero-pricebox { border-top: 1px solid #e5e5e5; padding-top: 14px; margin: 14px 0; }
+.nf-aero-priceline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.nf-aero-price { font-family: var(--nf-mono); font-size: 32px; font-weight: 600; letter-spacing: -0.03em; }
+.nf-aero-old { font-family: var(--nf-mono); font-size: 14px; color: #a3a3a3; text-decoration: line-through; }
+.nf-aero-off { background: #dc2626; color: #fff; font-family: var(--nf-mono); font-size: 12px; font-weight: 600; border-radius: 4px; padding: 2px 6px; }
+.nf-aero-tax { font-size: 12px; color: #737373; }
+.nf-aero-strip, .nf-aero-blueprint { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: #fafafa; border: 1px solid #e5e5e5; font-size: 12px; }
+.nf-aero-limit { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: #737373; }
+.nf-aero-limit span { width: 6px; height: 6px; border-radius: 50%; background: #111; }
+.nf-aero-opt { margin-top: 16px; }
+.nf-aero-opt-h { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; }
+.nf-aero-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.nf-aero-choice { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; cursor: pointer; text-align: left; }
+.nf-aero-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.nf-aero-choice:has(input:checked) { border-color: #111; background: #fafafa; }
+.nf-aero-choice img, .nf-aero-dot { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(0,0,0,.15); flex: none; }
+.nf-aero-dot { background: #e7e5e4; }
+.nf-aero-choice strong, .nf-aero-check span { display: block; font-size: 12px; font-weight: 500; }
+.nf-aero-choice em, .nf-aero-check em { display: block; font-style: normal; font-family: var(--nf-mono); font-size: 10px; color: #a3a3a3; }
+.nf-aero-checks { display: flex; flex-direction: column; gap: 6px; }
+.nf-aero-check { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid #e5e5e5; border-radius: 10px; background: #fff; }
+.nf-aero-actions { display: flex; align-items: stretch; gap: 10px; margin-top: 16px; }
+.nf-aero-actions .nf-qty { width: 112px; flex: none; border: 1px solid #e5e5e5; border-radius: 10px; }
+.nf-aero-actions .nf-buy-go { flex: 1; height: 48px; border-radius: 10px; font-size: 14px; }
+.nf-aero-heart { width: 48px; height: 48px; border-radius: 10px; border: 1px solid #e5e5e5; background: #fff; cursor: pointer; }
+.nf-aero-one { width: 100%; margin-top: 10px; height: 44px; border-radius: 10px; border: 1px solid #e5e5e5; background: #fff; cursor: pointer; }
+.nf-aero-blueprint { display: grid; grid-template-columns: repeat(3, 1fr); }
+.nf-aero-blueprint small { display: block; font-size: 10px; color: #a3a3a3; text-transform: uppercase; }
+@media (max-width: 980px) {
+  .nf-aero-grid, .nf-aero-pair, .nf-aero-choices { grid-template-columns: 1fr; }
+  .nf-aero-buy { position: static; }
+}
