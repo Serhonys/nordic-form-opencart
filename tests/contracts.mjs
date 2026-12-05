@@ -100,6 +100,61 @@ assert(oc4footer.includes("</main>") && oc4footer.includes("script.href"), "oc4 
 const oc4search = fs.readFileSync(path.join(oc4, "catalog/view/template/common/search.twig"), "utf8");
 assert(oc4search.includes('name="search"') && oc4search.includes("{{ action }}"), "oc4 search");
 
+const must3 = [
+  "account/register.twig",
+  "account/edit.twig",
+  "account/forgotten.twig",
+  "account/password.twig",
+  "account/address_form.twig",
+  "account/address_list.twig",
+  "account/order_list.twig",
+  "account/order_info.twig",
+  "account/download.twig",
+  "account/return_form.twig",
+  "account/return_list.twig",
+  "account/newsletter.twig",
+  "account/reward.twig",
+  "account/transaction.twig",
+  "account/recurring_list.twig",
+  "account/voucher.twig",
+  "checkout/login.twig",
+  "checkout/guest.twig",
+  "checkout/guest_shipping.twig",
+  "checkout/register.twig",
+  "checkout/payment_address.twig",
+  "checkout/shipping_address.twig",
+  "checkout/payment_method.twig",
+  "checkout/shipping_method.twig",
+  "checkout/confirm.twig",
+  "affiliate/register.twig",
+  "extension/total/coupon.twig",
+  "extension/total/voucher.twig",
+  "extension/total/reward.twig",
+  "extension/total/shipping.twig",
+];
+for (const rel of must3) assert(fs.existsSync(path.join(theme, rel)), "missing " + rel);
+const guest = read("checkout/guest.twig");
+assert(guest.includes('id="button-guest"') && guest.includes('id="account"') && guest.includes('name="email"'), "guest contract");
+assert(read("checkout/register.twig").includes('id="button-register"'), "checkout register");
+assert(read("checkout/payment_method.twig").includes('id="button-payment-method"'), "payment method");
+assert(read("checkout/shipping_method.twig").includes('id="button-shipping-method"'), "shipping method");
+assert(read("checkout/confirm.twig").includes("payment"), "confirm");
+assert(read("account/register.twig").includes('name="firstname"') && read("account/register.twig").includes("{{ footer }}"), "account register");
+assert(checkout.includes("nf-crumbs") && checkout.includes('id="accordion"'), "checkout frame");
+
+const oc4tpl = path.join(oc4, "catalog/view/template");
+const routeBlock = startup.split("$override = array(")[1].split(");")[0];
+const routes = [...routeBlock.matchAll(/'([a-z0-9_/]+)'/g)].map((m) => m[1]);
+assert(routes.length >= 80, "oc4 routes " + routes.length);
+for (const route of routes) {
+  assert(fs.existsSync(path.join(oc4tpl, route + ".twig")), "oc4 template " + route);
+}
+const oc4product = fs.readFileSync(path.join(oc4tpl, "product/product.twig"), "utf8");
+assert(oc4product.includes('id="button-cart"') && oc4product.includes('id="form-product"') && oc4product.includes('data-oc-toggle="ajax"'), "oc4 product ajax");
+const oc4checkout = fs.readFileSync(path.join(oc4tpl, "checkout/checkout.twig"), "utf8");
+assert(oc4checkout.includes('id="checkout-payment-method"') && oc4checkout.includes('id="checkout-confirm"') && oc4checkout.includes("nf-checkout"), "oc4 checkout");
+assert(fs.readFileSync(path.join(oc4tpl, "account/login.twig"), "utf8").includes('data-oc-toggle="ajax"'), "oc4 login ajax");
+
 if (failed) {
   console.error(failed + " failed");
   process.exit(1);

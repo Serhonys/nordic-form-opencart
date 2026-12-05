@@ -300,3 +300,56 @@ body[data-cart-style="modal"] #nf-cart-drawer .nf-drawer-panel {
 .nf-body .table { width: 100%; border-collapse: collapse; background: #fff; }
 .nf-body .img-thumbnail { border: 1px solid var(--nf-line); border-radius: 10px; padding: 2px; background: #fff; }
 .thumbnails { margin: 0; padding: 0; }
+
+/* Store pages: stacked fields, Nordic panels, not a Bootstrap column form */
+.nf-body .nf-page form .form-group,
+.nf-body .nf-checkout form .form-group,
+.nf-body .nf-page form .row.mb-3,
+.nf-body .nf-page form .row.required {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.nf-body .nf-page form .form-group > .col-sm-2,
+.nf-body .nf-page form .form-group > .col-sm-10,
+.nf-body .nf-checkout form .form-group > .col-sm-2,
+.nf-body .nf-checkout form .form-group > .col-sm-10,
+.nf-body .nf-page form .row > [class*="col-"] {
+  width: 100% !important;
+  max-width: 100%;
+  float: none;
+  padding: 0;
+}
+.nf-body .control-label, .nf-body .col-form-label { font-size: 12px; color: var(--nf-muted); font-weight: 500; }
+.nf-legend, .nf-body .nf-page legend {
+  font-family: var(--nf-display);
+  font-size: 18px;
+  border: 0;
+  margin: 18px 0 12px;
+  padding: 0;
+}
+.nf-body .panel, .nf-body .card {
+  background: #fff;
+  border: 1px solid var(--nf-line);
+  border-radius: 16px;
+  box-shadow: none;
+  margin-bottom: 12px;
+}
+.nf-body .panel-heading, .nf-body .card-header { background: transparent; border: 0; padding: 16px 18px 8px; }
+.nf-body .panel-title, .nf-body .panel-title a, .nf-body .card-title { font-family: var(--nf-display); font-size: 16px; color: var(--nf-ink); text-decoration: none; }
+.nf-body .panel-body, .nf-body .card-body { padding: 4px 18px 18px; }
+.nf-body .text-danger { color: var(--nf-red); font-size: 12px; }
+.nf-body .pagination, .nf-body .pagination { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+.nf-body .pagination > li > a, .nf-body .pagination > li > span, .nf-body .page-link {
+  display: inline-flex; min-width: 36px; height: 36px; align-items: center; justify-content: center;
+  border: 1px solid var(--nf-line); border-radius: 10px; color: var(--nf-ink); background: #fff; padding: 0 10px;
+}
+.nf-body .buttons { display: flex; justify-content: flex-end; gap: 12px; margin-top: 16px; }
+.nf-body .form-group.required > label:first-child:after,
+.nf-body .row.required > label:first-child:after { content: " *"; color: var(--nf-red); }
+.nf-body .nf-table, .nf-body .table { border: 1px solid var(--nf-line); border-radius: 14px; }
+.nf-auth { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 800px) { .nf-auth { grid-template-columns: 1fr 1fr; align-items: start; } }
+

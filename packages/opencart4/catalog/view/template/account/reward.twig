@@ -1,0 +1,46 @@
+{{ header }}
+<div id="account-reward" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
+    <div id="content">
+  
+    {{ content_top }}
+      <h1 class="nf-display">{{ heading_title }}</h1>
+      <p>{{ text_total }} <b>{{ total }}</b>.</p>
+      <div class="table-responsive">
+        <table class="nf-table">
+          <thead>
+            <tr>
+              <th>{{ column_date_added }}</th>
+              <th>{{ column_description }}</th>
+              <th class="text-end">{{ column_points }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if rewards %}
+              {% for reward in rewards %}
+                <tr>
+                  <td>{{ reward.date_added }}</td>
+                  <td>{% if reward.order_id %} <a href="{{ reward.href }}">{{ reward.description }}</a> {% else %}
+                      {{ reward.description }}
+                    {% endif %}</td>
+                  <td class="text-end">{{ reward.points }}</td>
+                </tr>
+              {% endfor %}
+            {% else %}
+              <tr>
+                <td class="text-center" colspan="3">{{ text_no_results }}</td>
+              </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+      <div class="row mb-3">
+        <div class="col-sm-6 text-start">{{ pagination }}</div>
+        <div class="col-sm-6 text-end">{{ results }}</div>
+      </div>
+      <div class="text-end"><a href="{{ continue }}" class="btn btn-primary">{{ button_continue }}</a></div>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }}
