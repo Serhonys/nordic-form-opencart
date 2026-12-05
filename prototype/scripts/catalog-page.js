@@ -16,10 +16,35 @@
     init() {
       const mount = document.getElementById("nf-catalog");
       if (!mount) return;
+      const s = NFStore.settings;
+      this.view = s.catalogDefaultView || "grid";
+      this.sort = s.catalogDefaultSort || "default";
+      this.limit = Number(s.catalogDefaultLimit) || 12;
       const params = new URLSearchParams(location.search);
       const cat = params.get("cat") || "";
       const q = params.get("q") || "";
       const mode = mount.getAttribute("data-mode") || "category";
+
+      // Apply Architect catalog chrome
+      mount.setAttribute("data-filters", s.catalogFiltersPosition || "side");
+      const stockWrap = mount.querySelector("[data-filter-stock]")?.closest("label");
+      const specialRow = mount.querySelector("[data-filter-special]")?.closest("label");
+      const priceGroup = mount.querySelector("[data-price-max]")?.closest(".nf-filters__group");
+      const matBar = mount.querySelector(".nf-filter-bar");
+      if (stockWrap && s.catalogShowFilterStock === false) stockWrap.style.display = "none";
+      if (priceGroup && s.catalogShowFilterPrice === false) priceGroup.style.display = "none";
+      if (matBar && s.catalogShowFilterMaterials === false) matBar.style.display = "none";
+      const sortSel = mount.querySelector("[data-sort]");
+      if (sortSel) sortSel.value = this.sort;
+      const limSel = mount.querySelector("[data-limit]");
+      if (limSel) limSel.value = String(this.limit);
+      mount.querySelectorAll("[data-view]").forEach((b) => {
+        b.classList.toggle("is-active", b.getAttribute("data-view") === this.view);
+      });
+      if (s.catalogEmptyTitle) {
+        this._emptyTitle = s.catalogEmptyTitle;
+        this._emptyBody = s.catalogEmptyBody;
+      }
 
       if (mode === "search") this.products = q ? NFCatalog.search(q) : NFCatalog.products.slice();
       else if (mode === "specials") this.products = NFCatalog.specials();
