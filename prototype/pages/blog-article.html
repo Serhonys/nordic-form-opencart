@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-shell nf-page" id="articleMount"></div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const id = new URLSearchParams(location.search).get('id');
+  const b = NFCatalog.blog.find(x => x.id === id || x.slug === id) || NFCatalog.blog[0];
+  document.getElementById('articleMount').innerHTML = `
+    <nav class="nf-breadcrumbs"><a href="home.html">Home</a><span class="nf-breadcrumbs__sep">/</span><a href="blog.html">Journal</a><span class="nf-breadcrumbs__sep">/</span><span aria-current="page">${b.title}</span></nav>
+    <article style="max-width:44rem;margin-top:1rem">
+      <div class="nf-label">${b.category} · ${b.date}</div>
+      <h1 class="nf-title-lg" style="margin-top:8px">${b.title}</h1>
+      <img src="${b.image}" alt="" style="width:100%;border-radius:14px;margin:1.25rem 0;aspect-ratio:16/9;object-fit:cover" />
+      <p class="nf-lede">${b.body}</p>
+    </article>`;
+});
+</script>
+
+</body>
+</html>

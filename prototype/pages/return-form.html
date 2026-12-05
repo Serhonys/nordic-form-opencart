@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Return form — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-shell nf-page">
+  <div class="nf-page-head"><h1>Return form</h1></div>
+  <div class="nf-account-layout">
+    
+<aside class="nf-account-nav nf-plane" style="padding:12px">
+  <a href="account.html">Dashboard</a>
+  <a href="edit.html">Edit account</a>
+  <a href="password.html">Password</a>
+  <a href="address-list.html">Address book</a>
+  <a href="wishlist.html">Wishlist</a>
+  <a href="order-list.html">Orders</a>
+  <a href="download.html">Downloads</a>
+  <a href="reward.html">Reward points</a>
+  <a href="transaction.html">Transactions</a>
+  <a href="recurring-list.html">Recurring</a>
+  <a href="return-list.html">Returns</a>
+  <a href="newsletter.html">Newsletter</a>
+  <a href="voucher.html">Gift vouchers</a>
+  <a href="affiliate.html">Affiliate</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="logout.html">Logout</a>
+</aside>
+
+    <div class="nf-plane" style="padding:1.25rem">
+<form class="nf-form" onsubmit="event.preventDefault();location.href='return-success.html';">
+  <div class="nf-field"><label class="nf-field__label">Order ID</label><input class="nf-input" value="1042" /></div>
+  <div class="nf-field"><label class="nf-field__label">Product</label><input class="nf-input" value="AERO 04" /></div>
+  <div class="nf-field"><label class="nf-field__label">Reason</label><select class="nf-select"><option>Faulty</option><option>Wrong item</option><option>Other</option></select></div>
+  <div class="nf-field"><label class="nf-field__label">Comment</label><textarea class="nf-textarea"></textarea></div>
+  <button class="nf-btn nf-btn--accent" type="submit">Submit</button>
+</form>
+</div>
+  </div>
+</div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+</body>
+</html>

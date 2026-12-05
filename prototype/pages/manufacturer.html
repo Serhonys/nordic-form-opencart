@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manufacturer — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-shell nf-page" id="nf-catalog" data-mode="manufacturer">
+  <div class="nf-page-head">
+    <nav class="nf-breadcrumbs"><a href="home.html">Home</a><span class="nf-breadcrumbs__sep">/</span><span aria-current="page" data-catalog-title>Manufacturer</span></nav>
+    <h1 data-catalog-title>Manufacturer</h1>
+    <p class="nf-lede" data-catalog-count></p>
+  </div>
+  <div class="nf-filter-bar nf-no-scrollbar" style="margin-bottom:12px">
+    <button type="button" class="nf-btn nf-btn--ghost nf-btn--sm" data-open-filters>Filters</button>
+    <button type="button" class="nf-chip" data-filter-mat="Bouclé" aria-pressed="false">Bouclé</button><button type="button" class="nf-chip" data-filter-mat="Leather" aria-pressed="false">Leather</button><button type="button" class="nf-chip" data-filter-mat="Oak" aria-pressed="false">Oak</button><button type="button" class="nf-chip" data-filter-mat="Walnut" aria-pressed="false">Walnut</button><button type="button" class="nf-chip" data-filter-mat="Steel" aria-pressed="false">Steel</button><button type="button" class="nf-chip" data-filter-mat="Glass" aria-pressed="false">Glass</button>
+  </div>
+  <div class="nf-catalog-layout">
+    <aside class="nf-filters-panel">
+      <div class="nf-filters">
+        <div class="nf-filters__group">
+          <h3 class="nf-filters__title">Availability</h3>
+          <label class="nf-check"><input type="checkbox" data-filter-stock /><span class="nf-check__box"></span><span>In stock</span></label>
+          <label class="nf-check" style="margin-top:8px"><input type="checkbox" data-filter-special /><span class="nf-check__box"></span><span>On sale</span></label>
+        </div>
+        <div class="nf-filters__group">
+          <h3 class="nf-filters__title">Price max</h3>
+          <div class="nf-range"><div class="nf-range__meta"><span>Up to</span><span data-price-label>120 000 ₽</span></div>
+          <input type="range" min="15000" max="120000" step="1000" value="120000" data-price-max /></div>
+        </div>
+        <div class="nf-filters__group">
+          <h3 class="nf-filters__title">Categories</h3>
+          <div class="nf-stack-sm" id="filterCats"></div>
+        </div>
+      </div>
+    </aside>
+    <div>
+      <div class="nf-toolbar">
+        <div class="nf-row-wrap">
+          <label class="nf-label">Sort
+            <select class="nf-select" data-sort style="width:auto;display:inline-block;margin-left:6px">
+              <option value="default">Default</option>
+              <option value="price-asc">Price ↑</option>
+              <option value="price-desc">Price ↓</option>
+              <option value="name">Name</option>
+              <option value="rating">Rating</option>
+            </select>
+          </label>
+          <label class="nf-label">Show
+            <select class="nf-select" data-limit style="width:auto;display:inline-block;margin-left:6px">
+              <option>12</option><option>24</option><option>48</option>
+            </select>
+          </label>
+        </div>
+        <div class="nf-btn-group" data-nf-press-group>
+          <button type="button" class="nf-pill is-active" data-view="grid">Grid</button>
+          <button type="button" class="nf-pill" data-view="list">List</button>
+        </div>
+      </div>
+      <div class="nf-product-grid" id="nf-product-grid"></div>
+      <nav class="nf-pagination" style="margin-top:1.5rem" data-catalog-pagination></nav>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+<script src="../scripts/catalog-page.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.getElementById('filterCats');
+  if (box) box.innerHTML = NFCatalog.categories.map(c => `<a href="category.html?cat=${c.slug}">${c.name} <span class="nf-mono">${c.count}</span></a>`).join('');
+});
+</script>
+
+</body>
+</html>

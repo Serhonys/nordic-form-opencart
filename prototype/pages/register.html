@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-shell nf-page" style="max-width:36rem;margin:0 auto">
+  <div class="nf-page-head"><h1>Register</h1></div>
+  <form class="nf-form nf-plane" style="padding:1.25rem" id="regPage">
+    <div class="nf-form-row nf-form-row--2">
+      <div class="nf-field"><label class="nf-field__label">First name</label><input class="nf-input" required /></div>
+      <div class="nf-field"><label class="nf-field__label">Last name</label><input class="nf-input" required /></div>
+    </div>
+    <div class="nf-field"><label class="nf-field__label">Email</label><input class="nf-input" type="email" required /></div>
+    <div class="nf-field"><label class="nf-field__label">Telephone</label><input class="nf-input" /></div>
+    <div class="nf-field"><label class="nf-field__label">Password</label><input class="nf-input" type="password" required /></div>
+    <label class="nf-check"><input type="checkbox" required /><span class="nf-check__box"></span><span>I agree to privacy terms</span></label>
+    <button class="nf-btn nf-btn--accent" type="submit">Continue</button>
+  </form>
+</div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+<script>
+document.getElementById('regPage').addEventListener('submit', e => {
+  e.preventDefault();
+  NFStore.login('New Customer', 'new@nordic.form');
+  location.href = 'account-success.html';
+});
+</script>
+
+</body>
+</html>

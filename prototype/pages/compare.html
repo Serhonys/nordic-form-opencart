@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-shell nf-page">
+  <div class="nf-page-head"><h1>Compare</h1></div>
+  <div id="compareMount"></div>
+</div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const ids = NFStore.compare;
+  const mount = document.getElementById('compareMount');
+  if (!ids.length) { mount.innerHTML = '<div class="nf-empty"><p>No products to compare.</p><a class="nf-btn nf-btn--accent" href="category.html">Browse</a></div>'; return; }
+  const products = ids.map(id => NFCatalog.getProduct(id)).filter(Boolean);
+  const attrs = Array.from(new Set(products.flatMap(p => Object.keys(p.attrs||{}))));
+  let head = '<tr><th></th>' + products.map(p => `<th><img src="${p.images[0].src}" alt="" style="width:96px;height:120px;object-fit:cover;border-radius:10px"/><div><a href="product.html?id=${p.id}">${p.name}</a></div><button class="nf-btn nf-btn--sm nf-btn--quiet" data-remove-cmp="${p.id}">Remove</button></th>`).join('') + '</tr>';
+  let rows = `<tr><td>Price</td>${products.map(p=>`<td class="nf-mono">${NFStore.formatMoney(p.price)}</td>`).join('')}</tr>`;
+  rows += `<tr><td>Availability</td>${products.map(p=>`<td>${p.stockText}</td>`).join('')}</tr>`;
+  attrs.forEach(a => { rows += `<tr><td>${a}</td>${products.map(p=>`<td>${(p.attrs||{})[a]||'—'}</td>`).join('')}</tr>`; });
+  mount.innerHTML = `<div style="overflow:auto"><table class="nf-compare-table"><thead>${head}</thead><tbody>${rows}</tbody></table></div>`;
+  mount.addEventListener('click', e => {
+    const b = e.target.closest('[data-remove-cmp]');
+    if (!b) return;
+    NFStore.toggleCompare(b.getAttribute('data-remove-cmp'));
+    location.reload();
+  });
+});
+</script>
+
+</body>
+</html>

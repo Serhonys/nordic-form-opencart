@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cart — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-shell nf-page">
+  <div class="nf-page-head"><h1>Shopping cart</h1></div>
+  <div class="nf-catalog-layout">
+    <div class="nf-plane" style="padding:1rem;grid-column:1/-1" id="cartPage"></div>
+  </div>
+</div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const render = () => {
+    const el = document.getElementById('cartPage');
+    if (!NFStore.cart.length) { el.innerHTML = '<div class="nf-empty"><p>Your cart is empty.</p><a class="nf-btn nf-btn--accent" href="category.html">Continue shopping</a></div>'; return; }
+    el.innerHTML = NFChrome.cartHTML() + '<div class="nf-row-wrap" style="margin-top:16px">' + NFChrome.cartFooterHTML() + '</div>';
+    NordicForm.initQty(el);
+  };
+  render();
+  window.addEventListener('nf:cart', render);
+  document.getElementById('cartPage').addEventListener('click', e => {
+    const rem = e.target.closest('[data-remove-line]');
+    if (rem) NFStore.removeFromCart(rem.getAttribute('data-remove-line'));
+    const qtyBtn = e.target.closest('[data-qty][data-line]');
+    if (qtyBtn) {
+      const id = qtyBtn.getAttribute('data-line');
+      const line = NFStore.cart.find(l => l.id === id);
+      if (!line) return;
+      const next = qtyBtn.getAttribute('data-qty') === 'inc' ? line.qty + 1 : line.qty - 1;
+      if (next < 1) NFStore.removeFromCart(id); else NFStore.updateQty(id, next);
+    }
+    if (e.target.closest('[data-promo-apply]')) {
+      NFStore.setPromo(document.querySelector('[data-promo-input]').value);
+      NordicForm.toast('Promo applied');
+    }
+  });
+});
+</script>
+
+</body>
+</html>

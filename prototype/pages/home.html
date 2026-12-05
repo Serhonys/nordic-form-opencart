@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-hero">
+  <div class="nf-hero__inner">
+    <div class="nf-brand">NORDIC FORM</div>
+    <h1>Quiet forms for living rooms</h1>
+    <p>Architectural furniture studio. Explore the AERO line and companion pieces.</p>
+    <div class="nf-row-wrap">
+      <a class="nf-btn nf-btn--accent nf-btn--pill" href="product.html?id=aero-04" style="background:#fff;color:#111;border-color:#fff">Shop AERO 04</a>
+      <a class="nf-btn nf-btn--ghost nf-btn--pill" href="category.html" style="border-color:rgba(255,255,255,.5);color:#fff;background:transparent">Catalog</a>
+    </div>
+  </div>
+</div>
+<div class="nf-shell">
+  <section class="nf-section">
+    <div class="nf-banner-row">
+      <a class="nf-banner nf-banner--dark" href="specials.html"><h3>Archive &amp; specials</h3><span class="nf-mono" style="font-size:11px">Up to −25%</span></a>
+      <a class="nf-banner" href="category.html?cat=lighting"><h3>Lighting</h3><span class="nf-muted" style="font-size:12px">HALO · ORB</span></a>
+      <a class="nf-banner" href="blog.html"><h3>Journal</h3><span class="nf-muted" style="font-size:12px">Materials &amp; rooms</span></a>
+    </div>
+  </section>
+  <section class="nf-section">
+    <div class="nf-section__head"><h2>Categories</h2><a href="category.html">All</a></div>
+    <div class="nf-cat-tiles" id="homeCats"></div>
+  </section>
+  <section class="nf-section">
+    <div class="nf-section__head"><h2>Featured</h2><a href="category.html">Shop</a></div>
+    <div class="nf-product-grid" id="homeFeatured"></div>
+  </section>
+  <section class="nf-section">
+    <div class="nf-section__head"><h2>New</h2></div>
+    <div class="nf-product-grid" id="homeNew"></div>
+  </section>
+  <section class="nf-section">
+    <div class="nf-section__head"><h2>Specials</h2><a href="specials.html">View all</a></div>
+    <div class="nf-product-grid" id="homeSpecials"></div>
+  </section>
+  <section class="nf-section">
+    <div class="nf-section__head"><h2>Manufacturers</h2><a href="manufacturers.html">All brands</a></div>
+    <div class="nf-man-row" id="homeMans"></div>
+  </section>
+  <section class="nf-usp-row" id="homeUsps"></section>
+</div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const cats = document.getElementById('homeCats');
+  if (cats) cats.innerHTML = NFCatalog.categories.map(c => `<a class="nf-cat-tile" href="category.html?cat=${c.slug}"><div class="nf-cat-tile__media"></div><span>${c.name}</span></a>`).join('');
+  NFCards.renderGrid('#homeFeatured', NFCatalog.featured());
+  NFCards.renderGrid('#homeNew', NFCatalog.newest());
+  NFCards.renderGrid('#homeSpecials', NFCatalog.specials().slice(0,4));
+  const mans = document.getElementById('homeMans');
+  if (mans) mans.innerHTML = NFCatalog.manufacturers.map(m => `<a href="manufacturer.html?m=${m.slug}">${m.name}</a>`).join('');
+  const usps = document.getElementById('homeUsps');
+  if (usps) usps.innerHTML = NFCatalog.usps.map(u => `<div class="nf-usp"><h3>${u.title}</h3><p>${u.text}</p></div>`).join('');
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architect — NORDIC FORM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../design-system/css/nordic-form.css" />
+  <link rel="stylesheet" href="../styles/store.css" />
+</head>
+<body class="nf-body">
+  <div id="nf-header"></div>
+  <main>
+
+<div class="nf-shell nf-page">
+  <div class="nf-page-head">
+    <h1>Header &amp; PDP Architect</h1>
+    <p class="nf-lede">Client-side demo settings (localStorage). Stage 5 will persist via oc_setting.</p>
+  </div>
+  <div class="nf-architect">
+    <div class="nf-architect__panel" id="archPanel"></div>
+    <div class="nf-architect__preview">
+      <iframe src="home.html" title="Preview" style="width:100%;height:100%;min-height:640px;border:0" id="archFrame"></iframe>
+    </div>
+  </div>
+</div>
+
+  </main>
+  <div id="nf-footer"></div>
+  <div id="nf-overlays"></div>
+
+  <script src="../mock-data/catalog.js"></script>
+  <script src="../scripts/store.js"></script>
+  <script src="../../design-system/js/nordic-form.js"></script>
+  <script src="../scripts/chrome.js"></script>
+  <script src="../scripts/cards.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const s = NFStore.settings;
+  const panel = document.getElementById('archPanel');
+  const schemes = ['ecommerce','gallery','compact-strip'];
+  const megas = ['01','02','03','04','05','06','07','08'];
+  const accents = [['#111111','Ink'],['#16A34A','Forest'],['#DC2626','Crimson'],['#2563EB','Azure']];
+  panel.innerHTML = `
+    <div class="nf-label">Header layout</div>
+    <div class="nf-stack-sm" style="margin:8px 0 16px" data-nf-press-group>
+      ${schemes.map(x => `<button type="button" class="nf-pill ${s.coreScheme===x?'is-active':''}" data-set="coreScheme" data-val="${x}">${x}</button>`).join('')}
+    </div>
+    <div class="nf-label">Shell</div>
+    <div class="nf-row-wrap" style="margin:8px 0 16px">
+      <button class="nf-pill ${s.shellStyle==='full'?'is-active':''}" data-set="shellStyle" data-val="full">Full</button>
+      <button class="nf-pill ${s.shellStyle==='capsule'?'is-active':''}" data-set="shellStyle" data-val="capsule">Capsule</button>
+    </div>
+    <div class="nf-label">Cart style</div>
+    <div class="nf-row-wrap" style="margin:8px 0 16px">
+      ${['dropdown','drawer','modal'].map(x => `<button class="nf-pill ${s.cartStyle===x?'is-active':''}" data-set="cartStyle" data-val="${x}">${x}</button>`).join('')}
+    </div>
+    <div class="nf-label">Mega menu</div>
+    <div class="nf-row-wrap" style="margin:8px 0 16px">
+      ${megas.map(x => `<button class="nf-pill ${s.megaMenuVariant===x?'is-active':''}" data-set="megaMenuVariant" data-val="${x}">${x}</button>`).join('')}
+    </div>
+    <div class="nf-label">Accent</div>
+    <div class="nf-row-wrap" style="margin:8px 0 16px">
+      ${accents.map(([v,n]) => `<button class="nf-pill ${s.accentColor===v?'is-active':''}" data-set="accentColor" data-val="${v}"><span style="width:12px;height:12px;border-radius:50%;background:${v}"></span>${n}</button>`).join('')}
+    </div>
+    <div class="nf-label">PDP</div>
+    <div class="nf-row-wrap" style="margin:8px 0 16px">
+      ${['grid','slider-left','slider-bottom'].map(x => `<button class="nf-pill ${s.galleryMode===x?'is-active':''}" data-set="galleryMode" data-val="${x}">${x}</button>`).join('')}
+    </div>
+    <div class="nf-row-wrap" style="margin:8px 0 16px">
+      ${['0','8','14'].map(x => `<button class="nf-pill ${String(s.uiRadius)===x?'is-active':''}" data-set="uiRadius" data-val="${x}">r${x}</button>`).join('')}
+      ${['air','hairline','contrast'].map(x => `<button class="nf-pill ${s.uiBorder===x?'is-active':''}" data-set="uiBorder" data-val="${x}">${x}</button>`).join('')}
+    </div>
+    <button type="button" class="nf-toggle" role="switch" aria-checked="${s.showBlueprint}" data-toggle="showBlueprint"><span class="nf-toggle__label">Blueprint</span><span class="nf-toggle__track"><span class="nf-toggle__thumb"></span></span></button>
+    <button type="button" class="nf-toggle" role="switch" aria-checked="${s.showInstallment}" data-toggle="showInstallment" style="margin-top:8px"><span class="nf-toggle__label">Installment</span><span class="nf-toggle__track"><span class="nf-toggle__thumb"></span></span></button>
+    <button type="button" class="nf-toggle" role="switch" aria-checked="${s.showMobileTabBar}" data-toggle="showMobileTabBar" style="margin-top:8px"><span class="nf-toggle__label">Mobile tab bar</span><span class="nf-toggle__track"><span class="nf-toggle__thumb"></span></span></button>
+    <div class="nf-row-wrap" style="margin-top:16px">
+      <button type="button" class="nf-btn nf-btn--accent" id="archSave">Save demo</button>
+      <button type="button" class="nf-btn nf-btn--ghost" id="archReset">Reset</button>
+      <a class="nf-btn nf-btn--quiet" href="product.html?id=aero-04">Open PDP</a>
+    </div>
+  `;
+  panel.addEventListener('click', e => {
+    const set = e.target.closest('[data-set]');
+    if (set) {
+      const key = set.getAttribute('data-set');
+      const val = set.getAttribute('data-val');
+      NFStore.settings[key] = val;
+      panel.querySelectorAll(`[data-set="${key}"]`).forEach(b => b.classList.toggle('is-active', b === set));
+    }
+    const tog = e.target.closest('[data-toggle]');
+    if (tog) {
+      const key = tog.getAttribute('data-toggle');
+      const on = tog.getAttribute('aria-checked') !== 'true';
+      tog.setAttribute('aria-checked', on ? 'true' : 'false');
+      NFStore.settings[key] = on;
+    }
+  });
+  document.getElementById('archSave').addEventListener('click', () => {
+    NFStore.saveSettings();
+    NordicForm.toast('Settings saved (localStorage)', {variant:'success'});
+    document.getElementById('archFrame').contentWindow.location.reload();
+  });
+  document.getElementById('archReset').addEventListener('click', () => {
+    NFStore.settings = Object.assign({}, NFStore.DEFAULT_SETTINGS);
+    NFStore.saveSettings();
+    location.reload();
+  });
+});
+</script>
+
+</body>
+</html>
