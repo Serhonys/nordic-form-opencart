@@ -24,7 +24,7 @@
               p.specialPct ? `−${p.specialPct}%` : "Sale"
             }</span></span>`
           : "";
-      return `<article class="nf-product nf-reveal ${o.compact ? "is-compact" : ""}" data-product-id="${esc(p.id)}">
+      return `<article class="nf-product ${o.compact ? "is-compact" : ""}" data-product-id="${esc(p.id)}">
         <div class="nf-product__media">
           <a href="product.html?id=${esc(p.id)}"><img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" /></a>
           ${badge}
@@ -56,7 +56,6 @@
         return;
       }
       node.innerHTML = products.map((p) => this.productCard(p, opts)).join("");
-      if (global.NordicForm) NordicForm.initReveal();
     },
 
     bindListActions(root) {

@@ -24,7 +24,7 @@
 - [x] CSS design tokens + component library + interactive docs
 - [x] `DESIGN_SYSTEM.md` (repo + Project store)
 
-## Stage 4 — Full HTML storefront (this stage)
+## Stage 4 — Full HTML storefront
 
 - [x] `prototype/` multi-page store reusing `design-system/`
 - [x] Global chrome: Header Architect layouts/mega/mobile, footer, search, locale, account, cart, wishlist, compare, cookie, toasts
@@ -33,11 +33,20 @@
 - [x] PDP from AERO (options, gallery modes, demo price note, mobile buy bar, blueprint)
 - [x] Cart, checkout, account suite, info, blog, 404, maintenance, architect demo
 - [x] Shared mock-data catalog
-- [ ] No OpenCart Twig yet; no Stage 5 server persistence
+- [x] No OpenCart Twig yet; no Stage 5 server persistence
+
+## Stage 6 — Visual / functional baseline lock
+
+- [x] Playwright audit at 1920–320
+- [x] Screenshots in `screenshots/stage6/` + Project `media/stage6/`
+- [x] User-facing `docs/VISUAL_AUDIT_STAGE6.md`
+- [x] Critical overflow / blank-card / overlay / cookie fixes
+- [x] Visual baseline **LOCKED** (no Twig yet)
 
 ## Stage 5 — Theme implementation on ocStore 3.0.4.1
 
 - Implement/replace Twigs under `packages/opencart3/upload/catalog/view/theme/nordic_form`
+- Match Stage 6 locked visual baseline
 - Persist architect settings via `setting` table
 - Preserve cart/checkout JS contracts from Stage 1
 - Build `nordic_form.ocmod.zip`, install on ocStore 3.0.4.1 test shop

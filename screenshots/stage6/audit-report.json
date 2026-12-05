@@ -1,0 +1,2076 @@
+{
+  "generatedAt": "2026-12-05T20:57:32.436Z",
+  "viewports": [
+    "1920",
+    "1440",
+    "1366",
+    "1024",
+    "768",
+    "430",
+    "390",
+    "360",
+    "320"
+  ],
+  "results": [
+    {
+      "id": "home-1920",
+      "page": "home",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 14
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/home-1920.png"
+    },
+    {
+      "id": "category-1920",
+      "page": "category",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/category-1920.png"
+    },
+    {
+      "id": "pdp-1920",
+      "page": "pdp",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/pdp-1920.png"
+    },
+    {
+      "id": "cart-1920",
+      "page": "cart",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/cart-1920.png"
+    },
+    {
+      "id": "checkout-1920",
+      "page": "checkout",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/checkout-1920.png"
+    },
+    {
+      "id": "login-1920",
+      "page": "login",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 6,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/login-1920.png"
+    },
+    {
+      "id": "account-1920",
+      "page": "account",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/account-1920.png"
+    },
+    {
+      "id": "architect-1920",
+      "page": "architect",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/architect-1920.png"
+    },
+    {
+      "id": "wishlist-1920",
+      "page": "wishlist",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/wishlist-1920.png"
+    },
+    {
+      "id": "compare-1920",
+      "page": "compare",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/compare-1920.png"
+    },
+    {
+      "id": "search-1920",
+      "page": "search",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 2
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/search-1920.png"
+    },
+    {
+      "id": "contact-1920",
+      "page": "contact",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 7,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/contact-1920.png"
+    },
+    {
+      "id": "blog-1920",
+      "page": "blog",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 3
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/blog-1920.png"
+    },
+    {
+      "id": "not-found-1920",
+      "page": "not-found",
+      "viewport": "1920",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/not-found-1920.png"
+    },
+    {
+      "id": "home-1440",
+      "page": "home",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 14
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/home-1440.png"
+    },
+    {
+      "id": "category-1440",
+      "page": "category",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/category-1440.png"
+    },
+    {
+      "id": "pdp-1440",
+      "page": "pdp",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/pdp-1440.png"
+    },
+    {
+      "id": "cart-1440",
+      "page": "cart",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/cart-1440.png"
+    },
+    {
+      "id": "checkout-1440",
+      "page": "checkout",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/checkout-1440.png"
+    },
+    {
+      "id": "login-1440",
+      "page": "login",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 6,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/login-1440.png"
+    },
+    {
+      "id": "account-1440",
+      "page": "account",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/account-1440.png"
+    },
+    {
+      "id": "architect-1440",
+      "page": "architect",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/architect-1440.png"
+    },
+    {
+      "id": "wishlist-1440",
+      "page": "wishlist",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/wishlist-1440.png"
+    },
+    {
+      "id": "compare-1440",
+      "page": "compare",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/compare-1440.png"
+    },
+    {
+      "id": "search-1440",
+      "page": "search",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 2
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/search-1440.png"
+    },
+    {
+      "id": "contact-1440",
+      "page": "contact",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 7,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/contact-1440.png"
+    },
+    {
+      "id": "blog-1440",
+      "page": "blog",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 3
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/blog-1440.png"
+    },
+    {
+      "id": "not-found-1440",
+      "page": "not-found",
+      "viewport": "1440",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/not-found-1440.png"
+    },
+    {
+      "id": "home-1366",
+      "page": "home",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 14
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/home-1366.png"
+    },
+    {
+      "id": "category-1366",
+      "page": "category",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/category-1366.png"
+    },
+    {
+      "id": "pdp-1366",
+      "page": "pdp",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/pdp-1366.png"
+    },
+    {
+      "id": "cart-1366",
+      "page": "cart",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/cart-1366.png"
+    },
+    {
+      "id": "checkout-1366",
+      "page": "checkout",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/checkout-1366.png"
+    },
+    {
+      "id": "login-1366",
+      "page": "login",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 6,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/login-1366.png"
+    },
+    {
+      "id": "account-1366",
+      "page": "account",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/account-1366.png"
+    },
+    {
+      "id": "architect-1366",
+      "page": "architect",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/architect-1366.png"
+    },
+    {
+      "id": "wishlist-1366",
+      "page": "wishlist",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/wishlist-1366.png"
+    },
+    {
+      "id": "compare-1366",
+      "page": "compare",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/compare-1366.png"
+    },
+    {
+      "id": "search-1366",
+      "page": "search",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 2
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/search-1366.png"
+    },
+    {
+      "id": "contact-1366",
+      "page": "contact",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 7,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/contact-1366.png"
+    },
+    {
+      "id": "blog-1366",
+      "page": "blog",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 3
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/blog-1366.png"
+    },
+    {
+      "id": "not-found-1366",
+      "page": "not-found",
+      "viewport": "1366",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/not-found-1366.png"
+    },
+    {
+      "id": "home-1024",
+      "page": "home",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 14
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/home-1024.png"
+    },
+    {
+      "id": "category-1024",
+      "page": "category",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/category-1024.png"
+    },
+    {
+      "id": "pdp-1024",
+      "page": "pdp",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/pdp-1024.png"
+    },
+    {
+      "id": "cart-1024",
+      "page": "cart",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/cart-1024.png"
+    },
+    {
+      "id": "checkout-1024",
+      "page": "checkout",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/checkout-1024.png"
+    },
+    {
+      "id": "login-1024",
+      "page": "login",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 6,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/login-1024.png"
+    },
+    {
+      "id": "account-1024",
+      "page": "account",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/account-1024.png"
+    },
+    {
+      "id": "architect-1024",
+      "page": "architect",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/architect-1024.png"
+    },
+    {
+      "id": "wishlist-1024",
+      "page": "wishlist",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/wishlist-1024.png"
+    },
+    {
+      "id": "compare-1024",
+      "page": "compare",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/compare-1024.png"
+    },
+    {
+      "id": "search-1024",
+      "page": "search",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 2
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/search-1024.png"
+    },
+    {
+      "id": "contact-1024",
+      "page": "contact",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 7,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/contact-1024.png"
+    },
+    {
+      "id": "blog-1024",
+      "page": "blog",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 3
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/blog-1024.png"
+    },
+    {
+      "id": "not-found-1024",
+      "page": "not-found",
+      "viewport": "1024",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/not-found-1024.png"
+    },
+    {
+      "id": "home-768",
+      "page": "home",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 14
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/home-768.png"
+    },
+    {
+      "id": "category-768",
+      "page": "category",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/category-768.png"
+    },
+    {
+      "id": "pdp-768",
+      "page": "pdp",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/pdp-768.png"
+    },
+    {
+      "id": "cart-768",
+      "page": "cart",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/cart-768.png"
+    },
+    {
+      "id": "checkout-768",
+      "page": "checkout",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/checkout-768.png"
+    },
+    {
+      "id": "login-768",
+      "page": "login",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 6,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/login-768.png"
+    },
+    {
+      "id": "account-768",
+      "page": "account",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/account-768.png"
+    },
+    {
+      "id": "architect-768",
+      "page": "architect",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/architect-768.png"
+    },
+    {
+      "id": "wishlist-768",
+      "page": "wishlist",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/wishlist-768.png"
+    },
+    {
+      "id": "compare-768",
+      "page": "compare",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/compare-768.png"
+    },
+    {
+      "id": "search-768",
+      "page": "search",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 2
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/search-768.png"
+    },
+    {
+      "id": "contact-768",
+      "page": "contact",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 7,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/contact-768.png"
+    },
+    {
+      "id": "blog-768",
+      "page": "blog",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 3
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/blog-768.png"
+    },
+    {
+      "id": "not-found-768",
+      "page": "not-found",
+      "viewport": "768",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/not-found-768.png"
+    },
+    {
+      "id": "home-430",
+      "page": "home",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 14
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/home-430.png"
+    },
+    {
+      "id": "category-430",
+      "page": "category",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/category-430.png"
+    },
+    {
+      "id": "pdp-430",
+      "page": "pdp",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/pdp-430.png"
+    },
+    {
+      "id": "cart-430",
+      "page": "cart",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/cart-430.png"
+    },
+    {
+      "id": "checkout-430",
+      "page": "checkout",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/checkout-430.png"
+    },
+    {
+      "id": "login-430",
+      "page": "login",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 6,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/login-430.png"
+    },
+    {
+      "id": "account-430",
+      "page": "account",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/account-430.png"
+    },
+    {
+      "id": "architect-430",
+      "page": "architect",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/architect-430.png"
+    },
+    {
+      "id": "wishlist-430",
+      "page": "wishlist",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/wishlist-430.png"
+    },
+    {
+      "id": "compare-430",
+      "page": "compare",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/compare-430.png"
+    },
+    {
+      "id": "search-430",
+      "page": "search",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 2
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/search-430.png"
+    },
+    {
+      "id": "contact-430",
+      "page": "contact",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 7,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/contact-430.png"
+    },
+    {
+      "id": "blog-430",
+      "page": "blog",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 3
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/blog-430.png"
+    },
+    {
+      "id": "not-found-430",
+      "page": "not-found",
+      "viewport": "430",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/not-found-430.png"
+    },
+    {
+      "id": "home-390",
+      "page": "home",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 14
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/home-390.png"
+    },
+    {
+      "id": "category-390",
+      "page": "category",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/category-390.png"
+    },
+    {
+      "id": "pdp-390",
+      "page": "pdp",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/pdp-390.png"
+    },
+    {
+      "id": "cart-390",
+      "page": "cart",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/cart-390.png"
+    },
+    {
+      "id": "checkout-390",
+      "page": "checkout",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/checkout-390.png"
+    },
+    {
+      "id": "login-390",
+      "page": "login",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 6,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/login-390.png"
+    },
+    {
+      "id": "account-390",
+      "page": "account",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/account-390.png"
+    },
+    {
+      "id": "architect-390",
+      "page": "architect",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/architect-390.png"
+    },
+    {
+      "id": "wishlist-390",
+      "page": "wishlist",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/wishlist-390.png"
+    },
+    {
+      "id": "compare-390",
+      "page": "compare",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/compare-390.png"
+    },
+    {
+      "id": "search-390",
+      "page": "search",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 2
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/search-390.png"
+    },
+    {
+      "id": "contact-390",
+      "page": "contact",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 7,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/contact-390.png"
+    },
+    {
+      "id": "blog-390",
+      "page": "blog",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 3
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/blog-390.png"
+    },
+    {
+      "id": "not-found-390",
+      "page": "not-found",
+      "viewport": "390",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/not-found-390.png"
+    },
+    {
+      "id": "home-360",
+      "page": "home",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 14
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/home-360.png"
+    },
+    {
+      "id": "category-360",
+      "page": "category",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/category-360.png"
+    },
+    {
+      "id": "pdp-360",
+      "page": "pdp",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/pdp-360.png"
+    },
+    {
+      "id": "cart-360",
+      "page": "cart",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/cart-360.png"
+    },
+    {
+      "id": "checkout-360",
+      "page": "checkout",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/checkout-360.png"
+    },
+    {
+      "id": "login-360",
+      "page": "login",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 6,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/login-360.png"
+    },
+    {
+      "id": "account-360",
+      "page": "account",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/account-360.png"
+    },
+    {
+      "id": "architect-360",
+      "page": "architect",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/architect-360.png"
+    },
+    {
+      "id": "wishlist-360",
+      "page": "wishlist",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/wishlist-360.png"
+    },
+    {
+      "id": "compare-360",
+      "page": "compare",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/compare-360.png"
+    },
+    {
+      "id": "search-360",
+      "page": "search",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 2
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/search-360.png"
+    },
+    {
+      "id": "contact-360",
+      "page": "contact",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 7,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/contact-360.png"
+    },
+    {
+      "id": "blog-360",
+      "page": "blog",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 3
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/blog-360.png"
+    },
+    {
+      "id": "not-found-360",
+      "page": "not-found",
+      "viewport": "360",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/not-found-360.png"
+    },
+    {
+      "id": "home-320",
+      "page": "home",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 14
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/home-320.png"
+    },
+    {
+      "id": "category-320",
+      "page": "category",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/category-320.png"
+    },
+    {
+      "id": "pdp-320",
+      "page": "pdp",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 10
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/pdp-320.png"
+    },
+    {
+      "id": "cart-320",
+      "page": "cart",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/cart-320.png"
+    },
+    {
+      "id": "checkout-320",
+      "page": "checkout",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 9,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/checkout-320.png"
+    },
+    {
+      "id": "login-320",
+      "page": "login",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 6,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/login-320.png"
+    },
+    {
+      "id": "account-320",
+      "page": "account",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/account-320.png"
+    },
+    {
+      "id": "architect-320",
+      "page": "architect",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/architect-320.png"
+    },
+    {
+      "id": "wishlist-320",
+      "page": "wishlist",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/wishlist-320.png"
+    },
+    {
+      "id": "compare-320",
+      "page": "compare",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/compare-320.png"
+    },
+    {
+      "id": "search-320",
+      "page": "search",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 5,
+        "imgCount": 2
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/search-320.png"
+    },
+    {
+      "id": "contact-320",
+      "page": "contact",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 7,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/contact-320.png"
+    },
+    {
+      "id": "blog-320",
+      "page": "blog",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 3
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/blog-320.png"
+    },
+    {
+      "id": "not-found-320",
+      "page": "not-found",
+      "viewport": "320",
+      "status": 200,
+      "overflow": false,
+      "overflowDelta": 0,
+      "offenders": [],
+      "a11y": {
+        "missingAlt": 0,
+        "unlabeledButtons": 0,
+        "inputsMissingLabel": 4,
+        "imgCount": 0
+      },
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/not-found-320.png"
+    }
+  ],
+  "states": [
+    {
+      "id": "mega-1440",
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/state-mega-1440.png",
+      "overflow": false
+    },
+    {
+      "id": "search-1440",
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/state-search-1440.png"
+    },
+    {
+      "id": "cart-1440",
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/state-cart-1440.png",
+      "overflow": false
+    },
+    {
+      "id": "account-1440",
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/state-account-1440.png"
+    },
+    {
+      "id": "pdp-options-1440",
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/state-pdp-options-1440.png",
+      "overflow": false
+    },
+    {
+      "id": "pdp-atc-1440",
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/state-pdp-atc-1440.png"
+    },
+    {
+      "id": "mega-390",
+      "shot": "/agent/repos/nordic-form-opencart/screenshots/stage6/state-mega-390.png",
+      "overflow": false
+    },
+    {
+      "error": "TimeoutError: locator.fill: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('[data-nf-search-input]').first()\n    - locator resolved to <input type=\"search\" aria-label=\"Search\" data-nf-search-input=\"\" placeholder=\"Search catalog\"/>\n    - fill(\"aero\")\n  - attempting fill action\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and editable\n      - element is not visible\n    - retrying fill action\n      - waiting 100ms\n    59 × waiting for element to be visible, enabled and editable\n       - element is not visible\n     - retrying fill action\n       - waiting 500ms\n"
+    }
+  ],
+  "summary": {
+    "totalShots": 126,
+    "overflowCount": 0,
+    "errorCount": 0,
+    "overflowIds": [],
+    "stateCount": 7
+  }
+}

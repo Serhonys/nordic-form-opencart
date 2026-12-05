@@ -447,7 +447,22 @@
       this.refreshCartBodies();
     },
 
+    closeCommerceOverlays() {
+      ["#nfCartDrawer", "#nfCartModal", "#nfAccountDrawer", "#nfAccountModal"].forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (el && el.classList.contains("is-open")) NordicForm.close(el);
+      });
+      const dd = document.getElementById("nfCartDropdown");
+      if (dd) dd.classList.remove("is-open");
+      const mega = document.querySelector("[data-nf-mega]");
+      if (mega && !mega.hasAttribute("hidden")) {
+        mega.setAttribute("hidden", "");
+        mega.classList.remove("is-open");
+      }
+    },
+
     openCart() {
+      this.closeCommerceOverlays();
       const style = NFStore.settings.cartStyle || "drawer";
       this.refreshCartBodies();
       if (style === "modal") NordicForm.open(document.getElementById("nfCartModal"));
@@ -458,6 +473,7 @@
     },
 
     openAccount() {
+      this.closeCommerceOverlays();
       const style = NFStore.settings.accountStyle || "modal";
       this.refreshCartBodies();
       if (style === "drawer") NordicForm.open(document.getElementById("nfAccountDrawer"));
@@ -611,6 +627,17 @@
 
       ["nf:cart", "nf:wish", "nf:compare", "nf:account"].forEach((ev) => {
         global.addEventListener(ev, () => this.syncBadges());
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const mega = document.querySelector("[data-nf-mega]");
+        if (mega && !mega.hasAttribute("hidden")) {
+          mega.setAttribute("hidden", "");
+          mega.classList.remove("is-open");
+        }
+        const city = document.getElementById("nfCityPop");
+        if (city) city.hidden = true;
       });
     },
   };
