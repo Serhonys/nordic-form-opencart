@@ -493,3 +493,39 @@ textarea.nf-input { height: auto; min-height: 120px; padding: 10px 12px; }
   .nf-aero-grid, .nf-aero-pair, .nf-aero-choices { grid-template-columns: 1fr; }
   .nf-aero-buy { position: static; }
 }
+
+.nf-aero-filterset { display: flex; gap: 6px; overflow: auto; }
+.nf-aero-filterset button { border: 0; background: transparent; color: #737373; border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.nf-aero-filterset button.is-on { background: #111; color: #fff; }
+.nf-aero-hero a { position: relative; }
+.nf-aero-badge { position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.95); border: 1px solid #e5e5e5; font-size: 12px; }
+.nf-aero-badge i { width: 10px; height: 10px; border-radius: 50%; background: #F3EFEA; border: 1px solid #a3a3a3; display: block; }
+.nf-aero-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.nf-aero-facts article { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 14px; }
+.nf-aero-facts b { display: block; font-family: var(--nf-mono); font-size: 11px; color: #16a34a; }
+.nf-aero-facts strong { display: block; margin-top: 4px; font-size: 12px; }
+.nf-aero-facts p, .nf-aero-pane p { margin: 6px 0 0; font-size: 12px; color: #737373; line-height: 1.5; }
+.nf-aero-spec div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #e5e5e5; font-size: 12px; }
+.nf-aero-spec dt { color: #737373; }
+.nf-aero-plan { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 12px; padding: 16px; }
+.nf-aero-svg, .nf-aero-minisvg { width: 100%; height: auto; stroke: #111; fill: none; }
+.nf-aero-svg text, .nf-aero-minisvg text { font-family: var(--nf-mono); font-size: 10px; }
+.nf-aero-minisvg { width: 84px; height: 56px; flex: none; }
+.nf-aero-dims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; flex: 1; }
+.nf-aero-dims small { display: block; font-size: 10px; color: #a3a3a3; text-transform: uppercase; }
+.nf-aero-choices.is-3 { grid-template-columns: repeat(3, 1fr); }
+.nf-aero-acc { margin-top: 14px; border: 1px solid #e5e5e5; border-radius: 12px; overflow: hidden; }
+.nf-aero-acc-btn { width: 100%; display: flex; justify-content: space-between; background: #fff; border: 0; padding: 12px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+.nf-aero-acc-body { padding: 0 12px 12px; background: #fafafa; }
+.nf-aero-shipnote { padding: 12px 14px; border-radius: 12px; background: rgba(22,163,74,.08); color: #16a34a; font-size: 12px; font-weight: 600; }
+.nf-aero-companions { margin-top: 48px; padding-top: 28px; border-top: 1px solid #e5e5e5; }
+.nf-aero-kicker { font-family: var(--nf-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #a3a3a3; margin: 0; }
+.nf-aero-companions h2 { font-family: var(--nf-display); font-size: 28px; margin: 4px 0 16px; }
+.nf-aero-companion-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.nf-aero-companion { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.nf-aero-companion img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; background: #f5f5f4; }
+.nf-aero-companion button { margin-top: auto; height: 36px; border-radius: 10px; border: 1px solid #e5e5e5; background: #fff; cursor: pointer; }
+.nf-aero-prose { font-size: 14px; line-height: 1.6; color: #525252; }
+@media (max-width: 980px) {
+  .nf-aero-facts, .nf-aero-companion-grid, .nf-aero-choices.is-3 { grid-template-columns: 1fr; }
+}
