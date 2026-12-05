@@ -58,7 +58,7 @@ Independent Twig theme package for **ocStore 3.0.4.1 only**, from locked HTML ba
 - Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3
 - Stage 5: https://github.com/Serhonys/nordic-form-opencart/pull/5
 - Stage 6: https://github.com/Serhonys/nordic-form-opencart/pull/6
-- Stages 7–9: _(this PR)_
+- Stages 7–9: https://github.com/Serhonys/nordic-form-opencart/pull/7 (`cursor/ocstore-theme-stages7-9-38b7` → Stage 6)
 
 ### Next
 
