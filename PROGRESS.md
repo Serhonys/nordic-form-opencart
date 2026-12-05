@@ -37,7 +37,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - Stage 1: https://github.com/Serhonys/nordic-form-opencart/pull/1
 - Stage 3: https://github.com/Serhonys/nordic-form-opencart/pull/2
 - Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3
-- Stage 6: PR from `cursor/visual-audit-stage6-5f07` (fixes + screenshots)
+- Stage 6: https://github.com/Serhonys/nordic-form-opencart/pull/6 (`cursor/visual-audit-stage6-5f07` → Stage 4)
 
 ### Next
 
