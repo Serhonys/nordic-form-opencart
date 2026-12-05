@@ -1,0 +1,11 @@
+<nav class="nf-side-nav" aria-label="{{ heading_title }}">
+  <p class="nf-aero-kicker">{{ heading_title }}</p>
+  {% for category in categories %}
+  <a class="{{ category.category_id == category_id ? 'is-on' : '' }}" href="{{ category.href }}">{{ category.name }}</a>
+  {% if category.children and category.category_id == category_id %}
+    {% for child in category.children %}
+    <a class="is-child {{ child.category_id == child_id ? 'is-on' : '' }}" href="{{ child.href }}">{{ child.name }}</a>
+    {% endfor %}
+  {% endif %}
+  {% endfor %}
+</nav>

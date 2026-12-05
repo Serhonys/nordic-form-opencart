@@ -5,13 +5,79 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			return;
 		}
 
+		$this->load->language('extension/theme/nordic_form');
+
 		if (!isset($data['nf'])) {
 			$data['nf'] = $this->pack();
 		}
 
+		// Inject published Architects JSON (server authority — not localStorage)
+		if (!isset($data['nf_config'])) {
+			$data['nf_config'] = $this->publishedConfig();
+		}
+
+		// OC Twig ArrayLoader cannot {% include %} sibling templates — pre-render cards.
+		$this->hydrateProductCards($route, $data);
+
 		if ($route === 'common/footer' && !empty($data['nf']['viewed'])) {
 			$data['nf_viewed'] = $this->load->controller('extension/module/nordic_viewed');
 		}
+	}
+
+	protected function hydrateProductCards($route, &$data) {
+		$listing_routes = array(
+			'product/category',
+			'product/search',
+			'product/special',
+			'product/manufacturer_info',
+			'extension/module/featured',
+			'extension/module/latest',
+			'extension/module/special',
+			'extension/module/bestseller',
+			'extension/module/nordic_viewed',
+			'product/product', // related
+			'account/wishlist'
+		);
+
+		if (!in_array($route, $listing_routes, true)) {
+			return;
+		}
+
+		if (empty($data['products']) || !is_array($data['products'])) {
+			return;
+		}
+
+		$this->load->language('product/product');
+		$button_cart = $this->language->get('button_cart');
+		$button_wishlist = $this->language->get('button_wishlist');
+		$button_compare = $this->language->get('button_compare');
+		$text_tax = $this->language->get('text_tax');
+
+		foreach ($data['products'] as &$product) {
+			if (!is_array($product) || empty($product['product_id'])) {
+				continue;
+			}
+			$card_data = $product;
+			$card_data['button_cart'] = $button_cart;
+			$card_data['button_wishlist'] = $button_wishlist;
+			$card_data['button_compare'] = $button_compare;
+			$card_data['text_tax'] = $text_tax;
+			$card_data['nf'] = isset($data['nf']) ? $data['nf'] : $this->pack();
+			$product['nf_card'] = $this->load->view('product/nf_card', $card_data);
+		}
+		unset($product);
+	}
+
+	public function publishedConfig() {
+		$raw = $this->config->get('theme_nordic_form_config');
+		if (!$raw) {
+			return array('schemaVersion' => 1, 'status' => 'published');
+		}
+		if (is_array($raw)) {
+			return $raw;
+		}
+		$decoded = json_decode($raw, true);
+		return is_array($decoded) ? $decoded : array('schemaVersion' => 1, 'status' => 'published');
 	}
 
 	public function pack() {
@@ -28,24 +94,28 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			}
 		}
 
+		$config_doc = $this->publishedConfig();
+		$header = isset($config_doc['header']) && is_array($config_doc['header']) ? $config_doc['header'] : array();
+		$global = isset($config_doc['global']) && is_array($config_doc['global']) ? $config_doc['global'] : array();
+
 		return array(
 			'jquery'        => $jquery,
 			'accent'        => $g('accent', '#111111'),
 			'radius'        => $g('radius', '14'),
 			'menu_gap'      => $g('menu_gap', '16'),
-			'shell'         => $g('shell', 'full'),
-			'scheme'        => $g('scheme', 'classic'),
+			'shell'         => isset($header['shell']) ? $header['shell'] : $g('shell', 'full'),
+			'scheme'        => isset($header['scheme']) ? $header['scheme'] : $g('scheme', 'classic'),
 			'nav_bar'       => $g('nav_bar', 'bottom'),
-			'cart_style'    => $g('cart_style', 'dropdown'),
+			'cart_style'    => isset($header['cartStyle']) ? $header['cartStyle'] : $g('cart_style', 'dropdown'),
 			'top_style'     => $g('top_style', 'light'),
 			'search_style'  => $g('search_style', 'pill'),
 			'mega'          => $g('mega', '06'),
-			'brand'         => $g('brand', 'NORDIC FORM'),
-			'tagline'       => $g('tagline', 'Архитектурная мебель'),
+			'brand'         => isset($global['brandName']) ? $global['brandName'] : $g('brand', 'NORDIC FORM'),
+			'tagline'       => $g('tagline', 'Architectural furniture'),
 			'phone'         => $g('phone', $this->config->get('config_telephone')),
-			'hours'         => $g('hours', 'Ежедневно 10:00–21:00'),
-			'promo'         => $g('promo', 'Бесплатная доставка от 50 000'),
-			'city'          => $g('city', 'Москва'),
+			'hours'         => $g('hours', 'Daily 10:00–21:00'),
+			'promo'         => $g('promo', 'Free delivery from 50 000'),
+			'city'          => $g('city', 'Warsaw'),
 			'sticky'        => (int)$g('sticky', 1),
 			'tabbar'        => (int)$g('tabbar', 1),
 			'cookie'        => (int)$g('cookie', 1),

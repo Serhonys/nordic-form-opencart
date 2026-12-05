@@ -1,25 +1,17 @@
 {{ header }}
-<main id="common-home" class="nf-aero">
-  <div class="nf-home-stage">
-    <figure class="nf-aero-shot nf-aero-hero">
-      <div class="nf-home-photo" style="background-image:url('https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1400&q=80')"></div>
-      <figcaption><span>01 / {{ nf.tagline|default('Архитектурная мебель') }}</span><span>↗</span></figcaption>
-    </figure>
-    <div class="nf-home-copy">
-      <div>
-        <p class="nf-aero-kicker">Japandi · {{ nf.city|default('Москва') }}</p>
-        <h1>{{ nf.brand|default(name) }}</h1>
-        <p class="nf-aero-lead">{{ nf.tagline|default('Архитектурная мебель и предметный дизайн') }}</p>
+<main id="common-home" class="nf-home">
+  <div class="nf-hero">
+    <div class="nf-hero__inner">
+      <div class="nf-brand">{{ nf.brand|default(name) }}</div>
+      <h1>{{ heading_title|default(nf.tagline|default('Quiet forms for living rooms')) }}</h1>
+      <p>{{ nf.tagline|default('Architectural furniture studio.') }}</p>
+      <div class="nf-row-wrap">
+        <a class="nf-btn nf-btn--accent nf-btn--pill" href="{{ nf.special|default(home) }}" style="background:#fff;color:#111;border-color:#fff">{{ text_shop|default('Shop') }}</a>
+        <a class="nf-btn nf-btn--ghost nf-btn--pill" href="{{ nf.home|default(home) }}" style="border-color:rgba(255,255,255,.5);color:#fff;background:transparent">{{ text_catalog|default('Catalog') }}</a>
       </div>
-      <div class="nf-aero-facts">
-        <article><b>FSC</b><strong>Массив</strong><p>Сертифицированное дерево</p></article>
-        <article><b>0%</b><strong>Рассрочка</strong><p>Без скрытой наценки</p></article>
-        <article><b>14</b><strong>Дней</strong><p>Возврат в товарном виде</p></article>
-      </div>
-      <a class="nf-buy-go" href="{{ nf.special|default(home) }}">Смотреть коллекцию</a>
     </div>
   </div>
-  <div id="content" class="nf-index is-wide">
+  <div class="nf-shell" id="content">
     {{ column_left }}
     {{ content_top }}
     {{ content_bottom }}

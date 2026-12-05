@@ -1,0 +1,88 @@
+{{ header }}
+<main id="product-search" class="nf-aero">
+  <div class="nf-aero-top">
+    <nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+    {% if compare %}<a class="nf-aero-pill" id="compare-total" href="{{ compare }}">{{ text_compare }}</a>{% endif %}
+  </div>
+  <header class="nf-index-head">
+    <p class="nf-aero-kicker">{{ nf.brand|default('NORDIC FORM') }}</p>
+    <h1>{{ heading_title }}</h1>
+  </header>
+  <div class="nf-index {{ column_left ? '' : 'is-wide' }}">
+    <div id="content">
+      {{ content_top }}
+
+      <form class="nf-aero-card nf-search-sheet" onsubmit="return false;">
+        <p class="nf-aero-kicker">{{ text_search }}</p>
+        <label class="nf-label" for="input-search">{{ entry_search }}</label>
+        <input type="text" name="search" value="{{ search }}" placeholder="{{ text_keyword }}" id="input-search" class="nf-input" />
+        <label class="nf-label" for="nf-search-cat">{{ text_category }}</label>
+        <select name="category_id" id="nf-search-cat" class="nf-input">
+          <option value="0">{{ text_category }}</option>
+          {% for category_1 in categories %}
+          <option value="{{ category_1.category_id }}" {% if category_1.category_id == category_id %}selected{% endif %}>{{ category_1.name }}</option>
+          {% for category_2 in category_1.children %}
+          <option value="{{ category_2.category_id }}" {% if category_2.category_id == category_id %}selected{% endif %}>{{ category_2.name }}</option>
+          {% for category_3 in category_2.children %}
+          <option value="{{ category_3.category_id }}" {% if category_3.category_id == category_id %}selected{% endif %}>{{ category_3.name }}</option>
+          {% endfor %}{% endfor %}{% endfor %}
+        </select>
+        <label class="nf-aero-check"><span><input type="checkbox" name="sub_category" value="1" {% if sub_category %}checked{% endif %} /> {{ text_sub_category }}</span></label>
+        <label class="nf-aero-check"><span><input type="checkbox" name="description" value="1" id="description" {% if description %}checked{% endif %} /> {{ entry_description }}</span></label>
+        <button type="button" id="button-search" class="nf-buy-go">{{ button_search }}</button>
+      </form>
+
+      {% if products %}
+      {% if sorts %}
+      <div class="nf-aero-filters">
+        <div class="nf-aero-filterset">
+          {% for sorts in sorts %}<a href="{{ sorts.href }}" class="{{ sorts.value == '%s-%s'|format(sort, order) ? 'is-on' : '' }}">{{ sorts.text }}</a>{% endfor %}
+        </div>
+        {% if limits %}<div class="nf-aero-filterset">{% for limits in limits %}<a href="{{ limits.href }}" class="{{ limits.value == limit ? 'is-on' : '' }}">{{ limits.text }}</a>{% endfor %}</div>{% endif %}
+        {% if results %}<span class="nf-aero-zoomnote">{{ results }}</span>{% endif %}
+      </div>
+      {% endif %}
+      <div class="nf-product-grid">
+        {% for product in products %}{{ product.nf_card|default('') }}{% endfor %}
+      </div>
+      <div class="nf-index-pager">{{ pagination }}<span class="nf-aero-zoomnote">{{ results }}</span></div>
+      {% endif %}
+      {% if not products %}
+      <div class="nf-aero-card nf-empty">
+        <p>{{ text_empty }}</p>
+        {% if continue %}<a class="nf-buy-go" href="{{ continue }}">{{ button_continue }}</a>{% endif %}
+      </div>
+      {% endif %}
+
+<script type="text/javascript"><!--
+$('#button-search').bind('click', function() {
+	url = 'index.php?route=product/search';
+	var search = $('#content input[name=\'search\']').prop('value');
+	if (search) { url += '&search=' + encodeURIComponent(search); }
+	var category_id = $('#content select[name=\'category_id\']').prop('value');
+	if (category_id > 0) { url += '&category_id=' + encodeURIComponent(category_id); }
+	var sub_category = $('#content input[name=\'sub_category\']:checked').prop('value');
+	if (sub_category) { url += '&sub_category=true'; }
+	var filter_description = $('#content input[name=\'description\']:checked').prop('value');
+	if (filter_description) { url += '&description=true'; }
+	location = url;
+});
+$('#content input[name=\'search\']').bind('keydown', function(e) {
+	if (e.keyCode == 13) { $('#button-search').trigger('click'); }
+});
+$('select[name=\'category_id\']').on('change', function() {
+	$('input[name=\'sub_category\']').prop('disabled', this.value == '0');
+});
+$('select[name=\'category_id\']').trigger('change');
+--></script>
+
+      {{ content_bottom }}
+    </div>
+    {% if column_left or column_right %}
+    <aside class="nf-index-side">
+      <div class="nf-aero-card">{{ column_left }}{{ column_right }}</div>
+    </aside>
+    {% endif %}
+  </div>
+</main>
+{{ footer }}

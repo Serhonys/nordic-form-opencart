@@ -61,7 +61,9 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			'urgency' => '1',
 			'freeship' => '1',
 			'newsletter' => '1',
-			'custom_css' => ''
+			'custom_css' => '',
+			'config' => '',
+			'draft' => ''
 		);
 	}
 
@@ -79,6 +81,9 @@ class ControllerExtensionThemeNordicForm extends Controller {
 				}
 			}
 			$store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+			// Sync flat Architect fields into published JSON document (DB authority).
+			$this->request->post['theme_nordic_form_config'] = $this->buildConfigDocument($this->request->post, $store_id, 'published');
+			$this->request->post['theme_nordic_form_draft'] = $this->buildConfigDocument($this->request->post, $store_id, 'draft');
 			$this->model_setting_setting->editSetting('theme_nordic_form', $this->request->post, $store_id);
 			$this->session->data['success'] = $this->language->get('text_success');
 			$this->response->redirect($this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=theme', true));
@@ -178,5 +183,137 @@ class ControllerExtensionThemeNordicForm extends Controller {
 	public function uninstall() {
 		$this->load->model('setting/event');
 		$this->model_setting_event->deleteEventByCode('nordic_form');
+	}
+
+	/**
+	 * Build Architects JSON document for oc_setting (replaces prototype localStorage).
+	 * Contract: contracts/theme-settings-persistence.md
+	 */
+	protected function buildConfigDocument($post, $store_id, $status = 'published') {
+		$g = function ($key, $default = '') use ($post) {
+			$full = 'theme_nordic_form_' . $key;
+			return isset($post[$full]) ? $post[$full] : $default;
+		};
+
+		$doc = array(
+			'schemaVersion' => 1,
+			'storeId' => (int)$store_id,
+			'languageId' => (int)$this->config->get('config_language_id'),
+			'status' => $status,
+			'updatedAt' => gmdate('c'),
+			'global' => array(
+				'brandName' => $g('brand', 'NORDIC FORM'),
+				'tagline' => $g('tagline', ''),
+				'accent' => $g('accent', '#111111'),
+				'radius' => (int)$g('radius', 14)
+			),
+			'header' => array(
+				'scheme' => $g('scheme', 'classic'),
+				'shell' => $g('shell', 'full'),
+				'cartStyle' => $g('cart_style', 'drawer'),
+				'mega' => $g('mega', '06'),
+				'sticky' => (bool)(int)$g('sticky', 1),
+				'promoText' => $g('promo', ''),
+				'phone' => $g('phone', ''),
+				'hours' => $g('hours', ''),
+				'city' => $g('city', '')
+			),
+			'product' => array(
+				'oneclick' => (bool)(int)$g('oneclick', 1),
+				'quickview' => (bool)(int)$g('quickview', 1)
+			),
+			'catalog' => array(
+				'productLimit' => (int)$g('product_limit', 12)
+			),
+			'footer' => array(
+				'newsletter' => (bool)(int)$g('newsletter', 1)
+			),
+			'checkout' => new \stdClass()
+		);
+
+		return json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+	}
+
+	/** AJAX: save draft JSON body → theme_nordic_form_draft */
+	public function saveDraft() {
+		$this->load->language('extension/theme/nordic_form');
+		$json = array();
+		if (!$this->user->hasPermission('modify', 'extension/theme/nordic_form')) {
+			$json['error'] = $this->language->get('error_permission');
+		} else {
+			$store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+			$raw = file_get_contents('php://input');
+			$doc = json_decode($raw, true);
+			if (!is_array($doc)) {
+				$json['error'] = 'Invalid JSON';
+			} else {
+				$doc['status'] = 'draft';
+				$doc['updatedAt'] = gmdate('c');
+				$doc['storeId'] = $store_id;
+				$this->load->model('setting/setting');
+				$settings = $this->model_setting_setting->getSetting('theme_nordic_form', $store_id);
+				$settings['theme_nordic_form_draft'] = json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+				$this->model_setting_setting->editSetting('theme_nordic_form', $settings, $store_id);
+				$json['success'] = true;
+				$json['updatedAt'] = $doc['updatedAt'];
+			}
+		}
+		$this->response->addHeader('Content-Type: application/json');
+		$this->response->setOutput(json_encode($json));
+	}
+
+	/** AJAX: publish draft → theme_nordic_form_config (live storefront) */
+	public function publish() {
+		$this->load->language('extension/theme/nordic_form');
+		$json = array();
+		if (!$this->user->hasPermission('modify', 'extension/theme/nordic_form')) {
+			$json['error'] = $this->language->get('error_permission');
+		} else {
+			$store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+			$this->load->model('setting/setting');
+			$settings = $this->model_setting_setting->getSetting('theme_nordic_form', $store_id);
+			$raw = isset($settings['theme_nordic_form_draft']) ? $settings['theme_nordic_form_draft'] : '';
+			$body = file_get_contents('php://input');
+			if ($body) {
+				$from_body = json_decode($body, true);
+				if (is_array($from_body)) {
+					$raw = json_encode($from_body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+				}
+			}
+			$doc = json_decode($raw, true);
+			if (!is_array($doc)) {
+				$json['error'] = 'No draft to publish';
+			} else {
+				$doc['status'] = 'published';
+				$doc['updatedAt'] = gmdate('c');
+				$encoded = json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+				$settings['theme_nordic_form_config'] = $encoded;
+				$settings['theme_nordic_form_draft'] = $encoded;
+				// Mirror flat keys used by catalog pack()
+				if (!empty($doc['global']['brandName'])) {
+					$settings['theme_nordic_form_brand'] = $doc['global']['brandName'];
+				}
+				if (!empty($doc['global']['tagline'])) {
+					$settings['theme_nordic_form_tagline'] = $doc['global']['tagline'];
+				}
+				if (!empty($doc['global']['accent'])) {
+					$settings['theme_nordic_form_accent'] = $doc['global']['accent'];
+				}
+				if (!empty($doc['header']['scheme'])) {
+					$settings['theme_nordic_form_scheme'] = $doc['header']['scheme'];
+				}
+				if (!empty($doc['header']['shell'])) {
+					$settings['theme_nordic_form_shell'] = $doc['header']['shell'];
+				}
+				if (!empty($doc['header']['cartStyle'])) {
+					$settings['theme_nordic_form_cart_style'] = $doc['header']['cartStyle'];
+				}
+				$this->model_setting_setting->editSetting('theme_nordic_form', $settings, $store_id);
+				$json['success'] = true;
+				$json['updatedAt'] = $doc['updatedAt'];
+			}
+		}
+		$this->response->addHeader('Content-Type: application/json');
+		$this->response->setOutput(json_encode($json));
 	}
 }

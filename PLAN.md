@@ -43,14 +43,18 @@
 - [x] Critical overflow / blank-card / overlay / cookie fixes
 - [x] Visual baseline **LOCKED** (no Twig yet)
 
-## Stage 5 — Theme implementation on ocStore 3.0.4.1
+## Stages 7–9 — ocStore Twig theme + commerce wiring
 
-- Implement/replace Twigs under `packages/opencart3/upload/catalog/view/theme/nordic_form`
-- Match Stage 6 locked visual baseline
-- Persist architect settings via `setting` table
-- Preserve cart/checkout JS contracts from Stage 1
-- Build `nordic_form.ocmod.zip`, install on ocStore 3.0.4.1 test shop
-- Regression: PDP options, cart AJAX, checkout accordion, multi-currency, SEO links
+- [x] Architecture layers + `docs/INTEGRATION_PLAN_STAGES7-9.md`
+- [x] Scaffold `theme/ocstore-3.0.4.1/` (canonical) + mirror `packages/opencart3/`
+- [x] Local ocStore 3.0.4.1 install for smoke tests
+- [x] Independent Twig: header/footer/home/category/product(AERO)/cart/search + card helper
+- [x] Wire cart add, currency/language forms, account links; server prices
+- [x] Admin `oc_setting` draft/publish JSON (+ flat image keys)
+- [x] Theme language files uk/en/pl/ru
+- [ ] Checkout accordion full visual parity
+- [ ] Blog Twigs
+- [ ] `nordic_form.ocmod.zip` packaging + Stage 6 screenshot regression
 
 ## Out of scope until later
 
@@ -58,3 +62,5 @@
 - Payment gateway restyling
 - Forking/modifying ocStore core PHP
 - Tailwind CDN as production dependency
+- Changing Stage 6 visual architecture without DECISIONS.md
+

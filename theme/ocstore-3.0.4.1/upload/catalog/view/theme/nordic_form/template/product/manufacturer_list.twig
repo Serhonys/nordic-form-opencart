@@ -1,0 +1,17 @@
+{{ header }}
+<main id="product-manufacturer" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1></header>
+  <div id="content">
+    {% if categories %}
+    <div class="nf-aero-filters"><div class="nf-aero-filterset">{% for category in categories %}<a href="#m-{{ category.name }}">{{ category.name }}</a>{% endfor %}</div></div>
+    {% for category in categories %}
+    <section class="nf-aero-companions" id="m-{{ category.name }}">
+      <p class="nf-aero-kicker">{{ category.name }}</p>
+      <div class="nf-account-links">{% for manufacturer in category.manufacturer %}<a href="{{ manufacturer.href }}"><small>{{ category.name }}</small>{{ manufacturer.name }}</a>{% endfor %}</div>
+    </section>
+    {% endfor %}
+    {% else %}<div class="nf-aero-card"><p>{{ text_empty }}</p></div>{% endif %}
+  </div>
+</main>
+{{ footer }}

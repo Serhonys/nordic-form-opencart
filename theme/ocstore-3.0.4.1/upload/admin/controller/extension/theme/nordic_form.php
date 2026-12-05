@@ -1,0 +1,319 @@
+<?php
+class ControllerExtensionThemeNordicForm extends Controller {
+	private $error = array();
+
+	private function keys() {
+		return array(
+			'directory' => 'nordic_form',
+			'status' => '1',
+			'product_limit' => '12',
+			'product_description_length' => '140',
+			'image_category_width' => '400', 'image_category_height' => '400',
+			'image_thumb_width' => '900', 'image_thumb_height' => '900',
+			'image_popup_width' => '1400', 'image_popup_height' => '1400',
+			'image_product_width' => '600', 'image_product_height' => '600',
+			'image_additional_width' => '140', 'image_additional_height' => '140',
+			'image_related_width' => '400', 'image_related_height' => '400',
+			'image_compare_width' => '200', 'image_compare_height' => '200',
+			'image_wishlist_width' => '200', 'image_wishlist_height' => '200',
+			'image_cart_width' => '120', 'image_cart_height' => '120',
+			'image_location_width' => '480', 'image_location_height' => '240',
+			'accent' => '#111111',
+			'radius' => '14',
+			'menu_gap' => '16',
+			'shell' => 'full',
+			'scheme' => 'classic',
+			'nav_bar' => 'bottom',
+			'cart_style' => 'dropdown',
+			'top_style' => 'light',
+			'search_style' => 'pill',
+			'mega' => '06',
+			'brand' => 'NORDIC FORM',
+			'tagline' => 'Архитектурная мебель',
+			'phone' => '',
+			'hours' => 'Ежедневно 10:00–21:00',
+			'promo' => 'Бесплатная доставка от 50 000',
+			'city' => 'Москва',
+			'sticky' => '1',
+			'tabbar' => '1',
+			'cookie' => '1',
+			'show_tagline' => '0',
+			'show_catalog' => '1',
+			'show_search' => '1',
+			'show_account' => '1',
+			'show_compare' => '0',
+			'show_wishlist' => '1',
+			'show_cart_sum' => '1',
+			'show_sale' => '1',
+			'top_city' => '1',
+			'top_links' => '1',
+			'top_promo' => '0',
+			'top_phone' => '1',
+			'top_hours' => '1',
+			'top_locale' => '1',
+			'oneclick' => '1',
+			'quickview' => '1',
+			'livesearch' => '1',
+			'viewed' => '1',
+			'callback' => '1',
+			'stickers' => '1',
+			'installment' => '1',
+			'urgency' => '1',
+			'freeship' => '1',
+			'newsletter' => '1',
+			'custom_css' => '',
+			'config' => '',
+			'draft' => ''
+		);
+	}
+
+	public function index() {
+		$this->load->language('extension/theme/nordic_form');
+		$this->document->setTitle($this->language->get('heading_title'));
+		$this->load->model('setting/setting');
+
+		if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validate()) {
+			$checkboxes = array('status','sticky','tabbar','cookie','show_tagline','show_catalog','show_search','show_account','show_compare','show_wishlist','show_cart_sum','show_sale','top_city','top_links','top_promo','top_phone','top_hours','top_locale','oneclick','quickview','livesearch','viewed','callback','stickers','installment','urgency','freeship','newsletter');
+			foreach ($checkboxes as $key) {
+				$full = 'theme_nordic_form_' . $key;
+				if (!isset($this->request->post[$full])) {
+					$this->request->post[$full] = '0';
+				}
+			}
+			$store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+			// Sync flat Architect fields into published JSON document (DB authority).
+			$this->request->post['theme_nordic_form_config'] = $this->buildConfigDocument($this->request->post, $store_id, 'published');
+			$this->request->post['theme_nordic_form_draft'] = $this->buildConfigDocument($this->request->post, $store_id, 'draft');
+			$this->model_setting_setting->editSetting('theme_nordic_form', $this->request->post, $store_id);
+			$this->session->data['success'] = $this->language->get('text_success');
+			$this->response->redirect($this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=theme', true));
+		}
+
+		$data['error_warning'] = isset($this->error['warning']) ? $this->error['warning'] : '';
+		foreach (array('product_limit','product_description_length','image_category','image_thumb','image_popup','image_product','image_additional','image_related','image_compare','image_wishlist','image_cart','image_location') as $err) {
+			$data['error_' . $err] = isset($this->error[$err]) ? $this->error[$err] : '';
+		}
+
+		$store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+
+		$data['breadcrumbs'] = array();
+		$data['breadcrumbs'][] = array('text' => $this->language->get('text_home'), 'href' => $this->url->link('common/dashboard', 'user_token=' . $this->session->data['user_token'], true));
+		$data['breadcrumbs'][] = array('text' => $this->language->get('text_extension'), 'href' => $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=theme', true));
+		$data['breadcrumbs'][] = array('text' => $this->language->get('heading_title'), 'href' => $this->url->link('extension/theme/nordic_form', 'user_token=' . $this->session->data['user_token'] . '&store_id=' . $store_id, true));
+
+		$data['action'] = $this->url->link('extension/theme/nordic_form', 'user_token=' . $this->session->data['user_token'] . '&store_id=' . $store_id, true);
+		$data['cancel'] = $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=theme', true);
+		$data['oneclick_admin'] = $this->url->link('extension/module/nordic_oneclick', 'user_token=' . $this->session->data['user_token'], true);
+		$data['callback_admin'] = $this->url->link('extension/module/nordic_callback', 'user_token=' . $this->session->data['user_token'], true);
+		$data['store_url'] = HTTP_CATALOG;
+
+		$setting_info = array();
+		if ($this->request->server['REQUEST_METHOD'] != 'POST') {
+			$setting_info = $this->model_setting_setting->getSetting('theme_nordic_form', $store_id);
+		}
+
+		$data['directories'] = array();
+		foreach (glob(DIR_CATALOG . 'view/theme/*', GLOB_ONLYDIR) as $directory) {
+			$data['directories'][] = basename($directory);
+		}
+
+		foreach ($this->keys() as $key => $default) {
+			$full = 'theme_nordic_form_' . $key;
+			if (isset($this->request->post[$full])) {
+				$data[$full] = $this->request->post[$full];
+			} elseif (isset($setting_info[$full])) {
+				$data[$full] = $setting_info[$full];
+			} else {
+				$data[$full] = $default;
+			}
+		}
+
+		$data['header'] = $this->load->controller('common/header');
+		$data['column_left'] = $this->load->controller('common/column_left');
+		$data['footer'] = $this->load->controller('common/footer');
+		$this->response->setOutput($this->load->view('extension/theme/nordic_form', $data));
+	}
+
+	protected function validate() {
+		if (!$this->user->hasPermission('modify', 'extension/theme/nordic_form')) {
+			$this->error['warning'] = $this->language->get('error_permission');
+		}
+		if (empty($this->request->post['theme_nordic_form_product_limit'])) {
+			$this->error['product_limit'] = $this->language->get('error_limit');
+		}
+		if (empty($this->request->post['theme_nordic_form_product_description_length'])) {
+			$this->error['product_description_length'] = $this->language->get('error_limit');
+		}
+		$images = array('image_category','image_thumb','image_popup','image_product','image_additional','image_related','image_compare','image_wishlist','image_cart','image_location');
+		foreach ($images as $image) {
+			if (empty($this->request->post['theme_nordic_form_' . $image . '_width']) || empty($this->request->post['theme_nordic_form_' . $image . '_height'])) {
+				$this->error[$image] = $this->language->get('error_' . $image);
+			}
+		}
+		return !$this->error;
+	}
+
+	public function install() {
+		$this->load->model('setting/event');
+		$this->model_setting_event->deleteEventByCode('nordic_form');
+		$this->model_setting_event->addEvent('nordic_form', 'catalog/view/*/before', 'extension/theme/nordic_form/event');
+
+		$this->db->query("CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "nordic_oneclick` (
+			`oneclick_id` INT(11) NOT NULL AUTO_INCREMENT,
+			`product_id` INT(11) NOT NULL,
+			`name` VARCHAR(64) NOT NULL DEFAULT '',
+			`telephone` VARCHAR(32) NOT NULL,
+			`total` DECIMAL(15,4) NOT NULL DEFAULT 0,
+			`status` VARCHAR(32) NOT NULL DEFAULT 'new',
+			`date_added` DATETIME NOT NULL,
+			PRIMARY KEY (`oneclick_id`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8");
+
+		$this->db->query("CREATE TABLE IF NOT EXISTS `" . DB_PREFIX . "nordic_callback` (
+			`callback_id` INT(11) NOT NULL AUTO_INCREMENT,
+			`name` VARCHAR(64) NOT NULL DEFAULT '',
+			`telephone` VARCHAR(32) NOT NULL,
+			`comment` TEXT NOT NULL,
+			`status` VARCHAR(32) NOT NULL DEFAULT 'new',
+			`date_added` DATETIME NOT NULL,
+			PRIMARY KEY (`callback_id`)
+		) ENGINE=InnoDB DEFAULT CHARSET=utf8");
+	}
+
+	public function uninstall() {
+		$this->load->model('setting/event');
+		$this->model_setting_event->deleteEventByCode('nordic_form');
+	}
+
+	/**
+	 * Build Architects JSON document for oc_setting (replaces prototype localStorage).
+	 * Contract: contracts/theme-settings-persistence.md
+	 */
+	protected function buildConfigDocument($post, $store_id, $status = 'published') {
+		$g = function ($key, $default = '') use ($post) {
+			$full = 'theme_nordic_form_' . $key;
+			return isset($post[$full]) ? $post[$full] : $default;
+		};
+
+		$doc = array(
+			'schemaVersion' => 1,
+			'storeId' => (int)$store_id,
+			'languageId' => (int)$this->config->get('config_language_id'),
+			'status' => $status,
+			'updatedAt' => gmdate('c'),
+			'global' => array(
+				'brandName' => $g('brand', 'NORDIC FORM'),
+				'tagline' => $g('tagline', ''),
+				'accent' => $g('accent', '#111111'),
+				'radius' => (int)$g('radius', 14)
+			),
+			'header' => array(
+				'scheme' => $g('scheme', 'classic'),
+				'shell' => $g('shell', 'full'),
+				'cartStyle' => $g('cart_style', 'drawer'),
+				'mega' => $g('mega', '06'),
+				'sticky' => (bool)(int)$g('sticky', 1),
+				'promoText' => $g('promo', ''),
+				'phone' => $g('phone', ''),
+				'hours' => $g('hours', ''),
+				'city' => $g('city', '')
+			),
+			'product' => array(
+				'oneclick' => (bool)(int)$g('oneclick', 1),
+				'quickview' => (bool)(int)$g('quickview', 1)
+			),
+			'catalog' => array(
+				'productLimit' => (int)$g('product_limit', 12)
+			),
+			'footer' => array(
+				'newsletter' => (bool)(int)$g('newsletter', 1)
+			),
+			'checkout' => new \stdClass()
+		);
+
+		return json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+	}
+
+	/** AJAX: save draft JSON body → theme_nordic_form_draft */
+	public function saveDraft() {
+		$this->load->language('extension/theme/nordic_form');
+		$json = array();
+		if (!$this->user->hasPermission('modify', 'extension/theme/nordic_form')) {
+			$json['error'] = $this->language->get('error_permission');
+		} else {
+			$store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+			$raw = file_get_contents('php://input');
+			$doc = json_decode($raw, true);
+			if (!is_array($doc)) {
+				$json['error'] = 'Invalid JSON';
+			} else {
+				$doc['status'] = 'draft';
+				$doc['updatedAt'] = gmdate('c');
+				$doc['storeId'] = $store_id;
+				$this->load->model('setting/setting');
+				$settings = $this->model_setting_setting->getSetting('theme_nordic_form', $store_id);
+				$settings['theme_nordic_form_draft'] = json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+				$this->model_setting_setting->editSetting('theme_nordic_form', $settings, $store_id);
+				$json['success'] = true;
+				$json['updatedAt'] = $doc['updatedAt'];
+			}
+		}
+		$this->response->addHeader('Content-Type: application/json');
+		$this->response->setOutput(json_encode($json));
+	}
+
+	/** AJAX: publish draft → theme_nordic_form_config (live storefront) */
+	public function publish() {
+		$this->load->language('extension/theme/nordic_form');
+		$json = array();
+		if (!$this->user->hasPermission('modify', 'extension/theme/nordic_form')) {
+			$json['error'] = $this->language->get('error_permission');
+		} else {
+			$store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+			$this->load->model('setting/setting');
+			$settings = $this->model_setting_setting->getSetting('theme_nordic_form', $store_id);
+			$raw = isset($settings['theme_nordic_form_draft']) ? $settings['theme_nordic_form_draft'] : '';
+			$body = file_get_contents('php://input');
+			if ($body) {
+				$from_body = json_decode($body, true);
+				if (is_array($from_body)) {
+					$raw = json_encode($from_body, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+				}
+			}
+			$doc = json_decode($raw, true);
+			if (!is_array($doc)) {
+				$json['error'] = 'No draft to publish';
+			} else {
+				$doc['status'] = 'published';
+				$doc['updatedAt'] = gmdate('c');
+				$encoded = json_encode($doc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+				$settings['theme_nordic_form_config'] = $encoded;
+				$settings['theme_nordic_form_draft'] = $encoded;
+				// Mirror flat keys used by catalog pack()
+				if (!empty($doc['global']['brandName'])) {
+					$settings['theme_nordic_form_brand'] = $doc['global']['brandName'];
+				}
+				if (!empty($doc['global']['tagline'])) {
+					$settings['theme_nordic_form_tagline'] = $doc['global']['tagline'];
+				}
+				if (!empty($doc['global']['accent'])) {
+					$settings['theme_nordic_form_accent'] = $doc['global']['accent'];
+				}
+				if (!empty($doc['header']['scheme'])) {
+					$settings['theme_nordic_form_scheme'] = $doc['header']['scheme'];
+				}
+				if (!empty($doc['header']['shell'])) {
+					$settings['theme_nordic_form_shell'] = $doc['header']['shell'];
+				}
+				if (!empty($doc['header']['cartStyle'])) {
+					$settings['theme_nordic_form_cart_style'] = $doc['header']['cartStyle'];
+				}
+				$this->model_setting_setting->editSetting('theme_nordic_form', $settings, $store_id);
+				$json['success'] = true;
+				$json['updatedAt'] = $doc['updatedAt'];
+			}
+		}
+		$this->response->addHeader('Content-Type: application/json');
+		$this->response->setOutput(json_encode($json));
+	}
+}

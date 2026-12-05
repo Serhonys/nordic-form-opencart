@@ -1,0 +1,9 @@
+{% if currencies|length > 1 %}
+<form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-currency" class="nf-locale">
+  {% for currency in currencies %}
+  <button type="button" class="currency-select nf-btn" name="{{ currency.code }}" style="height:28px;padding:0 8px;{{ currency.code == code ? 'background:#111;color:#fff;border-color:#111' : '' }}">{{ currency.symbol_left }}{{ currency.symbol_right }}{{ currency.code }}</button>
+  {% endfor %}
+  <input type="hidden" name="code" value="" />
+  <input type="hidden" name="redirect" value="{{ redirect }}" />
+</form>
+{% endif %}

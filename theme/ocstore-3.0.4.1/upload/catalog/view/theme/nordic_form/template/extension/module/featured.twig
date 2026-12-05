@@ -1,0 +1,10 @@
+<section class="nf-section">
+  <div class="nf-section__head">
+    <h2>{{ heading_title }}</h2>
+  </div>
+  <div class="nf-product-grid">
+    {% for product in products %}
+    {{ product.nf_card|default('') }}
+    {% endfor %}
+  </div>
+</section>

@@ -1,21 +1,40 @@
-<article class="nf-aero-companion">
-  <a class="nf-aero-shotlink" href="{{ product.href }}">
-    {% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" />{% else %}<span class="nf-aero-ph"></span>{% endif %}
-    {% if product.special %}<span class="nf-aero-off nf-aero-off-abs">%</span>{% endif %}
-    <span class="nf-aero-cap"><span>{{ "%02d"|format(loop.index) }} / {{ product.name }}</span><span>↗</span></span>
-  </a>
-  <div class="nf-aero-companion-body">
-    {% if product.description %}<p>{{ product.description }}</p>{% endif %}
-    {% if product.price %}
-    <div class="nf-aero-priceline">
-      {% if product.special %}<span class="nf-aero-price">{{ product.special }}</span><span class="nf-aero-old">{{ product.price }}</span>
-      {% else %}<span class="nf-aero-price">{{ product.price }}</span>{% endif %}
-    </div>
+{# Stage 6 locked product card. Rendered via load->view (ArrayLoader blocks {% include %}). #}
+<article class="nf-product" data-product-id="{{ product_id }}">
+  <div class="nf-product__media">
+    <a href="{{ href }}">
+      {% if thumb %}
+      <img src="{{ thumb }}" alt="{{ name }}" loading="lazy" />
+      {% else %}
+      <span class="nf-aero-ph" aria-hidden="true"></span>
+      {% endif %}
+    </a>
+    {% if special and nf.show_sale|default(1) %}
+    <span class="nf-product__badge"><span class="nf-badge nf-badge--sale">Sale</span></span>
     {% endif %}
-    <div class="nf-aero-companion-actions">
-      <button type="button" class="nf-buy-go" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum|default(1) }}');">{{ button_cart }}</button>
-      <button type="button" class="nf-aero-heart" title="{{ button_wishlist }}" onclick="wishlist.add('{{ product.product_id }}');">♡</button>
-      <button type="button" class="nf-aero-heart" title="{{ button_compare }}" onclick="compare.add('{{ product.product_id }}');">⇄</button>
+    <button type="button" class="nf-product__wish" title="{{ button_wishlist }}" aria-label="{{ button_wishlist }}" onclick="wishlist.add('{{ product_id }}');">♡</button>
+  </div>
+  <div class="nf-product__body">
+    {% if model %}<div class="nf-product__sku">{{ model }}</div>{% endif %}
+    <h3 class="nf-product__name"><a href="{{ href }}">{{ name }}</a></h3>
+    {% if description %}<p class="nf-product__meta">{{ description }}</p>{% endif %}
+    <div class="nf-product__footer">
+      {% if price %}
+      <div class="nf-price nf-price--sm">
+        {% if special %}
+        <span class="nf-price__current">{{ special }}</span>
+        <span class="nf-price__old">{{ price }}</span>
+        {% else %}
+        <span class="nf-price__current">{{ price }}</span>
+        {% endif %}
+        {% if tax %}<span class="nf-price__tax">{{ text_tax }} {{ tax }}</span>{% endif %}
+      </div>
+      {% endif %}
+      <div class="nf-row">
+        {% if nf.show_compare|default(0) %}
+        <button type="button" class="nf-btn nf-btn--sm nf-btn--ghost" title="{{ button_compare }}" onclick="compare.add('{{ product_id }}');">⇄</button>
+        {% endif %}
+        <button type="button" class="nf-btn nf-btn--sm nf-btn--accent" onclick="cart.add('{{ product_id }}', '{{ minimum|default(1) }}');">{{ button_cart }}</button>
+      </div>
     </div>
   </div>
 </article>

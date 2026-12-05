@@ -1,0 +1,43 @@
+{{ header }}
+<div id="account-newsletter" class="nf-aero">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
+    <div id="content">
+  
+    
+    {{ content_top }}
+      <h1 class="nf-display">{{ heading_title }}</h1>
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="nf-form">
+        <fieldset>
+          <div class="nf-field form-group">
+            <label class="nf-label">{{ entry_newsletter }}</label>
+            
+              {% if newsletter %}
+              <label class="radio-inline">
+                <input type="radio" name="newsletter" value="1" checked="checked" />
+                {{ text_yes }} </label>
+              <label class="radio-inline">
+                <input type="radio" name="newsletter" value="0" />
+                {{ text_no }}</label>
+              {% else %}
+              <label class="radio-inline">
+                <input type="radio" name="newsletter" value="1" />
+                {{ text_yes }} </label>
+              <label class="radio-inline">
+                <input type="radio" name="newsletter" value="0" checked="checked" />
+                {{ text_no }}</label>
+              {% endif %}
+            
+          </div>
+        </fieldset>
+        
+          <div class=""><a href="{{ back }}" class="nf-btn">{{ button_back }}</a></div>
+          <div class="">
+            <input type="submit" value="{{ button_continue }}" class="nf-btn nf-btn-accent btn" />
+          </div>
+        
+      </form>
+      {{ content_bottom }}</div>
+    {{ column_right }}</div>
+</div>
+{{ footer }}

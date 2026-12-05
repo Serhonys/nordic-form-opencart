@@ -1,7 +1,7 @@
 # Theme settings persistence contract (NORDIC FORM)
 
-**Stage:** 5 (contract only)  
-**Status:** Prototype admin uses **labeled localStorage**. Server save is **not** implemented until Stage 7–9.
+**Stage:** 7–9 (server persistence begun)  
+**Status:** Shipped theme persists via `oc_setting` (`theme_nordic_form_config` / `_draft`). Prototype Architects UI may still demo localStorage; **production authority is DB**.
 
 ---
 

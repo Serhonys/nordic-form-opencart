@@ -39,3 +39,14 @@
 
 - **Decision:** Stage 3 delivers tokens + component library + docs under `design-system/`; Stage 4 builds the HTML storefront on those tokens. Do not collapse prototype aesthetics into Bootstrap-like card kits.
 - **Why:** Assignment separates design system from full store HTML; prototypes encode Japandi hairline planes, not generic card chrome.
+
+## D8 — Product card via event pre-render (ArrayLoader)
+
+- **Decision:** Do not rely on Twig `{% include %}` for `product/nf_card.twig` on ocStore 3.0.4.1. Pre-render cards in `extension/theme/nordic_form/event` with `$this->load->view('product/nf_card', …)` and expose `product.nf_card`.
+- **Why:** Core `Template\Twig` uses `ArrayLoader` with a single template string — sibling includes fail at runtime.
+- **Implication:** `nf_card.twig` remains the single source of card markup; listing Twigs only output `{{ product.nf_card }}`.
+
+## D9 — Visual baseline lock during Twig integration
+
+- **Decision:** Stage 6 visual baseline stays locked. Stages 7–9 translate prototype/HTML into Twig without changing visual architecture. Any intentional visual change requires a new DECISIONS entry first.
+- **Why:** Assignment requires locking baseline before OpenCart integration.

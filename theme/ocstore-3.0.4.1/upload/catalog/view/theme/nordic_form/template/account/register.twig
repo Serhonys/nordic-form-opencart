@@ -1,0 +1,417 @@
+{{ header }}
+<main id="account-register" class="nf-aero">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  {% if error_warning %}<div class="alert alert-danger">{{ error_warning }}</div>{% endif %}
+  <div class="nf-aero-grid">
+    <section>
+      <p class="nf-aero-kicker">NORDIC FORM</p>
+      <h1>{{ heading_title }}</h1>
+      <div class="nf-aero-prose">{{ text_account_already }}</div>
+      <div class="nf-aero-facts">
+        <article><b>01</b><strong>{{ text_your_details }}</strong></article>
+        <article><b>02</b><strong>{{ text_your_password }}</strong></article>
+        <article><b>03</b><strong>{{ text_newsletter }}</strong></article>
+      </div>
+      {{ column_left }}
+    </section>
+    <div id="content">
+    {{ content_top }}
+      <form action="{{ action }}" method="post" enctype="multipart/form-data" class="nf-aero-card">
+        <fieldset id="account">
+          <legend class="nf-legend">{{ text_your_details }}</legend>
+          <div class="nf-field form-group required" style="display: {% if customer_groups|length > 1 %} block {% else %} none {% endif %};">
+            <label class="nf-label">{{ entry_customer_group }}</label>
+            {% for customer_group in customer_groups %}
+              {% if customer_group.customer_group_id == customer_group_id %}
+              
+                <label>
+                  <input type="radio" name="customer_group_id" value="{{ customer_group.customer_group_id }}" checked="checked" />
+                  {{ customer_group.name }}</label>
+              
+              {% else %}
+              
+                <label>
+                  <input type="radio" name="customer_group_id" value="{{ customer_group.customer_group_id }}" />
+                  {{ customer_group.name }}</label>
+              
+              {% endif %}
+              {% endfor %}
+          </div>
+          <div class="nf-field form-group required">
+            <label class="nf-label" for="input-firstname">{{ entry_firstname }}</label>
+            
+              <input type="text" name="firstname" value="{{ firstname }}" placeholder="{{ entry_firstname }}" id="input-firstname" class="nf-input" />
+              {% if error_firstname %}
+              <div class="text-danger">{{ error_firstname }}</div>
+              {% endif %} 
+          </div>
+          <div class="nf-field form-group required">
+            <label class="nf-label" for="input-lastname">{{ entry_lastname }}</label>
+            
+              <input type="text" name="lastname" value="{{ lastname }}" placeholder="{{ entry_lastname }}" id="input-lastname" class="nf-input" />
+              {% if error_lastname %}
+              <div class="text-danger">{{ error_lastname }}</div>
+              {% endif %} 
+          </div>
+          <div class="nf-field form-group required">
+            <label class="nf-label" for="input-email">{{ entry_email }}</label>
+            
+              <input type="email" name="email" value="{{ email }}" placeholder="{{ entry_email }}" id="input-email" class="nf-input" />
+              {% if error_email %}
+              <div class="text-danger">{{ error_email }}</div>
+              {% endif %} 
+          </div>
+          <div class="nf-field form-group required">
+            <label class="nf-label" for="input-telephone">{{ entry_telephone }}</label>
+            
+              <input type="tel" name="telephone" value="{{ telephone }}" placeholder="{{ entry_telephone }}" id="input-telephone" class="nf-input" />
+              {% if error_telephone %}
+              <div class="text-danger">{{ error_telephone }}</div>
+              {% endif %} 
+          </div>
+          {% for custom_field in custom_fields %}
+          {% if custom_field.type == 'select' %}
+          <div id="custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+            <label class="nf-label" for="input-custom-field{{ custom_field.custom_field_id }}">{{ custom_field.name }}</label>
+            
+              <select name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" id="input-custom-field{{ custom_field.custom_field_id }}" class="nf-input">
+                <option value="">{{ text_select }}</option>
+                
+                
+                
+                
+                
+                {% for custom_field_value in custom_field.custom_field_value %}
+                {% if register_custom_field[custom_field.location][custom_field.custom_field_id] and custom_field_value.custom_field_value_id == register_custom_field[custom_field.custom_field_id] %}
+                
+                
+                
+                
+                <option value="{{ custom_field_value.custom_field_value_id }}" selected="selected">{{ custom_field_value.name }}</option>
+                
+                
+                
+                
+                
+                {% else %}
+                
+                
+                
+                
+                
+                <option value="{{ custom_field_value.custom_field_value_id }}">{{ custom_field_value.name }}</option>
+                
+                
+                
+                
+                
+                {% endif %}
+                {% endfor %}
+              
+              
+              
+              
+              
+              </select>
+              {% if error_custom_field[custom_field.custom_field_id] %}
+              <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
+              {% endif %}
+          </div>
+          {% endif %}
+          {% if custom_field.type == 'radio' %}
+          <div id="custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+            <label class="nf-label">{{ custom_field.name }}</label>
+            
+              <div> {% for custom_field_value in custom_field.custom_field_value %}
+                {% if register_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id == register_custom_field[custom_field.custom_field_id] %}
+                  <label>
+                    <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" checked="checked" />
+                    {{ custom_field_value.name }}</label>
+                  {% else %}
+                  <label>
+                    <input type="radio" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{{ custom_field_value.custom_field_value_id }}" />
+                    {{ custom_field_value.name }}</label>
+                  {% endif %} 
+                {% endfor %}</div>
+              {% if error_custom_field[custom_field.custom_field_id] %}
+              <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
+              {% endif %}
+          </div>
+          {% endif %}
+          {% if custom_field.type == 'checkbox' %}
+          <div id="custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+            <label class="nf-label">{{ custom_field.name }}</label>
+            
+              <div> {% for custom_field_value in custom_field.custom_field_value %}
+                {% if register_custom_field[custom_field.custom_field_id] and custom_field_value.custom_field_value_id in register_custom_field[custom_field.custom_field_id] %}
+                  <label>
+                    <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" checked="checked" />
+                    {{ custom_field_value.name }}</label>
+                  {% else %}
+                  <label>
+                    <input type="checkbox" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}][]" value="{{ custom_field_value.custom_field_value_id }}" />
+                    {{ custom_field_value.name }}</label>
+                  {% endif %} 
+                {% endfor %} </div>
+              {% if error_custom_field[custom_field.custom_field_id] %}
+              <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
+              {% endif %} 
+          </div>
+          {% endif %}
+          {% if custom_field.type == 'text' %}
+          <div id="custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+            <label class="nf-label" for="input-custom-field{{ custom_field.custom_field_id }}">{{ custom_field.name }}</label>
+            
+              <input type="text" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if register_custom_field[custom_field.custom_field_id] %}{{ register_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{{ custom_field.name }}" id="input-custom-field{{ custom_field.custom_field_id }}" class="nf-input" />
+              {% if error_custom_field[custom_field.custom_field_id] %}
+              <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
+              {% endif %} 
+          </div>
+          {% endif %}
+          {% if custom_field.type == 'textarea' %}
+          <div id="custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+            <label class="nf-label" for="input-custom-field{{ custom_field.custom_field_id }}">{{ custom_field.name }}</label>
+            
+              <textarea name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" rows="5" placeholder="{{ custom_field.name }}" id="input-custom-field{{ custom_field.custom_field_id }}" class="nf-input">{% if register_custom_field[custom_field.custom_field_id] %}{{ register_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}</textarea>
+              {% if error_custom_field[custom_field.custom_field_id] %}
+              <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
+              {% endif %} 
+          </div>
+          {% endif %}
+          {% if custom_field.type == 'file' %}
+          <div id="custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+            <label class="nf-label">{{ custom_field.name }}</label>
+            
+              <button type="button" id="button-custom-field{{ custom_field.custom_field_id }}" data-loading-text="{{ text_loading }}" class="nf-btn"><i class="fa fa-upload"></i> {{ button_upload }}</button>
+              <input type="hidden" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if register_custom_field[custom_field.custom_field_id] %}  {{ register_custom_field[custom_field.custom_field_id] }} {% endif %}" />
+              {% if error_custom_field[custom_field.custom_field_id] %}
+              <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
+              {% endif %}
+          </div>
+          {% endif %}
+          {% if custom_field.type == 'date' %}
+          <div id="custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+            <label class="nf-label" for="input-custom-field{{ custom_field.custom_field_id }}">{{ custom_field.name }}</label>
+            
+              <div class="input-group date">
+                <input type="text" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if register_custom_field[custom_field.custom_field_id] %}{{ register_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{{ custom_field.name }}" data-date-format="YYYY-MM-DD" id="input-custom-field{{ custom_field.custom_field_id }}" class="nf-input" />
+                <span class="input-group-btn">
+                <button type="button" class="nf-btn"><i class="fa fa-calendar"></i></button>
+                </span></div>
+              {% if error_custom_field[custom_field.custom_field_id] %}
+              <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
+              {% endif %} 
+          </div>
+          {% endif %}
+          {% if custom_field.type == 'time' %}
+          <div id="custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+            <label class="nf-label" for="input-custom-field{{ custom_field.custom_field_id }}">{{ custom_field.name }}</label>
+            
+              <div class="input-group time">
+                <input type="text" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if register_custom_field[custom_field.custom_field_id] %}{{ register_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{{ custom_field.name }}" data-date-format="HH:mm" id="input-custom-field{{ custom_field.custom_field_id }}" class="nf-input" />
+                <span class="input-group-btn">
+                <button type="button" class="nf-btn"><i class="fa fa-calendar"></i></button>
+                </span></div>
+              {% if error_custom_field[custom_field.custom_field_id] %}
+              <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
+              {% endif %} 
+          </div>
+          {% endif %}
+          {% if custom_field.type == 'datetime' %}
+          <div id="custom-field{{ custom_field.custom_field_id }}" class="form-group custom-field" data-sort="{{ custom_field.sort_order }}">
+            <label class="nf-label" for="input-custom-field{{ custom_field.custom_field_id }}">{{ custom_field.name }}</label>
+            
+              <div class="input-group datetime">
+                <input type="text" name="custom_field[{{ custom_field.location }}][{{ custom_field.custom_field_id }}]" value="{% if register_custom_field[custom_field.custom_field_id] %}{{ register_custom_field[custom_field.custom_field_id] }}{% else %}{{ custom_field.value }}{% endif %}" placeholder="{{ custom_field.name }}" data-date-format="YYYY-MM-DD HH:mm" id="input-custom-field{{ custom_field.custom_field_id }}" class="nf-input" />
+                <span class="input-group-btn">
+                <button type="button" class="nf-btn"><i class="fa fa-calendar"></i></button>
+                </span></div>
+              {% if error_custom_field[custom_field.custom_field_id] %}
+              <div class="text-danger">{{ error_custom_field[custom_field.custom_field_id] }}</div>
+              {% endif %} 
+          </div>
+          {% endif %}
+          {% endfor %}
+        </fieldset>
+        <fieldset>
+          <legend class="nf-legend">{{ text_your_password }}</legend>
+          <div class="nf-field form-group required">
+            <label class="nf-label" for="input-password">{{ entry_password }}</label>
+            
+              <input type="password" name="password" value="{{ password }}" placeholder="{{ entry_password }}" id="input-password" class="nf-input" />
+              {% if error_password %}
+              <div class="text-danger">{{ error_password }}</div>
+              {% endif %} 
+          </div>
+          <div class="nf-field form-group required">
+            <label class="nf-label" for="input-confirm">{{ entry_confirm }}</label>
+            
+              <input type="password" name="confirm" value="{{ confirm }}" placeholder="{{ entry_confirm }}" id="input-confirm" class="nf-input" />
+              {% if error_confirm %}
+              <div class="text-danger">{{ error_confirm }}</div>
+              {% endif %} 
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="nf-legend">{{ text_newsletter }}</legend>
+          <div class="nf-field form-group">
+            <label class="nf-label">{{ entry_newsletter }}</label>
+             {% if newsletter %}
+              <label class="radio-inline">
+                <input type="radio" name="newsletter" value="1" checked="checked" />
+                {{ text_yes }}</label>
+              <label class="radio-inline">
+                <input type="radio" name="newsletter" value="0" />
+                {{ text_no }}</label>
+              {% else %}
+              <label class="radio-inline">
+                <input type="radio" name="newsletter" value="1" />
+                {{ text_yes }}</label>
+              <label class="radio-inline">
+                <input type="radio" name="newsletter" value="0" checked="checked" />
+                {{ text_no }}</label>
+              {% endif %} 
+          </div>
+        </fieldset>
+        {{ captcha }}
+        {% if text_agree %}
+        
+          <div class="">{{ text_agree }}
+            {% if agree %}
+            <input type="checkbox" name="agree" value="1" checked="checked" />
+            {% else %}
+            <input type="checkbox" name="agree" value="1" />
+            {% endif %}
+            &nbsp;
+            <input type="submit" value="{{ button_continue }}" class="nf-btn nf-btn-accent btn" />
+          </div>
+        
+        {% else %}
+        
+          <div class="">
+            <input type="submit" value="{{ button_continue }}" class="nf-btn nf-btn-accent btn" />
+          </div>
+        
+        {% endif %}
+      </form>
+      {{ content_bottom }}
+    </div>
+  </div>
+</main>
+<script type="text/javascript"><!--
+// Sort the custom fields
+$('#account .form-group[data-sort]').detach().each(function() {
+	if ($(this).attr('data-sort') >= 0 && $(this).attr('data-sort') <= $('#account .form-group').length) {
+		$('#account .form-group').eq($(this).attr('data-sort')).before(this);
+	}
+
+	if ($(this).attr('data-sort') > $('#account .form-group').length) {
+		$('#account .form-group:last').after(this);
+	}
+
+	if ($(this).attr('data-sort') == $('#account .form-group').length) {
+		$('#account .form-group:last').after(this);
+	}
+
+	if ($(this).attr('data-sort') < -$('#account .form-group').length) {
+		$('#account .form-group:first').before(this);
+	}
+});
+
+$('input[name=\'customer_group_id\']').on('change', function() {
+	$.ajax({
+		url: 'index.php?route=account/register/customfield&customer_group_id=' + this.value,
+		dataType: 'json',
+		success: function(json) {
+			$('.custom-field').hide();
+			$('.custom-field').removeClass('required');
+
+			for (i = 0; i < json.length; i++) {
+				custom_field = json[i];
+
+				$('#custom-field' + custom_field['custom_field_id']).show();
+
+				if (custom_field['required']) {
+					$('#custom-field' + custom_field['custom_field_id']).addClass('required');
+				}
+			}
+		},
+		error: function(xhr, ajaxOptions, thrownError) {
+			alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+		}
+	});
+});
+
+$('input[name=\'customer_group_id\']:checked').trigger('change');
+//--></script> 
+<script type="text/javascript"><!--
+$('button[id^=\'button-custom-field\']').on('click', function() {
+	var element = this;
+
+	$('#form-upload').remove();
+
+	$('body').prepend('<form enctype="multipart/form-data" id="form-upload" style="display: none;"><input type="file" name="file" /></form>');
+
+	$('#form-upload input[name=\'file\']').trigger('click');
+
+	if (typeof timer != 'undefined') {
+    	clearInterval(timer);
+	}
+
+	timer = setInterval(function() {
+		if ($('#form-upload input[name=\'file\']').val() != '') {
+			clearInterval(timer);
+
+			$.ajax({
+				url: 'index.php?route=tool/upload',
+				type: 'post',
+				dataType: 'json',
+				data: new FormData($('#form-upload')[0]),
+				cache: false,
+				contentType: false,
+				processData: false,
+				beforeSend: function() {
+					$(element).button('loading');
+				},
+				complete: function() {
+					$(element).button('reset');
+				},
+				success: function(json) {
+					$(element).parent().find('.text-danger').remove();
+
+					if (json['error']) {
+						$(node).parent().find('input').after('<div class="text-danger">' + json['error'] + '</div>');
+					}
+
+					if (json['success']) {
+						alert(json['success']);
+
+						$(element).parent().find('input').val(json['code']);
+					}
+				},
+				error: function(xhr, ajaxOptions, thrownError) {
+					alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+				}
+			});
+		}
+	}, 500);
+});
+//--></script> 
+<script type="text/javascript"><!--
+$('.date').datetimepicker({
+	language: '{{ datepicker }}',
+	pickTime: false
+});
+
+$('.time').datetimepicker({
+	language: '{{ datepicker }}',
+	pickDate: false
+});
+
+$('.datetime').datetimepicker({
+	language: '{{ datepicker }}',
+	pickDate: true,
+	pickTime: true
+});
+//--></script> 
+{{ footer }} 

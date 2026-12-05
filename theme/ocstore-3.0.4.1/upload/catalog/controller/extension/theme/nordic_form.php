@@ -1,0 +1,154 @@
+<?php
+class ControllerExtensionThemeNordicForm extends Controller {
+	public function event(&$route, &$data, &$output = null) {
+		if ($this->config->get('config_theme') !== 'nordic_form') {
+			return;
+		}
+
+		$this->load->language('extension/theme/nordic_form');
+
+		if (!isset($data['nf'])) {
+			$data['nf'] = $this->pack();
+		}
+
+		// Inject published Architects JSON (server authority — not localStorage)
+		if (!isset($data['nf_config'])) {
+			$data['nf_config'] = $this->publishedConfig();
+		}
+
+		// OC Twig ArrayLoader cannot {% include %} sibling templates — pre-render cards.
+		$this->hydrateProductCards($route, $data);
+
+		if ($route === 'common/footer' && !empty($data['nf']['viewed'])) {
+			$data['nf_viewed'] = $this->load->controller('extension/module/nordic_viewed');
+		}
+	}
+
+	protected function hydrateProductCards($route, &$data) {
+		$listing_routes = array(
+			'product/category',
+			'product/search',
+			'product/special',
+			'product/manufacturer_info',
+			'extension/module/featured',
+			'extension/module/latest',
+			'extension/module/special',
+			'extension/module/bestseller',
+			'extension/module/nordic_viewed',
+			'product/product', // related
+			'account/wishlist'
+		);
+
+		if (!in_array($route, $listing_routes, true)) {
+			return;
+		}
+
+		if (empty($data['products']) || !is_array($data['products'])) {
+			return;
+		}
+
+		$this->load->language('product/product');
+		$button_cart = $this->language->get('button_cart');
+		$button_wishlist = $this->language->get('button_wishlist');
+		$button_compare = $this->language->get('button_compare');
+		$text_tax = $this->language->get('text_tax');
+
+		foreach ($data['products'] as &$product) {
+			if (!is_array($product) || empty($product['product_id'])) {
+				continue;
+			}
+			$card_data = $product;
+			$card_data['button_cart'] = $button_cart;
+			$card_data['button_wishlist'] = $button_wishlist;
+			$card_data['button_compare'] = $button_compare;
+			$card_data['text_tax'] = $text_tax;
+			$card_data['nf'] = isset($data['nf']) ? $data['nf'] : $this->pack();
+			$product['nf_card'] = $this->load->view('product/nf_card', $card_data);
+		}
+		unset($product);
+	}
+
+	public function publishedConfig() {
+		$raw = $this->config->get('theme_nordic_form_config');
+		if (!$raw) {
+			return array('schemaVersion' => 1, 'status' => 'published');
+		}
+		if (is_array($raw)) {
+			return $raw;
+		}
+		$decoded = json_decode($raw, true);
+		return is_array($decoded) ? $decoded : array('schemaVersion' => 1, 'status' => 'published');
+	}
+
+	public function pack() {
+		$g = function ($key, $default = '') {
+			$value = $this->config->get('theme_nordic_form_' . $key);
+			return ($value === null || $value === '') ? $default : $value;
+		};
+
+		$jquery = 'catalog/view/javascript/jquery/jquery-3.7.0.min.js';
+		foreach (array('jquery-3.7.1.min.js', 'jquery-3.7.0.min.js', 'jquery-3.5.1.min.js', 'jquery-2.1.1.min.js') as $file) {
+			if (is_file(DIR_APPLICATION . 'view/javascript/jquery/' . $file)) {
+				$jquery = 'catalog/view/javascript/jquery/' . $file;
+				break;
+			}
+		}
+
+		$config_doc = $this->publishedConfig();
+		$header = isset($config_doc['header']) && is_array($config_doc['header']) ? $config_doc['header'] : array();
+		$global = isset($config_doc['global']) && is_array($config_doc['global']) ? $config_doc['global'] : array();
+
+		return array(
+			'jquery'        => $jquery,
+			'accent'        => $g('accent', '#111111'),
+			'radius'        => $g('radius', '14'),
+			'menu_gap'      => $g('menu_gap', '16'),
+			'shell'         => isset($header['shell']) ? $header['shell'] : $g('shell', 'full'),
+			'scheme'        => isset($header['scheme']) ? $header['scheme'] : $g('scheme', 'classic'),
+			'nav_bar'       => $g('nav_bar', 'bottom'),
+			'cart_style'    => isset($header['cartStyle']) ? $header['cartStyle'] : $g('cart_style', 'dropdown'),
+			'top_style'     => $g('top_style', 'light'),
+			'search_style'  => $g('search_style', 'pill'),
+			'mega'          => $g('mega', '06'),
+			'brand'         => isset($global['brandName']) ? $global['brandName'] : $g('brand', 'NORDIC FORM'),
+			'tagline'       => $g('tagline', 'Architectural furniture'),
+			'phone'         => $g('phone', $this->config->get('config_telephone')),
+			'hours'         => $g('hours', 'Daily 10:00–21:00'),
+			'promo'         => $g('promo', 'Free delivery from 50 000'),
+			'city'          => $g('city', 'Warsaw'),
+			'sticky'        => (int)$g('sticky', 1),
+			'tabbar'        => (int)$g('tabbar', 1),
+			'cookie'        => (int)$g('cookie', 1),
+			'show_tagline'  => (int)$g('show_tagline', 0),
+			'show_catalog'  => (int)$g('show_catalog', 1),
+			'show_search'   => (int)$g('show_search', 1),
+			'show_account'  => (int)$g('show_account', 1),
+			'show_compare'  => (int)$g('show_compare', 0),
+			'show_wishlist' => (int)$g('show_wishlist', 1),
+			'show_cart_sum' => (int)$g('show_cart_sum', 1),
+			'show_sale'     => (int)$g('show_sale', 1),
+			'top_city'      => (int)$g('top_city', 1),
+			'top_links'     => (int)$g('top_links', 1),
+			'top_promo'     => (int)$g('top_promo', 0),
+			'top_phone'     => (int)$g('top_phone', 1),
+			'top_hours'     => (int)$g('top_hours', 1),
+			'top_locale'    => (int)$g('top_locale', 1),
+			'oneclick'      => (int)$g('oneclick', 1),
+			'quickview'     => (int)$g('quickview', 1),
+			'livesearch'    => (int)$g('livesearch', 1),
+			'viewed'        => (int)$g('viewed', 1),
+			'callback'      => (int)$g('callback', 1),
+			'stickers'      => (int)$g('stickers', 1),
+			'installment'   => (int)$g('installment', 1),
+			'urgency'       => (int)$g('urgency', 1),
+			'freeship'      => (int)$g('freeship', 1),
+			'newsletter'    => (int)$g('newsletter', 1),
+			'custom_css'    => $g('custom_css', ''),
+			'delivery'      => $this->url->link('information/information', 'information_id=' . (int)$this->config->get('config_account_id')),
+			'home'          => $this->url->link('common/home'),
+			'contact_url'   => $this->url->link('information/contact'),
+			'special'       => $this->url->link('product/special'),
+			'compare_href'  => $this->url->link('product/compare'),
+		);
+	}
+}

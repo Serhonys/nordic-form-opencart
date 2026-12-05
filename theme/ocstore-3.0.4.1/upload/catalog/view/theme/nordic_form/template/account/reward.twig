@@ -1,0 +1,21 @@
+{{ header }}
+<main id="account-reward" class="nf-aero">
+  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
+  <header class="nf-index-head"><p class="nf-aero-kicker">NORDIC FORM</p><h1>{{ heading_title }}</h1><p class="nf-aero-lead">{{ text_total }} <b>{{ total }}</b></p></header>
+  <div id="content">{{ content_top }}
+    <div class="nf-lines">
+      {% if rewards %}
+      {% for reward in rewards %}
+      <article class="nf-line">
+        <div class="nf-order-no"><span class="nf-aero-kicker">{{ column_points }}</span><b>{{ reward.points }}</b></div>
+        <div><p class="nf-line-name">{% if reward.order_id %}<a href="{{ reward.href }}">{{ reward.description }}</a>{% else %}{{ reward.description }}{% endif %}</p><p class="nf-quiet">{{ reward.date_added }}</p></div>
+      </article>
+      {% endfor %}
+      {% else %}<div class="nf-aero-card"><p>{{ text_empty }}</p></div>{% endif %}
+    </div>
+    <div class="nf-index-pager">{{ pagination }}<span>{{ results }}</span></div>
+    <p><a class="nf-aero-pill" href="{{ continue }}">{{ button_continue }}</a></p>
+    {{ content_bottom }}{{ column_left }}{{ column_right }}
+  </div>
+</main>
+{{ footer }}
