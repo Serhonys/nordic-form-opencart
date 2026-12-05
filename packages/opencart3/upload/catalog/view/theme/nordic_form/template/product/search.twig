@@ -46,7 +46,28 @@
     </select>
   </div>
 </div>
-      <div id="nf-product-grid" class="nf-grid">{% for product in products %}{% include 'product/nf_card.twig' with { product: product, button_cart: button_cart, button_wishlist: button_wishlist, button_compare: button_compare } %}{% endfor %}</div>
+      <div id="nf-product-grid" class="nf-grid">{% for product in products %}<article class="nf-card">
+  <a class="nf-card-media" href="{{ product.href }}">
+    {% if product.special and nf.stickers|default(1) %}<span class="nf-badge">%</span>{% endif %}
+    {% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" />{% endif %}
+  </a>
+  <div class="nf-card-body">
+    <a class="nf-card-title" href="{{ product.href }}">{{ product.name }}</a>
+    {% if product.description %}<p class="nf-card-desc">{{ product.description }}</p>{% endif %}
+    {% if product.price %}
+    <div>
+      {% if product.special %}<span class="nf-price">{{ product.special }}</span><span class="nf-price-old">{{ product.price }}</span>
+      {% else %}<span class="nf-price">{{ product.price }}</span>{% endif %}
+    </div>
+    {% endif %}
+    <div class="nf-card-actions">
+      <button type="button" class="nf-btn nf-btn-accent" onclick="cart.add('{{ product.product_id }}', '{{ product.minimum|default(1) }}');">{{ button_cart }}</button>
+      <button type="button" class="nf-btn" title="{{ button_wishlist }}" onclick="wishlist.add('{{ product.product_id }}');">♡</button>
+      <button type="button" class="nf-btn" title="{{ button_compare }}" onclick="compare.add('{{ product.product_id }}');">⇄</button>
+      {% if nf.quickview|default(0) %}<button type="button" class="nf-btn" data-nf-quick="{{ product.product_id }}">Смотреть</button>{% endif %}
+    </div>
+  </div>
+</article>{% endfor %}</div>
 <div class="nf-toolbar"><div>{{ pagination }}</div><div class="nf-mono" style="color:#737373">{{ results }}</div></div>
       {% else %}<p>{{ text_empty }}</p>{% endif %}
       {{ content_bottom }}

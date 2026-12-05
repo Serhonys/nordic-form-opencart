@@ -141,6 +141,7 @@ assert(read("checkout/shipping_method.twig").includes('id="button-shipping-metho
 assert(read("checkout/confirm.twig").includes("payment"), "confirm");
 assert(read("account/register.twig").includes('name="firstname"') && read("account/register.twig").includes("{{ footer }}"), "account register");
 assert(checkout.includes("nf-crumbs") && checkout.includes('id="accordion"'), "checkout frame");
+assert(!walk(theme).some((f) => fs.readFileSync(f, "utf8").includes("{% include 'product/nf_card.twig'")), "no twig include of nf_card");
 
 const oc4tpl = path.join(oc4, "catalog/view/template");
 const routeBlock = startup.split("$override = array(")[1].split(");")[0];

@@ -78,7 +78,8 @@ class ControllerExtensionThemeNordicForm extends Controller {
 					$this->request->post[$full] = '0';
 				}
 			}
-			$this->model_setting_setting->editSetting('theme_nordic_form', $this->request->post, $this->request->get['store_id']);
+			$store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+			$this->model_setting_setting->editSetting('theme_nordic_form', $this->request->post, $store_id);
 			$this->session->data['success'] = $this->language->get('text_success');
 			$this->response->redirect($this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=theme', true));
 		}
@@ -88,20 +89,22 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			$data['error_' . $err] = isset($this->error[$err]) ? $this->error[$err] : '';
 		}
 
+		$store_id = isset($this->request->get['store_id']) ? (int)$this->request->get['store_id'] : 0;
+
 		$data['breadcrumbs'] = array();
 		$data['breadcrumbs'][] = array('text' => $this->language->get('text_home'), 'href' => $this->url->link('common/dashboard', 'user_token=' . $this->session->data['user_token'], true));
 		$data['breadcrumbs'][] = array('text' => $this->language->get('text_extension'), 'href' => $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=theme', true));
-		$data['breadcrumbs'][] = array('text' => $this->language->get('heading_title'), 'href' => $this->url->link('extension/theme/nordic_form', 'user_token=' . $this->session->data['user_token'] . '&store_id=' . $this->request->get['store_id'], true));
+		$data['breadcrumbs'][] = array('text' => $this->language->get('heading_title'), 'href' => $this->url->link('extension/theme/nordic_form', 'user_token=' . $this->session->data['user_token'] . '&store_id=' . $store_id, true));
 
-		$data['action'] = $this->url->link('extension/theme/nordic_form', 'user_token=' . $this->session->data['user_token'] . '&store_id=' . $this->request->get['store_id'], true);
+		$data['action'] = $this->url->link('extension/theme/nordic_form', 'user_token=' . $this->session->data['user_token'] . '&store_id=' . $store_id, true);
 		$data['cancel'] = $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=theme', true);
 		$data['oneclick_admin'] = $this->url->link('extension/module/nordic_oneclick', 'user_token=' . $this->session->data['user_token'], true);
 		$data['callback_admin'] = $this->url->link('extension/module/nordic_callback', 'user_token=' . $this->session->data['user_token'], true);
 		$data['store_url'] = HTTP_CATALOG;
 
 		$setting_info = array();
-		if (isset($this->request->get['store_id']) && ($this->request->server['REQUEST_METHOD'] != 'POST')) {
-			$setting_info = $this->model_setting_setting->getSetting('theme_nordic_form', $this->request->get['store_id']);
+		if ($this->request->server['REQUEST_METHOD'] != 'POST') {
+			$setting_info = $this->model_setting_setting->getSetting('theme_nordic_form', $store_id);
 		}
 
 		$data['directories'] = array();

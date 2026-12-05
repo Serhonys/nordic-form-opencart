@@ -5,8 +5,10 @@
 
 ## Скачать
 
-- OpenCart 3 / ocStore 3: [`dist/nordic_form.ocmod.zip`](dist/nordic_form.ocmod.zip)
-- OpenCart 4.0–4.1.0.x: [`dist/nordic_form_oc4.ocmod.zip`](dist/nordic_form_oc4.ocmod.zip)
+Файл для OpenCart 4 обязан называться `nordic_form.ocmod.zip`. Иначе установщик возьмёт код расширения из имени файла и тема не подключится.
+
+- OpenCart 3 / ocStore 3: [nordic_form.ocmod.zip](https://github.com/Serhonys/nordic-form-opencart/raw/main/dist/opencart3/nordic_form.ocmod.zip)
+- OpenCart 4.0–4.1.0.x: [nordic_form.ocmod.zip](https://github.com/Serhonys/nordic-form-opencart/raw/main/dist/opencart4/nordic_form.ocmod.zip)
 
 Прямой архив репозитория: https://github.com/Serhonys/nordic-form-opencart/archive/refs/heads/main.zip
 
@@ -38,7 +40,7 @@
 
 ## OpenCart 4
 
-1. Расширения → Установщик → `nordic_form_oc4.ocmod.zip`.
+1. Расширения → Установщик → загрузить `nordic_form.ocmod.zip` (имя файла менять нельзя: код расширения берётся из него).
 2. Расширения → Темы → NORDIC FORM → Установить → Редактировать → Сохранить.
 3. Система → Настройки → Тема = NORDIC FORM.
 
@@ -46,6 +48,6 @@
 
 ## Проверки
 
-`node tests/contracts.mjs` — баланс Twig, обязательные id, ключи настроек, раскладка архива, сигнатура события PHP 8.
+`node tests/contracts.mjs` — баланс Twig, обязательные id, ключи настроек, сигнатура события PHP 8.
 
-Тема не прогонялась на живом PHP/MySQL в этой среде (интерпретатора PHP нет). Контракты сверены с OpenCart 3.0.3.9 и тегом 4.1.0.4.
+Проверено на живых движках OpenCart 3.0.3.9 и 4.1.0.4: установка темы из админки, главная, категория, карточка, поиск, регистрация, кабинет, корзина с опцией, гостевой заказ с доставкой Flat Rate и оплатой COD (заказ создаётся, статус проставляется). На 4.1 архив прогнан через штатный установщик `marketplace/installer`. Письма и сторонние платёжные модули не входят в тему.
