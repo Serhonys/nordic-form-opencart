@@ -16,7 +16,8 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			'text_quickview','text_cart_drawer','text_checkout_go','text_wishlist_short',
 			'text_add_interior','text_kit','text_all_photos','text_studio','text_detail',
 			'text_interior','text_zoom_note','text_tab_ship','text_ship_body','text_hero_fallback',
-			'text_hero_lede','text_mobile_nav'
+			'text_hero_lede','text_mobile_nav','text_archive','text_tab_desc','text_tab_spec',
+			'text_tab_plan','text_tab_rev','text_spec_empty','text_viewed','text_view'
 		) as $key) {
 			if (!isset($data[$key])) {
 				$data[$key] = $this->language->get($key);

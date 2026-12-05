@@ -22,6 +22,9 @@
     if (!mega) return;
     var open = typeof force === 'boolean' ? force : !mega.classList.contains('is-open');
     mega.classList.toggle('is-open', open);
+    // Match Stage 6 prototype: closed mega uses [hidden]; CSS also keys off :not([hidden]).
+    if (open) mega.removeAttribute('hidden');
+    else mega.setAttribute('hidden', '');
   }
   qsa('[data-nf-catalog]').forEach(function (b) {
     b.addEventListener('click', function () { toggleMega(); });

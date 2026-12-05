@@ -1,0 +1,109 @@
+{
+  "html": [
+    {
+      "name": "html-home-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/home.html"
+    },
+    {
+      "name": "html-category-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/category.html"
+    },
+    {
+      "name": "html-pdp-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/product.html?id=aero-04"
+    },
+    {
+      "name": "html-cart-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/cart.html"
+    },
+    {
+      "name": "html-checkout-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/checkout.html"
+    },
+    {
+      "name": "html-home-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/home.html"
+    },
+    {
+      "name": "html-category-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/category.html"
+    },
+    {
+      "name": "html-pdp-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/product.html?id=aero-04"
+    },
+    {
+      "name": "html-cart-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/cart.html"
+    },
+    {
+      "name": "html-checkout-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8765/prototype/pages/checkout.html"
+    }
+  ],
+  "twig": [
+    {
+      "name": "twig-home-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/"
+    },
+    {
+      "name": "twig-category-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/index.php?route=product/category&path=20"
+    },
+    {
+      "name": "twig-pdp-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/index.php?route=product/product&product_id=42"
+    },
+    {
+      "name": "twig-cart-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/index.php?route=checkout/cart"
+    },
+    {
+      "name": "twig-checkout-1440",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/index.php?route=checkout/checkout"
+    },
+    {
+      "name": "twig-home-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/"
+    },
+    {
+      "name": "twig-category-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/index.php?route=product/category&path=20"
+    },
+    {
+      "name": "twig-pdp-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/index.php?route=product/product&product_id=42"
+    },
+    {
+      "name": "twig-cart-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/index.php?route=checkout/cart"
+    },
+    {
+      "name": "twig-checkout-390",
+      "ok": true,
+      "url": "http://127.0.0.1:8080/index.php?route=checkout/checkout"
+    }
+  ],
+  "fixture": [],
+  "mode": "live-ocstore",
+  "notes": "Recreated ocStore 3.0.4.1 locally; post-fix recapture (mega hidden + wordmark)."
+}

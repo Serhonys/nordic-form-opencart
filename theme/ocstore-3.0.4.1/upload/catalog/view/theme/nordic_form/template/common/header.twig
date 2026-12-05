@@ -46,8 +46,10 @@
     <div class="nf-header-in">
       <button type="button" class="nf-burger" data-nf-mob aria-label="{{ text_menu }}">☰</button>
       <div class="nf-logo">
-        {% if logo and 'opencart-logo' not in logo %}
-        <a href="{{ home }}"><img src="{{ logo }}" alt="{{ name }}" style="max-height:36px" /></a>
+        {% set logo_src = logo|default('') %}
+        {% set use_default_logo = (not logo_src) or ('opencart-logo' in logo_src) or (logo_src ends with '/logo.png') or ('catalog/view/theme/default/' in logo_src) %}
+        {% if logo_src and not use_default_logo %}
+        <a href="{{ home }}"><img src="{{ logo_src }}" alt="{{ name }}" style="max-height:36px" /></a>
         {% else %}
         <a class="nf-wordmark" href="{{ home }}">{{ nf.brand|default('NORDIC FORM') }}</a>
         {% endif %}

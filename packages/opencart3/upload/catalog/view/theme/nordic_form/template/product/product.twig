@@ -58,10 +58,10 @@
 
       <section class="nf-aero-tabs">
         <div class="nf-aero-tabbar">
-          <button type="button" class="is-on" data-nf-tab="desc">Описание и концепция</button>
-          <button type="button" data-nf-tab="spec">Характеристики</button>
-          <button type="button" data-nf-tab="plan">Чертеж 1:1</button>
-          {% if review_status %}<button type="button" data-nf-tab="rev">Отзывы</button>{% endif %}
+          <button type="button" class="is-on" data-nf-tab="desc">{{ text_tab_desc|default('Description & concept') }}</button>
+          <button type="button" data-nf-tab="spec">{{ text_tab_spec|default('Specifications') }}</button>
+          <button type="button" data-nf-tab="plan">{{ text_tab_plan|default('Blueprint 1:1') }}</button>
+          {% if review_status %}<button type="button" data-nf-tab="rev">{{ text_tab_rev|default('Reviews') }}</button>{% endif %}
           <button type="button" data-nf-tab="ship">{{ text_tab_ship }}</button>
         </div>
         <div class="nf-aero-pane" data-nf-pane="desc">
@@ -79,7 +79,7 @@
             <div><dt>{{ attribute.name }}</dt><dd>{{ attribute.text }}</dd></div>
             {% endfor %}{% endfor %}
           </dl>
-          {% else %}<p class="nf-aero-lead">Характеристики появятся, когда они заполнены в карточке товара.</p>{% endif %}
+          {% else %}<p class="nf-aero-lead">{{ text_spec_empty|default('Specifications appear when they are filled in on the product.') }}</p>{% endif %}
         </div>
         <div class="nf-aero-pane" data-nf-pane="plan" hidden>
           <div class="nf-aero-planhead"><b>Техническая проекция</b><span>см</span></div>
