@@ -60,15 +60,9 @@ Storefront + admin theme are usable on a real ocStore 3.0.4.1 install. Checkout 
 | 1.0.0 visual gate | **FAIL** (TR-05/07 remain) |
 | Mega closed by default | PASS (TR-01) |
 | NORDIC FORM wordmark (no default ocStore logo) | PASS (TR-02) |
-<<<<<<< HEAD
 | Home modular sections (banners/cats/Featured·New·Specials/USP) | **PASS** structure (TR-03 on PR #8) |
 | Category NF filters/chips/toolbar | **PASS** structure (TR-04 on PR #8) |
 | Cart empty-state + coupon/shipping/gift blocks | **PASS** structure (TR-06 on PR #8) |
-=======
-| Home modular sections (banners/cats/Featured·New·Specials/USP) | **PASS** structure (TR-03) |
-| Category NF filters/chips/toolbar | **PASS** structure (TR-04) |
-| Cart empty-state + coupon/shipping/gift blocks | **PASS** structure (TR-06) |
->>>>>>> f71c0d8 (Close TR-03/04/06 home, category, and cart Stage 6 composition.)
 | PDP AERO shell structure | PASS structure; option chrome polish open (TR-07) |
 | Checkout step cards + guest radios (TR-05) | **Improved** on #7 — full Stage 6 screenshot gate still open |
 
@@ -78,11 +72,7 @@ See `docs/LANGUAGE_QA.md` (store + repo). Theme/admin chrome key parity en/uk/ru
 
 ## Blocks 1.0.0
 
-<<<<<<< HEAD
 1. Stage 6 visual regression remaining: TR-05 checkout gate + TR-07 PDP option chrome — see `VISUAL_REGRESSION_TWIG.md` (TR-03/04/06 closed on PR #8)  
-=======
-1. Stage 6 visual regression remaining: TR-05 checkout deep redesign + TR-07 PDP option chrome — see `VISUAL_REGRESSION_TWIG.md`  
->>>>>>> f71c0d8 (Close TR-03/04/06 home, category, and cart Stage 6 composition.)
 2. Architects full Stage 5 control-surface parity (remaining pill/toggle chrome + non-JSON structured socials/columns)  
 3. Marketplace Installer UI upload E2E (browser admin)  
 4. Full pl (and optionally ru) **core** language packs for commercial locale switch  
@@ -90,8 +80,4 @@ See `docs/LANGUAGE_QA.md` (store + repo). Theme/admin chrome key parity en/uk/ru
 
 ## Coordination note
 
-<<<<<<< HEAD
 PR #8 closes TR-01–04 and TR-06 (mega/wordmark/home/category/cart) without rewriting `.nf-checkout`. PR #7 checkout TR-05 stays under `.nf-checkout`. Architects stay admin-scoped. Still PRE-RELEASE — not 1.0.0.
-=======
-PR #8 closes TR-01–04 and TR-06 (mega/wordmark/home/category/cart) without rewriting `.nf-checkout`. Architects stay admin-scoped. Checkout TR-05 remains on sibling #7.
->>>>>>> f71c0d8 (Close TR-03/04/06 home, category, and cart Stage 6 composition.)
