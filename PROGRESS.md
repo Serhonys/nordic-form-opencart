@@ -35,7 +35,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 - Stage 1: https://github.com/Serhonys/nordic-form-opencart/pull/1
 - Stage 3: https://github.com/Serhonys/nordic-form-opencart/pull/2 (`cursor/design-system-stage3-5f07`)
-- Stage 4: PR from `cursor/html-store-stage4-5f07` (stacked on design-system when possible)
+- Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3 (`cursor/html-store-stage4-5f07`, stacked on #2)
 
 ### Next
 
