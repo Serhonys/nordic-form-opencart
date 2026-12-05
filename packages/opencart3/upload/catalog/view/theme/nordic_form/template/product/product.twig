@@ -115,7 +115,7 @@
           <div class="nf-aero-opt form-group{% if option.required %} required{% endif %}">
             <div class="nf-aero-opt-h"><b>{{ loop.index }}. {{ option.name }}</b></div>
             {% if option.type == 'select' or option.type == 'radio' %}
-{% set swatches = {'Red':'#b91c1c','Blue':'#1d4ed8','Green':'#15803d','Black':'#111111','White':'#f5f5f4','Красный':'#b91c1c','Синий':'#1d4ed8','Зелёный':'#15803d','Черный':'#111111','Белый':'#f5f5f4'} %}
+{% set swatches = {'Red':'#b91c1c','Blue':'#1d4ed8','Green':'#15803d','Black':'#111111','White':'#f5f5f4','Буклее Айвори':'#F3EFEA','Буклее Графит':'#3A3A3C','Терракота':'#B85D43','Буклее Шалфей':'#7D8C7D','Кожа Коньяк':'#8B4513','Кожа Обсидиан':'#18181B','Беленый дуб':'#D8C7B0','Орех американский':'#5C3A21','Черный металл':'#1F1F22','Латунь браш':'#C5A059'} %}
             <div class="nf-aero-choices" id="input-option{{ option.product_option_id }}">
               {% for option_value in option.product_option_value %}
               <label class="nf-aero-choice">
