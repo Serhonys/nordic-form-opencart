@@ -1,39 +1,45 @@
-
-  
+{# Guest / register radios — Stage 6 nf-radio composition; keep name=account for OC AJAX #}
+<div class="nf-checkout-option">
+  <div class="nf-checkout-option__new">
     <h2 class="nf-display">{{ text_new_customer }}</h2>
-    <p>{{ text_checkout }}</p>
-    
-      <label> {% if account == 'register' %}
+    <p class="nf-lede">{{ text_checkout }}</p>
+    <div class="nf-checkout-option__radios">
+      <label class="nf-radio">
+        {% if account == 'register' %}
         <input type="radio" name="account" value="register" checked="checked" />
         {% else %}
         <input type="radio" name="account" value="register" />
         {% endif %}
-        {{ text_register }}</label>
-    
-    {% if checkout_guest %}
-    
-      <label> {% if account == 'guest' %}
+        <span class="nf-radio__dot" aria-hidden="true"></span>
+        <span>{{ text_register }}</span>
+      </label>
+      {% if checkout_guest %}
+      <label class="nf-radio">
+        {% if account == 'guest' %}
         <input type="radio" name="account" value="guest" checked="checked" />
         {% else %}
         <input type="radio" name="account" value="guest" />
         {% endif %}
-        {{ text_guest }}</label>
-    
-    {% endif %}
-    <p>{{ text_register_account }}</p>
-    <input type="button" value="{{ button_continue }}" id="button-account" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn" />
-  
-  
+        <span class="nf-radio__dot" aria-hidden="true"></span>
+        <span>{{ text_guest }}</span>
+      </label>
+      {% endif %}
+    </div>
+    <p class="nf-quiet">{{ text_register_account }}</p>
+    <input type="button" value="{{ button_continue }}" id="button-account" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn--accent btn" />
+  </div>
+  <div class="nf-checkout-option__return">
     <h2 class="nf-display">{{ text_returning_customer }}</h2>
-    <p>{{ text_i_am_returning_customer }}</p>
+    <p class="nf-lede">{{ text_i_am_returning_customer }}</p>
     <div class="nf-field form-group">
       <label class="nf-label" for="input-email">{{ entry_email }}</label>
-      <input type="text" name="email" value="" placeholder="{{ entry_email }}" id="input-email" class="nf-input" />
+      <input type="text" name="email" value="" placeholder="{{ entry_email }}" id="input-email" class="nf-input form-control" />
     </div>
     <div class="nf-field form-group">
       <label class="nf-label" for="input-password">{{ entry_password }}</label>
-      <input type="password" name="password" value="" placeholder="{{ entry_password }}" id="input-password" class="nf-input" />
-      <a href="{{ forgotten }}">{{ text_forgotten }}</a></div>
-    <input type="button" value="{{ button_login }}" id="button-login" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn" />
-  
-
+      <input type="password" name="password" value="" placeholder="{{ entry_password }}" id="input-password" class="nf-input form-control" />
+      <a class="nf-quiet" href="{{ forgotten }}">{{ text_forgotten }}</a>
+    </div>
+    <input type="button" value="{{ button_login }}" id="button-login" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn--accent btn" />
+  </div>
+</div>

@@ -8,7 +8,7 @@
 
 ## Verdict
 
-Storefront + admin theme are usable on a real ocStore 3.0.4.1 install. Checkout uses NORDIC FORM step composition while keeping OC accordion/AJAX contracts. Theme Architects now has a **split-screen studio** (settings panel + real storefront iframe, desktop/tablet/mobile, unsaved indicator) wired to **server** draft/publish with tokenized draft preview (`?nf_preview=`). Installer file-path E2E + uninstall dry-run documented. **1.0.0 still blocked** (see below). Visual Twig↔Stage 6 regression may be owned by a sibling worker — this report does not claim screenshot parity. Admin CSS/JS are scoped under `#nf-architects-studio`; no shared storefront CSS rewrite for this pass.
+Storefront + admin theme are usable on a real ocStore 3.0.4.1 install. Checkout step cards / guest radios pushed closer to Stage 6 HTML while keeping OC accordion/AJAX contracts (`#accordion`, `.panel-body`, `collapse-*`). Theme Architects split-screen studio on server draft/publish. Installer file-path E2E documented. **1.0.0 still blocked.** Checkout CSS scoped under `.nf-checkout` only — avoids PR #8 home/category work.
 
 ## Smoke (storefront)
 
@@ -18,49 +18,44 @@ Storefront + admin theme are usable on a real ocStore 3.0.4.1 install. Checkout 
 | Home / category / PDP / cart | PASS |
 | PDP required options reject bare ATC | PASS |
 | Simple ATC JSON success | PASS |
-| Checkout `#accordion` + `.panel-body` + `nf-checkout-step*` | PASS (with cart items) |
+| Checkout contracts + TR-05 step cards / `nf-radio` | PASS (with cart items) |
 | Currency / language forms | PASS |
 | Blog latest NF | PASS |
 | Account guest → login | PASS (302 expected) |
+
+## Checkout TR-05 (this pass)
+
+| Check | Result |
+|---|---|
+| Numbered step heads (`N · label`) | PASS (strips OC “Step/Крок N:” prefix after AJAX) |
+| Card gap / radius / border vs Bootstrap chrome | PASS under `.nf-checkout` |
+| Guest/register `nf-radio` + shipping/payment radios | PASS |
+| `is-open` sync with Bootstrap collapse | PASS |
+| `#accordion` / `.panel-body` / collapse ids | PASS (unchanged contracts) |
+| Full Stage 6 screenshot gate | **Open** — closer, not claimed PASS |
 
 ## Architects admin (split-screen)
 
 | Check | Result |
 |---|---|
-| Studio shell (settings + preview) | PASS — `#nf-architects-studio` |
-| Viewport toggles desktop/tablet/mobile | PASS (frame shell `data-vp`) |
-| Unsaved vs published badge | PASS (client compare draft↔published baseline) |
-| Draft/publish → `theme_nordic_form_draft` / `_config` | PASS (server AJAX) |
-| Real theme iframe pages (home/category/PDP/cart/checkout/special/account) | PASS (catalog routes + sample IDs) |
-| Draft preview via `nf_preview` token | PASS — draft brand applied only with matching token; published home unchanged |
-| Soft-save draft + iframe reload | Implemented (debounced) |
-| Field map vs SETTINGS_REGISTRY | Expanded; socials/columns still JSON textarea |
-| Full Stage 5 control chrome (pills/toggles parity) | **Incomplete** — closer, not 1:1 prototype UI |
-| Requires `catalog/view/*/before` event `nordic_form` | Confirmed — re-registered on test shop when missing |
+| Studio shell + iframe preview + draft/publish | PASS (server; see prior notes) |
+| Full Stage 5 control chrome | Incomplete |
 
 ## Installer E2E
 
 | Check | Result |
 |---|---|
-| Zip structure (`install.xml` + `upload/`) | PASS |
-| Extract + deploy upload/ (Installer-equivalent) | PASS |
-| `oc_extension_install` + `oc_extension_path` bookkeeping | PASS |
-| Theme event activate + home renders | PASS (event must be present) |
-| Uninstall dry-run (event/extension/paths; **no** table wipe) | PASS (documented) |
-| Admin UI Extensions → Installer multipart upload | **NOT EXERCISED** (needs browser admin session) |
-
-## Language QA
-
-See `docs/LANGUAGE_QA.md` (store + repo). Theme/admin chrome key parity en/uk/ru/pl: PASS (new Architects studio strings added). Full pl-pl core pack: **absent** on test shop (theme file only).
+| File-path E2E + uninstall dry-run | PASS |
+| Marketplace UI upload | **NOT EXERCISED** |
 
 ## Blocks 1.0.0
 
-1. Stage 6 visual regression (Twig vs locked HTML) — sibling may own; not done here  
-2. Architects full Stage 5 control-surface parity (remaining pill/toggle chrome + non-JSON structured socials/columns)  
-3. Marketplace Installer UI upload E2E (browser admin)  
-4. Full pl (and optionally ru) **core** language packs for commercial locale switch  
-5. Payment module visual pass + order/mail module QA  
+1. Stage 6 visual regression remaining (home/category/cart TR-06; checkout gate)  
+2. Architects full Stage 5 control-surface parity  
+3. Marketplace Installer UI upload E2E  
+4. Full pl/ru core language packs  
+5. Payment/order/mail production QA  
 
 ## Coordination note
 
-Avoid large global CSS rewrites while Stage 6 screenshot work runs. Architects changes are admin-scoped (`nordic_architects.css` / `#nf-architects-studio`). Catalog preview banner is injected via `nordic.js` inline styles when `data-nf-preview=1` only. Checkout changes remain scoped under `.nf-checkout`.
+Checkout changes only under `.nf-checkout` (+ checkout Twigs). No home/category CSS. Still PRE-RELEASE.

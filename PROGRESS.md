@@ -17,19 +17,15 @@ Research, design system, HTML store, Stage 5 contracts, Stage 6 visual baseline 
 | Language QA | `docs/LANGUAGE_QA.md` |
 | PR | https://github.com/Serhonys/nordic-form-opencart/pull/7 |
 
-#### Latest — Theme Architects split-screen (~22:15 Europe/Warsaw)
+#### Latest — Checkout TR-05 + Architects (~22:25 Europe/Warsaw)
 
-- Admin studio `#nf-architects-studio`: settings panel + **real storefront iframe** preview.
-- Viewport toggles: desktop / tablet / mobile; page select (home, category, PDP, cart, checkout, specials, account).
-- Unsaved indicator vs published baseline; Δ section count.
-- Server draft/publish (not localStorage); debounced soft-save refreshes iframe.
-- Catalog draft preview via `theme_nordic_form_preview_token` + `?nf_preview=` (published storefront unchanged without token).
-- Admin-scoped CSS/JS only — no shared storefront CSS fight with visual-regression sibling.
-- `nordic_form` catalog event required for pack/preview (re-registered on test shop).
+- **TR-05:** checkout step cards / numbered heads / guest+method `nf-radio` closer to Stage 6 HTML; kept `#accordion` / `.panel-body` / `collapse-*`; CSS scoped under `.nf-checkout` (no PR #8 home/category fight).
+- Admin studio `#nf-architects-studio`: settings + real storefront iframe; desktop/tablet/mobile; unsaved; server draft/publish + `?nf_preview=` token.
+- Admin-scoped Architects CSS/JS; checkout-only storefront CSS for this pass.
 
 #### Still blocks 1.0.0
 
-1. Stage 6 Twig↔HTML screenshot regression (sibling may own)  
+1. Stage 6 visual gate (home/category/cart; checkout closer but not claimed PASS)  
 2. Architects full Stage 5 control-surface parity (remaining)  
 3. Marketplace Installer UI E2E  
 4. Full pl/ru core language packs for locale switch  

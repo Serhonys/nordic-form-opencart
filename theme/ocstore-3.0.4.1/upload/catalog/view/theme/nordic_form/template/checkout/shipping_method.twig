@@ -2,32 +2,33 @@
 <div class="alert alert-warning alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}</div>
 {% endif %}
 {% if shipping_methods %}
-<p>{{ text_shipping_method }}</p>
+<p class="nf-lede">{{ text_shipping_method }}</p>
+<div class="nf-checkout-radios">
 {% for shipping_method in shipping_methods %}
-<p><strong>{{ shipping_method.title }}</strong></p>
+<p class="nf-checkout-radios__group"><strong>{{ shipping_method.title }}</strong></p>
 {% if not shipping_method.error %}
 {% for quote in shipping_method.quote %}
-
-  <label> {% if quote.code == code or not code %}
+  <label class="nf-radio">
+    {% if quote.code == code or not code %}
     {% set code = quote.code %}
     <input type="radio" name="shipping_method" value="{{ quote.code }}" checked="checked" />
     {% else %}
     <input type="radio" name="shipping_method" value="{{ quote.code }}" />
     {% endif %}
-    {{ quote.title }} - {{ quote.text }}</label>
-
+    <span class="nf-radio__dot" aria-hidden="true"></span>
+    <span>{{ quote.title }} — {{ quote.text }}</span>
+  </label>
 {% endfor %}
 {% else %}
 <div class="alert alert-danger alert-dismissible">{{ shipping_method.error }}</div>
 {% endif %}
 {% endfor %}
+</div>
 {% endif %}
 <p><strong>{{ text_comments }}</strong></p>
 <p>
-  <textarea name="comment" rows="8" class="nf-input">{{ comment }}</textarea>
+  <textarea name="comment" rows="4" class="nf-input form-control">{{ comment }}</textarea>
 </p>
-
-  <div class="">
-    <input type="button" value="{{ button_continue }}" id="button-shipping-method" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn-accent btn" />
-  </div>
-
+<div class="nf-checkout-actions">
+  <input type="button" value="{{ button_continue }}" id="button-shipping-method" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn--accent btn" />
+</div>
