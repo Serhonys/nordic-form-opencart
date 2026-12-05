@@ -1,0 +1,16 @@
+{% if categories %}
+<div class="nf-blog-menu">
+  <button type="button" class="nf-btn nf-btn--ghost nf-btn--sm" data-toggle="dropdown">{{ text_blog }} ▾</button>
+  <ul class="dropdown-menu">
+    {% for category in categories %}
+    <li><a href="{{ category.href }}">{{ category.name }}</a></li>
+    {% if category.children %}
+      {% for child in category.children %}
+      <li><a href="{{ child.href }}">— {{ child.name }}</a></li>
+      {% endfor %}
+    {% endif %}
+    {% endfor %}
+    <li><a href="{{ blog }}">{{ text_all }} {{ text_blog }}</a></li>
+  </ul>
+</div>
+{% endif %}

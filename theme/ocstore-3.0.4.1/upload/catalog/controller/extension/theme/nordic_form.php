@@ -7,6 +7,22 @@ class ControllerExtensionThemeNordicForm extends Controller {
 
 		$this->load->language('extension/theme/nordic_form');
 
+		// Ensure theme chrome strings are always present in Twig $data
+		foreach (array(
+			'text_catalog','text_shop','text_call','text_menu','text_home_nav','text_search_ph',
+			'text_delivery','text_showrooms','text_cookie','text_cookie_ok','text_free_ship',
+			'text_free_ship_note','text_oneclick','text_oneclick_name','text_oneclick_phone',
+			'text_oneclick_submit','text_callback','text_callback_comment','text_callback_submit',
+			'text_quickview','text_cart_drawer','text_checkout_go','text_wishlist_short',
+			'text_add_interior','text_kit','text_all_photos','text_studio','text_detail',
+			'text_interior','text_zoom_note','text_tab_ship','text_ship_body','text_hero_fallback',
+			'text_hero_lede','text_mobile_nav'
+		) as $key) {
+			if (!isset($data[$key])) {
+				$data[$key] = $this->language->get($key);
+			}
+		}
+
 		if (!isset($data['nf'])) {
 			$data['nf'] = $this->pack();
 		}

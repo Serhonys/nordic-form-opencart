@@ -3,11 +3,11 @@
   <div class="nf-hero">
     <div class="nf-hero__inner">
       <div class="nf-brand">{{ nf.brand|default(name) }}</div>
-      <h1>{{ heading_title|default(nf.tagline|default('Quiet forms for living rooms')) }}</h1>
-      <p>{{ nf.tagline|default('Architectural furniture studio.') }}</p>
+      <h1>{{ heading_title|default(text_hero_fallback) }}</h1>
+      <p>{{ nf.tagline|default(text_hero_lede) }}</p>
       <div class="nf-row-wrap">
-        <a class="nf-btn nf-btn--accent nf-btn--pill" href="{{ nf.special|default(home) }}" style="background:#fff;color:#111;border-color:#fff">{{ text_shop|default('Shop') }}</a>
-        <a class="nf-btn nf-btn--ghost nf-btn--pill" href="{{ nf.home|default(home) }}" style="border-color:rgba(255,255,255,.5);color:#fff;background:transparent">{{ text_catalog|default('Catalog') }}</a>
+        <a class="nf-btn nf-btn--accent nf-btn--pill" href="{{ nf.special|default(home) }}" style="background:#fff;color:#111;border-color:#fff">{{ text_shop }}</a>
+        <a class="nf-btn nf-btn--ghost nf-btn--pill" href="{{ nf.home|default(home) }}" style="border-color:rgba(255,255,255,.5);color:#fff;background:transparent">{{ text_catalog }}</a>
       </div>
     </div>
   </div>

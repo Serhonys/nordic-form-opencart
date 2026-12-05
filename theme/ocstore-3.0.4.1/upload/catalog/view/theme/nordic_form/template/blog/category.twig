@@ -1,0 +1,42 @@
+{{ header }}
+<main id="blog-category" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-layout {{ column_left or column_right ? 'has-side' : '' }}">
+    {{ column_left }}
+    <div id="content">
+      {{ content_top }}
+      <header class="nf-section__head"><h1>{{ heading_title }}</h1></header>
+      {% if description %}<div class="nf-lede" style="margin-bottom:1.5rem">{{ description }}</div>{% endif %}
+      {% if categories %}
+      <div class="nf-cat-tiles" style="margin-bottom:1.5rem">
+        {% for category in categories %}<a class="nf-cat-tile" href="{{ category.href }}"><span>{{ category.name }}</span></a>{% endfor %}
+      </div>
+      {% endif %}
+      {% if articles %}
+      <div class="nf-product-grid nf-blog-grid">
+        {% for article in articles %}
+        <article class="nf-product nf-blog-card">
+          <div class="nf-product__media">
+            <a href="{{ article.href }}">{% if article.thumb %}<img src="{{ article.thumb }}" alt="{{ article.name }}" loading="lazy" />{% endif %}</a>
+          </div>
+          <div class="nf-product__body">
+            <h3 class="nf-product__name"><a href="{{ article.href }}">{{ article.name }}</a></h3>
+            <p class="nf-product__meta">{{ article.description }}</p>
+            <div class="nf-product__footer">
+              <span class="nf-muted nf-mono" style="font-size:11px">{{ article.date_added }}</span>
+              <a class="nf-btn nf-btn--sm nf-btn--accent" href="{{ article.href }}">{{ button_more }}</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="nf-index-pager">{{ pagination }}</div>
+      {% else %}
+      <div class="nf-empty"><p class="nf-title">{{ text_empty }}</p><a class="nf-btn nf-btn--accent" href="{{ continue }}">{{ button_continue }}</a></div>
+      {% endif %}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</main>
+{{ footer }}

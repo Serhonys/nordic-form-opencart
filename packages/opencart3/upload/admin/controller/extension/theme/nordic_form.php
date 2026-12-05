@@ -106,6 +106,19 @@ class ControllerExtensionThemeNordicForm extends Controller {
 		$data['oneclick_admin'] = $this->url->link('extension/module/nordic_oneclick', 'user_token=' . $this->session->data['user_token'], true);
 		$data['callback_admin'] = $this->url->link('extension/module/nordic_callback', 'user_token=' . $this->session->data['user_token'], true);
 		$data['store_url'] = HTTP_CATALOG;
+		$data['save_draft_url'] = $this->url->link('extension/theme/nordic_form/saveDraft', 'user_token=' . $this->session->data['user_token'] . '&store_id=' . $store_id, true);
+		$data['publish_url'] = $this->url->link('extension/theme/nordic_form/publish', 'user_token=' . $this->session->data['user_token'] . '&store_id=' . $store_id, true);
+		$data['user_token'] = $this->session->data['user_token'];
+		$data['store_id'] = $store_id;
+		$data['text_architects'] = $this->language->get('text_architects');
+		$data['text_architects_help'] = $this->language->get('text_architects_help');
+		$data['text_save_draft'] = $this->language->get('text_save_draft');
+		$data['text_publish'] = $this->language->get('text_publish');
+		$data['text_draft_status'] = $this->language->get('text_draft_status');
+		$data['text_published_status'] = $this->language->get('text_published_status');
+		$data['text_server_authority'] = $this->language->get('text_server_authority');
+		$data['button_save'] = $this->language->get('button_save');
+		$data['button_open_store'] = $this->language->get('button_open_store');
 
 		$setting_info = array();
 		if ($this->request->server['REQUEST_METHOD'] != 'POST') {
@@ -127,6 +140,17 @@ class ControllerExtensionThemeNordicForm extends Controller {
 				$data[$full] = $default;
 			}
 		}
+
+		$draft_raw = isset($setting_info['theme_nordic_form_draft']) ? $setting_info['theme_nordic_form_draft'] : '';
+		$config_raw = isset($setting_info['theme_nordic_form_config']) ? $setting_info['theme_nordic_form_config'] : '';
+		if (!$draft_raw) {
+			$draft_raw = $this->buildConfigDocument($this->flattenForDoc($data), $store_id, 'draft');
+		}
+		if (!$config_raw) {
+			$config_raw = $draft_raw;
+		}
+		$data['nf_draft_json'] = $draft_raw;
+		$data['nf_config_json'] = $config_raw;
 
 		$data['header'] = $this->load->controller('common/header');
 		$data['column_left'] = $this->load->controller('common/column_left');
@@ -183,6 +207,15 @@ class ControllerExtensionThemeNordicForm extends Controller {
 	public function uninstall() {
 		$this->load->model('setting/event');
 		$this->model_setting_event->deleteEventByCode('nordic_form');
+	}
+
+	protected function flattenForDoc($data) {
+		$post = array();
+		foreach ($this->keys() as $key => $default) {
+			$full = 'theme_nordic_form_' . $key;
+			$post[$full] = isset($data[$full]) ? $data[$full] : $default;
+		}
+		return $post;
 	}
 
 	/**

@@ -2,64 +2,50 @@
 
 ## 2026-12-05 (Europe/Warsaw)
 
-### Done — Stage 1–3
+### Done — Stage 1–6
 
-- ocStore 3.0.4.1 research; prototype audits; design system tokens/components/docs.
-- Accent **D6** unified palette.
+Research, design system, HTML store, Stage 5 contracts, Stage 6 visual baseline **LOCKED**.
 
-### Done — Stage 4 HTML store
-
-Independent multi-page store under `prototype/` (no Twig, no server settings persistence).
-
-### Done — Stage 5 contracts (imported)
-
-Theme Architects prototype admin + `contracts/theme-settings-persistence.md` + schema. Server persistence implemented in Stages 7–9.
-
-### Done — Stage 6 visual baseline
-
-Playwright audit 1920→320; critical fixes; **Visual baseline LOCKED**.
-
-### Done — Stages 7–9 (this branch) — ~22:10 Europe/Warsaw
-
-Independent Twig theme package for **ocStore 3.0.4.1 only**, from locked HTML baseline.
+### Done — Stages 7–9 (continued) — ~22:15 Europe/Warsaw
 
 | Deliverable | Path |
 |---|---|
-| Canonical theme package | `theme/ocstore-3.0.4.1/` |
-| Mirror | `packages/opencart3/` |
-| Integration plan | `docs/INTEGRATION_PLAN_STAGES7-9.md` + Project store `docs/` |
-| Architecture / decisions | `ARCHITECTURE.md`, `DECISIONS.md` (D8, D9) |
-| Languages | `en-gb`, `uk-ua`, `ru-ru`, `pl-pl` theme chrome files |
+| Theme package | `theme/ocstore-3.0.4.1/` (+ `packages/opencart3/` mirror) |
+| Installable zip | `dist/nordic_form.ocmod.zip` |
+| Install notes | `theme/ocstore-3.0.4.1/INSTALL.md`, `docs/INSTALL_OCSTORE_3041.md` |
+| Integration plan | `docs/INTEGRATION_PLAN_STAGES7-9.md` |
+| Test report (**PRE-RELEASE**) | `docs/TEST_REPORT.md` + store `docs/TEST_REPORT.md` |
+| PR | https://github.com/Serhonys/nordic-form-opencart/pull/7 |
 
-**Local ocStore install (not in git):** `/home/ubuntu/ocstore-3041` from tag `v3.0.4.1`, MariaDB, `php -S 127.0.0.1:8080`.
+#### This continuation
 
-#### Verified on real engine
+- Checkout accordion: restored `.panel-body` targets (required by OC checkout JS).
+- Blog Twigs: latest / category / article / menu / review.
+- High-traffic routes already on NF Twigs: account, login/register, wishlist, compare, manufacturer, special, information, error, maintenance.
+- Theme Architects admin: draft/publish against `oc_setting` (not localStorage).
+- Languages: expanded en/uk/ru/pl catalog + admin strings; removed sampled hard-coded RU chrome from header/footer/PDP/search/home.
+- Local smoke on ocStore 3.0.4.1: theme active, category, PDP options+ATC, cart, currency/language, blog, DB config.
 
-- Theme active (`config_theme=nordic_form`); event `nordic_form` registered.
-- Home / category / search / PDP (AERO) / cart render NORDIC FORM Twigs (`nf-*`).
-- `POST checkout/cart/add` returns success JSON with server total; cart page shows lines.
-- Currency + language forms present; account links to OC routes.
-- Product cards Stage 6 markup via event pre-render (`product.nf_card`).
-- Admin save writes `theme_nordic_form_config` + `_draft` JSON; AJAX `saveDraft` / `publish` routes added.
+#### Limitations (blocks 1.0.0)
 
-#### Remains
+- No Stage 6 screenshot regression of Twig vs HTML.
+- Architects admin ≠ full Stage 5 prototype control surface.
+- Checkout visual still Bootstrap accordion inside NF shell.
+- pl-pl depends on core language pack for non-theme strings.
+- Zip Installer path not E2E’d; deployed via file sync in test VM.
+- Module/order/mail flows not production-QA’d.
 
-- Full checkout accordion visual parity with prototype.
-- Blog Twigs (still default fallback).
-- Wire every prototype Architect control to admin UI (flat keys + JSON exist; full Architects admin Twig still partial).
-- pl-pl / ru-ru full catalog language packs (theme chrome files present; core UI may still be uk/en).
-- Screenshot regression of Twig vs Stage 6 HTML.
-- Package as `nordic_form.ocmod.zip` for marketplace install path.
+**Release posture: PRE-RELEASE.**
 
 ### Shipped PRs
 
-- Stage 1: https://github.com/Serhonys/nordic-form-opencart/pull/1
-- Stage 3: https://github.com/Serhonys/nordic-form-opencart/pull/2
-- Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3
-- Stage 5: https://github.com/Serhonys/nordic-form-opencart/pull/5
-- Stage 6: https://github.com/Serhonys/nordic-form-opencart/pull/6
-- Stages 7–9: https://github.com/Serhonys/nordic-form-opencart/pull/7 (`cursor/ocstore-theme-stages7-9-38b7` → Stage 6)
+- Stage 1–6: #1, #2, #3, #5, #6
+- Stages 7–9: https://github.com/Serhonys/nordic-form-opencart/pull/7
 
-### Next
+### Next toward 1.0.0
 
-- Checkout + blog Twig coverage; zip packaging; visual parity checklist vs Stage 6 shots.
+1. Screenshot parity vs Stage 6
+2. Finish Architects field map + admin QA with logged-in session
+3. Checkout visual composition pass (keep JS contracts)
+4. Installer E2E + uninstall dry-run
+5. Full pl/ru catalog language pack verification

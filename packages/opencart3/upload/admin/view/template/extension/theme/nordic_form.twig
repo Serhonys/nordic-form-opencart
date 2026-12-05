@@ -207,18 +207,47 @@
                 {% endfor %}
               </div>
             </div>
-            <div style="padding:0 18px 18px"><button class="nf-save" type="submit">Сохранить</button></div>
+            <div style="padding:0 18px 18px"><button class="nf-save" type="submit">{{ button_save }}</button></div>
           </div>
           <aside class="nf-preview">
-            <div class="nf-preview-h">LIVE · ШАПКА</div>
+            <div class="nf-preview-h">LIVE · HEADER</div>
             <div id="nf-admin-preview"></div>
-            <div style="padding:12px 14px"><a href="{{ store_url }}" target="_blank">Открыть витрину</a></div>
+            <div style="padding:12px 14px"><a href="{{ store_url }}" target="_blank">{{ button_open_store }}</a></div>
           </aside>
         </div>
       </form>
+
+      <div class="nf-sheet" style="margin-top:22px" id="nf-architects">
+        <div class="nf-sheet-h"><span class="nf-dot"></span><h2>{{ text_architects }}</h2></div>
+        <div style="padding:18px">
+          <p class="nf-help">{{ text_architects_help }}</p>
+          <p class="nf-help" style="color:#16a34a">{{ text_server_authority }}</p>
+          <div class="nf-tabs" style="margin-bottom:12px">
+            <button type="button" class="is-on" data-nf-arch="global">Global</button>
+            <button type="button" data-nf-arch="header">Header</button>
+            <button type="button" data-nf-arch="product">Product</button>
+            <button type="button" data-nf-arch="catalog">Catalog</button>
+            <button type="button" data-nf-arch="footer">Footer</button>
+            <button type="button" data-nf-arch="checkout">Checkout</button>
+            <button type="button" data-nf-arch="json">JSON</button>
+          </div>
+          <div id="nf-arch-fields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
+          <label class="nf-field" style="margin-top:14px;display:none" id="nf-arch-json-wrap">
+            <span>Document JSON</span>
+            <textarea id="nf-arch-json" rows="18" style="width:100%;font-family:ui-monospace,monospace;font-size:12px;border:1px solid #e5e5e5;border-radius:10px;padding:12px"></textarea>
+          </label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center">
+            <button type="button" class="nf-save" id="nf-arch-draft" style="width:auto;padding:0 18px">{{ text_save_draft }}</button>
+            <button type="button" class="nf-save" id="nf-arch-publish" style="width:auto;padding:0 18px;background:#16a34a">{{ text_publish }}</button>
+            <span id="nf-arch-status" class="nf-help" style="margin:0"></span>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
+<script type="application/json" id="nf-draft-boot">{{ nf_draft_json|raw }}</script>
+<script type="application/json" id="nf-config-boot">{{ nf_config_json|raw }}</script>
 <script>
 (function () {
   document.querySelectorAll('#nf-settings .nf-tabs button').forEach(function (btn) {
@@ -242,15 +271,137 @@
     var accent = val('theme_nordic_form_accent') || '#111';
     var brand = val('theme_nordic_form_brand') || 'NORDIC FORM';
     var capsule = val('theme_nordic_form_shell') === 'capsule';
-    host.innerHTML = (hidden ? '' : '<div style="padding:8px 14px;font-size:11px;display:flex;justify-content:space-between;background:' + (dark ? '#111' : '#fafafa') + ';color:' + (dark ? '#fff' : '#737373') + '"><span>Москва · Доставка</span><span>+7 · RUB</span></div>')
-      + '<div style="margin:' + (capsule ? '8px' : '0') + ';border:' + (capsule ? '1px solid #e5e5e5' : '0') + ';border-radius:' + (capsule ? '14px' : '0') + ';padding:12px;display:flex;gap:8px;align-items:center"><b style="letter-spacing:.14em;font-size:12px">' + brand.replace(/[<>]/g, '') + '</b><span style="background:' + accent + ';color:#fff;border-radius:10px;padding:6px 10px;font-size:11px">Каталог</span><span style="flex:1;border:1px solid #e5e5e5;border-radius:12px;height:32px"></span></div>'
-      + '<div style="padding:8px 14px;border-top:1px solid #eee;font-size:12px;color:#525252">Кресла · Диваны · Столы · Свет</div>';
+    host.innerHTML = (hidden ? '' : '<div style="padding:8px 14px;font-size:11px;display:flex;justify-content:space-between;background:' + (dark ? '#111' : '#fafafa') + ';color:' + (dark ? '#fff' : '#737373') + '"><span>City · Delivery</span><span>Phone · Locale</span></div>')
+      + '<div style="margin:' + (capsule ? '8px' : '0') + ';border:' + (capsule ? '1px solid #e5e5e5' : '0') + ';border-radius:' + (capsule ? '14px' : '0') + ';padding:12px;display:flex;gap:8px;align-items:center"><b style="letter-spacing:.14em;font-size:12px">' + brand.replace(/[<>]/g, '') + '</b><span style="background:' + accent + ';color:#fff;border-radius:10px;padding:6px 10px;font-size:11px">Catalog</span><span style="flex:1;border:1px solid #e5e5e5;border-radius:12px;height:32px"></span></div>'
+      + '<div style="padding:8px 14px;border-top:1px solid #eee;font-size:12px;color:#525252">Nav · Mega · Cart</div>';
   }
   document.querySelectorAll('#form-nordic .nf-live, #form-nordic input, #form-nordic select').forEach(function (el) {
     el.addEventListener('input', draw);
     el.addEventListener('change', draw);
   });
   draw();
+
+  // —— Theme Architects (server draft/publish) ——
+  var draft = {};
+  try { draft = JSON.parse(document.getElementById('nf-draft-boot').textContent || '{}'); } catch (e) { draft = {}; }
+  var section = 'global';
+  var fieldsHost = document.getElementById('nf-arch-fields');
+  var jsonWrap = document.getElementById('nf-arch-json-wrap');
+  var jsonEl = document.getElementById('nf-arch-json');
+  var statusEl = document.getElementById('nf-arch-status');
+  var FIELD_MAP = {
+    global: [
+      ['brandName', 'Brand name', 'text'],
+      ['tagline', 'Tagline', 'text'],
+      ['accent', 'Accent color', 'text'],
+      ['radius', 'UI radius', 'number']
+    ],
+    header: [
+      ['scheme', 'Scheme', 'text'],
+      ['shell', 'Shell', 'text'],
+      ['cartStyle', 'Cart style', 'text'],
+      ['mega', 'Mega variant', 'text'],
+      ['promoText', 'Promo text', 'text'],
+      ['phone', 'Phone', 'text'],
+      ['hours', 'Hours', 'text'],
+      ['city', 'City', 'text']
+    ],
+    product: [
+      ['oneclick', 'One-click', 'bool'],
+      ['quickview', 'Quick view', 'bool']
+    ],
+    catalog: [
+      ['productLimit', 'Product limit', 'number']
+    ],
+    footer: [
+      ['newsletter', 'Newsletter', 'bool']
+    ],
+    checkout: []
+  };
+
+  function ensureSection(id) {
+    if (!draft[id] || typeof draft[id] !== 'object') draft[id] = {};
+  }
+  function renderArch() {
+    ensureSection(section);
+    if (section === 'json') {
+      fieldsHost.style.display = 'none';
+      jsonWrap.style.display = 'block';
+      jsonEl.value = JSON.stringify(draft, null, 2);
+      return;
+    }
+    jsonWrap.style.display = 'none';
+    fieldsHost.style.display = 'grid';
+    fieldsHost.innerHTML = '';
+    (FIELD_MAP[section] || []).forEach(function (row) {
+      var key = row[0], label = row[1], type = row[2];
+      var wrap = document.createElement('label');
+      wrap.className = 'nf-field';
+      var span = document.createElement('span');
+      span.textContent = label;
+      wrap.appendChild(span);
+      var input;
+      if (type === 'bool') {
+        input = document.createElement('select');
+        input.innerHTML = '<option value="1">On</option><option value="0">Off</option>';
+        input.value = draft[section][key] ? '1' : '0';
+      } else {
+        input = document.createElement('input');
+        input.type = type === 'number' ? 'number' : 'text';
+        input.value = draft[section][key] != null ? draft[section][key] : '';
+      }
+      input.dataset.key = key;
+      input.addEventListener('change', function () {
+        var v = input.value;
+        if (type === 'bool') draft[section][key] = v === '1';
+        else if (type === 'number') draft[section][key] = parseInt(v, 10) || 0;
+        else draft[section][key] = v;
+      });
+      wrap.appendChild(input);
+      fieldsHost.appendChild(wrap);
+    });
+    if (!(FIELD_MAP[section] || []).length) {
+      fieldsHost.innerHTML = '<p class="nf-help">Checkout Architect UI-only section — extend via JSON tab.</p>';
+    }
+  }
+  document.querySelectorAll('#nf-architects [data-nf-arch]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#nf-architects [data-nf-arch]').forEach(function (b) { b.classList.remove('is-on'); });
+      btn.classList.add('is-on');
+      section = btn.getAttribute('data-nf-arch');
+      if (section !== 'json' && jsonEl.value) {
+        try { draft = JSON.parse(jsonEl.value); } catch (e) {}
+      }
+      renderArch();
+    });
+  });
+  function postJson(url, body, cb) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', url, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.onload = function () {
+      var json = {};
+      try { json = JSON.parse(xhr.responseText); } catch (e) {}
+      cb(json);
+    };
+    xhr.send(JSON.stringify(body));
+  }
+  document.getElementById('nf-arch-draft').addEventListener('click', function () {
+    if (section === 'json') { try { draft = JSON.parse(jsonEl.value); } catch (e) { statusEl.textContent = 'Invalid JSON'; return; } }
+    draft.status = 'draft';
+    postJson('{{ save_draft_url|e('js') }}', draft, function (json) {
+      statusEl.textContent = json.success ? ('{{ text_draft_status|e('js') }} · ' + (json.updatedAt || '')) : (json.error || 'Error');
+    });
+  });
+  document.getElementById('nf-arch-publish').addEventListener('click', function () {
+    if (section === 'json') { try { draft = JSON.parse(jsonEl.value); } catch (e) { statusEl.textContent = 'Invalid JSON'; return; } }
+    draft.status = 'published';
+    postJson('{{ publish_url|e('js') }}', draft, function (json) {
+      statusEl.textContent = json.success ? ('{{ text_published_status|e('js') }} · ' + (json.updatedAt || '')) : (json.error || 'Error');
+    });
+  });
+  renderArch();
 })();
 </script>
 {{ footer }}
+

@@ -1,0 +1,15 @@
+{% if reviews %}
+{% for review in reviews %}
+<article class="nf-aero-card" style="margin-bottom:12px;padding:14px">
+  <div class="nf-row" style="justify-content:space-between">
+    <strong>{{ review.author }}</strong>
+    <span class="nf-muted nf-mono" style="font-size:11px">{{ review.date_added }}</span>
+  </div>
+  <p style="margin:8px 0">{{ review.text }}</p>
+  <p class="nf-muted">{% for i in 1..5 %}{% if review.rating < i %}☆{% else %}★{% endif %}{% endfor %}</p>
+</article>
+{% endfor %}
+<div class="nf-index-pager">{{ pagination }}</div>
+{% else %}
+<p class="nf-quiet">{{ text_no_reviews }}</p>
+{% endif %}

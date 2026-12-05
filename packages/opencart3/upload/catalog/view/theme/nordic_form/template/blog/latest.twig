@@ -1,0 +1,48 @@
+{{ header }}
+<main id="blog-latest" class="nf-shell nf-page">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-layout {{ column_left or column_right ? 'has-side' : '' }}">
+    {{ column_left }}
+    <div id="content">
+      {{ content_top }}
+      <header class="nf-section__head"><h1>{{ heading_title }}</h1></header>
+      {% if articles %}
+      <div class="nf-toolbar nf-row-wrap" style="margin-bottom:1rem;gap:8px">
+        {% if sorts %}
+        <select class="nf-input" style="width:auto;height:36px" onchange="location=this.value">
+          {% for sorts in sorts %}<option value="{{ sorts.href }}" {% if sorts.value == '%s-%s'|format(sort, order) %}selected{% endif %}>{{ sorts.text }}</option>{% endfor %}
+        </select>
+        {% endif %}
+        {% if limits %}
+        <select class="nf-input" style="width:auto;height:36px" onchange="location=this.value">
+          {% for limits in limits %}<option value="{{ limits.href }}" {% if limits.value == limit %}selected{% endif %}>{{ limits.text }}</option>{% endfor %}
+        </select>
+        {% endif %}
+      </div>
+      <div class="nf-product-grid nf-blog-grid">
+        {% for article in articles %}
+        <article class="nf-product nf-blog-card">
+          <div class="nf-product__media">
+            <a href="{{ article.href }}">{% if article.thumb %}<img src="{{ article.thumb }}" alt="{{ article.name }}" loading="lazy" />{% endif %}</a>
+          </div>
+          <div class="nf-product__body">
+            <h3 class="nf-product__name"><a href="{{ article.href }}">{{ article.name }}</a></h3>
+            <p class="nf-product__meta">{{ article.description }}</p>
+            <div class="nf-product__footer">
+              <span class="nf-muted nf-mono" style="font-size:11px">{{ article.date_added }} · {{ text_views }} {{ article.viewed }}</span>
+              <a class="nf-btn nf-btn--sm nf-btn--accent" href="{{ article.href }}">{{ button_more }}</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="nf-index-pager">{{ pagination }}</div>
+      {% else %}
+      <div class="nf-empty"><p class="nf-title">{{ text_empty }}</p><a class="nf-btn nf-btn--accent" href="{{ continue }}">{{ button_continue }}</a></div>
+      {% endif %}
+      {{ content_bottom }}
+    </div>
+    {{ column_right }}
+  </div>
+</main>
+{{ footer }}
