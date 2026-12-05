@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nordic-form.local/contracts/theme-config.schema.json",
+  "title": "NORDIC FORM theme config",
+  "type": "object",
+  "required": ["schemaVersion", "storeId", "languageId", "status", "global", "header", "product", "catalog", "footer", "checkout"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "storeId": { "type": "integer", "minimum": 0, "description": "ocStore store_id; 0 = default" },
+    "languageId": { "type": "integer", "minimum": 1, "description": "ocStore language_id for copy fields" },
+    "status": { "type": "string", "enum": ["draft", "published"] },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "global": { "$ref": "#/$defs/global" },
+    "header": { "$ref": "#/$defs/header" },
+    "product": { "$ref": "#/$defs/product" },
+    "catalog": { "$ref": "#/$defs/catalog" },
+    "footer": { "$ref": "#/$defs/footer" },
+    "checkout": { "$ref": "#/$defs/checkout" }
+  },
+  "$defs": {
+    "accent": {
+      "type": "string",
+      "enum": ["#111111", "#16A34A", "#DC2626", "#2563EB"]
+    },
+    "global": {
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "x-i18n": true },
+        "tagline": { "type": "string", "x-i18n": true },
+        "showTagline": { "type": "boolean" },
+        "accentColor": { "$ref": "#/$defs/accent" },
+        "fontSans": { "type": "string", "default": "Inter" },
+        "fontDisplay": { "type": "string", "default": "Plus Jakarta Sans" },
+        "fontMono": { "type": "string", "default": "JetBrains Mono" },
+        "uiRadius": { "type": "string", "enum": ["0", "8", "14"] },
+        "uiBorder": { "type": "string", "enum": ["air", "hairline", "contrast"] },
+        "shadowLevel": { "type": "string", "enum": ["none", "soft", "lift"] },
+        "density": { "type": "string", "enum": ["compact", "expanded"] },
+        "motion": { "type": "string", "enum": ["full", "reduced"] },
+        "iconStyle": { "type": "string", "enum": ["line", "solid"] },
+        "canvasColor": { "type": "string" },
+        "inkColor": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "header": {
+      "type": "object",
+      "properties": {
+        "coreScheme": { "type": "string", "enum": ["ecommerce", "gallery", "compact-strip"] },
+        "shellStyle": { "type": "string", "enum": ["full", "capsule"] },
+        "navBarMode": { "type": "string", "enum": ["bottom-row", "inline", "hidden"] },
+        "cartStyle": { "type": "string", "enum": ["dropdown", "drawer", "modal"] },
+        "accountStyle": { "type": "string", "enum": ["dropdown", "drawer", "modal"] },
+        "searchStyle": { "type": "string", "enum": ["pill", "line"] },
+        "topStyle": { "type": "string", "enum": ["light", "dark", "hidden"] },
+        "showTopCity": { "type": "boolean" },
+        "showTopLinks": { "type": "boolean" },
+        "showTopPromo": { "type": "boolean" },
+        "showTopPhone": { "type": "boolean" },
+        "showTopHours": { "type": "boolean" },
+        "showTopSocials": { "type": "boolean" },
+        "showTopLocale": { "type": "boolean" },
+        "showCatalogBtn": { "type": "boolean" },
+        "showSearch": { "type": "boolean" },
+        "showMainContacts": { "type": "boolean" },
+        "showAccount": { "type": "boolean" },
+        "showCompare": { "type": "boolean" },
+        "showWishlist": { "type": "boolean" },
+        "showCartTotal": { "type": "boolean" },
+        "showVatToggle": { "type": "boolean" },
+        "showSaleBadge": { "type": "boolean" },
+        "megaMenuVariant": { "type": "string", "enum": ["01", "02", "03", "04", "05", "06", "07", "08"] },
+        "menuRowGap": { "type": "string", "enum": ["12", "16", "20"] },
+        "menuShowCounters": { "type": "boolean" },
+        "mobileHeaderStyle": { "type": "string", "enum": ["compact-56", "search-bar-96"] },
+        "showMobileTabBar": { "type": "boolean" },
+        "phone": { "type": "string", "x-i18n": true },
+        "hours": { "type": "string", "x-i18n": true },
+        "citiesCsv": { "type": "string", "x-i18n": true },
+        "promoText": { "type": "string", "x-i18n": true },
+        "socials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "string" },
+              "name": { "type": "string" },
+              "active": { "type": "boolean" },
+              "url": { "type": "string" }
+            },
+            "required": ["code", "name", "active", "url"]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "product": {
+      "type": "object",
+      "properties": {
+        "galleryMode": { "type": "string", "enum": ["grid", "slider-left", "slider-bottom"] },
+        "cardDensity": { "type": "string", "enum": ["expanded", "compact"] },
+        "showDiscount": { "type": "boolean" },
+        "showUrgency": { "type": "boolean" },
+        "showShippingBar": { "type": "boolean" },
+        "showOneClick": { "type": "boolean" },
+        "showInstallment": { "type": "boolean" },
+        "showBlueprint": { "type": "boolean" },
+        "installmentParts": { "type": "integer", "minimum": 2 },
+        "freeShippingThreshold": { "type": "number", "minimum": 0 },
+        "blueprintDefaultUnit": { "type": "string", "enum": ["cm", "mm"] },
+        "stickyBuy": { "type": "boolean" },
+        "showMobileBuyBar": { "type": "boolean" },
+        "relatedTitle": { "type": "string", "x-i18n": true }
+      },
+      "additionalProperties": false
+    },
+    "catalog": {
+      "type": "object",
+      "properties": {
+        "defaultView": { "type": "string", "enum": ["grid", "list"] },
+        "defaultSort": { "type": "string", "enum": ["default", "price-asc", "price-desc", "name", "rating"] },
+        "defaultLimit": { "type": "integer", "enum": [12, 24, 48] },
+        "filtersPosition": { "type": "string", "enum": ["side", "horizontal", "drawer"] },
+        "showFilterStock": { "type": "boolean" },
+        "showFilterPrice": { "type": "boolean" },
+        "showFilterMaterials": { "type": "boolean" },
+        "columnsDesktop": { "type": "integer", "enum": [3, 4] },
+        "showQuickAdd": { "type": "boolean" },
+        "showCompareOnCard": { "type": "boolean" },
+        "emptyTitle": { "type": "string", "x-i18n": true },
+        "emptyBody": { "type": "string", "x-i18n": true }
+      },
+      "additionalProperties": false
+    },
+    "footer": {
+      "type": "object",
+      "properties": {
+        "showSubscribe": { "type": "boolean" },
+        "subscribeLabel": { "type": "string", "x-i18n": true },
+        "showSocials": { "type": "boolean" },
+        "showPaymentIcons": { "type": "boolean" },
+        "columns": {
+          "type": "integer",
+          "enum": [3, 4],
+          "description": "Footer link column count"
+        },
+        "showBrandBlock": { "type": "boolean" },
+        "bottomBar": { "type": "boolean" },
+        "legalLinks": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "checkout": {
+      "type": "object",
+      "description": "UI presentation only — does not replace OC cart/tax/order engines",
+      "properties": {
+        "layout": { "type": "string", "enum": ["accordion", "steps"] },
+        "showOrderSummarySticky": { "type": "boolean" },
+        "showCouponField": { "type": "boolean" },
+        "showGuestOption": { "type": "boolean" },
+        "confirmButtonLabel": { "type": "string", "x-i18n": true },
+        "showTrustNote": { "type": "boolean" },
+        "trustNote": { "type": "string", "x-i18n": true }
+      },
+      "additionalProperties": false
+    }
+  }
+}

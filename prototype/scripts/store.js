@@ -1,6 +1,7 @@
 /**
  * NORDIC FORM store state — cart / wishlist / compare / locale / settings
- * Demo-only; Stage 5 will persist theme settings server-side.
+ * Theme settings: Stage 5 Architects publish to localStorage (labeled).
+ * Server persistence contract: contracts/theme-settings-persistence.md (Stage 7–9).
  */
 (function (global) {
   "use strict";
@@ -10,6 +11,7 @@
     wish: "nf_proto_wish_v1",
     compare: "nf_proto_compare_v1",
     settings: "nf_proto_header_settings_v1",
+    publishedDoc: "nf_theme_config_published_v1",
     locale: "nf_proto_locale_v1",
     cookie: "nf_proto_cookie_ok",
     account: "nf_proto_account_v1",
@@ -55,7 +57,9 @@
     socials: [
       { code: "TG", name: "Telegram", active: true, url: "https://t.me/nordicform" },
       { code: "WA", name: "WhatsApp", active: true, url: "https://wa.me/74951204480" },
+      { code: "IG", name: "Instagram", active: false, url: "https://instagram.com/nordicform" },
       { code: "YT", name: "YouTube", active: true, url: "https://youtube.com/@nordicform" },
+      { code: "VK", name: "VK", active: false, url: "https://vk.com/nordicform" },
       { code: "PI", name: "Pinterest", active: true, url: "https://pinterest.com/nordicform" },
     ],
     /* PDP UI */
@@ -71,7 +75,58 @@
     cardDensity: "expanded",
     freeShippingThreshold: 50000,
     installmentParts: 4,
+    stickyBuy: true,
+    showMobileBuyBar: true,
+    relatedTitle: "Complete the set",
+    blueprintDefaultUnit: "cm",
+    /* Global extras */
+    shadowLevel: "soft",
+    density: "expanded",
+    motion: "full",
+    iconStyle: "line",
+    canvasColor: "#FAFAFA",
+    inkColor: "#111111",
+    fontSans: "Inter",
+    fontDisplay: "Plus Jakarta Sans",
+    fontMono: "JetBrains Mono",
+    /* Catalog Architect */
+    catalogDefaultView: "grid",
+    catalogDefaultSort: "default",
+    catalogDefaultLimit: 12,
+    catalogFiltersPosition: "side",
+    catalogShowFilterStock: true,
+    catalogShowFilterPrice: true,
+    catalogShowFilterMaterials: true,
+    catalogColumnsDesktop: 4,
+    catalogShowQuickAdd: true,
+    catalogShowCompareOnCard: true,
+    catalogEmptyTitle: "No products",
+    catalogEmptyBody: "Try clearing filters.",
+    /* Footer Architect */
+    footerShowSubscribe: true,
+    footerSubscribeLabel: "Subscribe",
+    footerShowSocials: true,
+    footerShowPaymentIcons: false,
+    footerColumns: 4,
+    footerShowBrandBlock: true,
+    footerBottomBar: true,
+    footerLegalLinks: true,
+    /* Checkout Architect (UI only) */
+    checkoutLayout: "accordion",
+    checkoutShowOrderSummarySticky: true,
+    checkoutShowCouponField: true,
+    checkoutShowGuestOption: true,
+    checkoutConfirmButtonLabel: "Confirm order",
+    checkoutShowTrustNote: true,
+    checkoutTrustNote: "Demo checkout — no real payment. Server cart/tax engines unchanged.",
   };
+
+  function flattenPublished(doc) {
+    if (!doc || !doc.global) return null;
+    // Prefer admin flatten if schema script loaded; else inline minimal
+    if (global.NFConfigSchema && NFConfigSchema.flatten) return NFConfigSchema.flatten(doc);
+    return null;
+  }
 
   function read(key, fallback) {
     try {
@@ -89,8 +144,9 @@
   const rates = { RUB: 1, USD: 0.011, EUR: 0.01 };
   const symbols = { RUB: "₽", USD: "$", EUR: "€" };
 
+  const publishedFlat = flattenPublished(read(KEYS.publishedDoc, null));
   const NFStore = {
-    settings: Object.assign({}, DEFAULT_SETTINGS, read(KEYS.settings, {})),
+    settings: Object.assign({}, DEFAULT_SETTINGS, read(KEYS.settings, {}), publishedFlat || {}),
     locale: Object.assign({ city: "Moscow", currency: "RUB", lang: "EN", vatIncluded: true }, read(KEYS.locale, {})),
     cart: read(KEYS.cart, []),
     wishlist: read(KEYS.wish, []),
@@ -125,6 +181,7 @@
 
     applyThemeTokens() {
       const root = document.documentElement;
+      const s = this.settings;
       const accentMap = {
         "#111111": "ink",
         "#16A34A": "forest",
@@ -134,16 +191,27 @@
         "#2563EB": "azure",
         "#2563eb": "azure",
       };
-      const a = accentMap[this.settings.accentColor] || "ink";
+      const a = accentMap[s.accentColor] || "ink";
       root.setAttribute("data-nf-accent", a);
-      root.setAttribute("data-nf-radius", String(this.settings.uiRadius || "14"));
-      root.setAttribute("data-nf-border", this.settings.uiBorder || "hairline");
-      root.setAttribute("data-nf-menu-gap", String(this.settings.menuRowGap || "16"));
-      root.setAttribute("data-nf-density", this.settings.cardDensity || "expanded");
+      root.setAttribute("data-nf-radius", String(s.uiRadius || "14"));
+      root.setAttribute("data-nf-border", s.uiBorder || "hairline");
+      root.setAttribute("data-nf-menu-gap", String(s.menuRowGap || "16"));
+      root.setAttribute("data-nf-density", s.cardDensity || s.density || "expanded");
+      root.setAttribute("data-nf-shadow", s.shadowLevel || "soft");
+      root.setAttribute("data-nf-motion", s.motion || "full");
+      root.setAttribute("data-nf-catalog-cols", String(s.catalogColumnsDesktop || 4));
+      root.setAttribute("data-nf-filters", s.catalogFiltersPosition || "side");
+      if (s.canvasColor) root.style.setProperty("--nf-canvas", s.canvasColor);
+      if (s.inkColor) root.style.setProperty("--nf-ink", s.inkColor);
+      if (s.fontSans) root.style.setProperty("--nf-font-sans", `"${s.fontSans}", system-ui, sans-serif`);
+      if (s.fontDisplay) root.style.setProperty("--nf-font-display", `"${s.fontDisplay}", system-ui, sans-serif`);
+      if (s.fontMono) root.style.setProperty("--nf-font-mono", `"${s.fontMono}", ui-monospace, monospace`);
+      if (s.motion === "reduced") root.classList.add("nf-motion-reduced");
+      else root.classList.remove("nf-motion-reduced");
       if (global.NordicForm) {
         NordicForm.setAccent(a);
-        NordicForm.setRadius(this.settings.uiRadius || "14");
-        NordicForm.setBorderStyle(this.settings.uiBorder || "hairline");
+        NordicForm.setRadius(s.uiRadius || "14");
+        NordicForm.setBorderStyle(s.uiBorder || "hairline");
       }
     },
 
