@@ -64,43 +64,25 @@
           </div>
         </div>
       
-      <table class="nf-table">
-        <thead>
-          <tr>
-            <th>{{ column_product }}</th>
-            <th class="text-end">{{ column_quantity }}</th>
-            <th class="text-end">{{ column_trial_price }}</th>
-            <th class="text-end">{{ column_price }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% if products %}
-            {% for product in products %}
-              <tr>
-                <td><a href="{{ product.product_edit }}" target="_blank">{{ product.name }}</a>
-                  <ul class="nf-links mb-0">
-                    <li>
-                      <small> - {{ text_model }}: {{ product.model }}</small>
-                    </li>
-                    {% for option in product.option %}
-                      <li>
-                        <small> - {{ option.name }}: {{ option.value }}</small>
-                      </li>
-                    {% endfor %}
-                  </ul>
-                </td>
-                <td class="text-end">{{ product.quantity }}</td>
-                <td class="text-end">{{ product.trial_price }}</td>
-                <td class="text-end">{{ product.price }}</td>
-              </tr>
-            {% endfor %}
-          {% else %}
-            <tr>
-              <td colspan="4" class="text-center">{{ text_no_results }}</td>
-            </tr>
-          {% endif %}
-        </tbody>
-      </table>
+      <div class="nf-lines">
+        {% if products %}
+          {% for product in products %}
+          <article class="nf-line is-meta">
+            <div>
+              <a class="nf-line-name" href="{{ product.product_edit }}" target="_blank">{{ product.name }}</a>
+              <p class="nf-quiet">{{ text_model }} · {{ product.model }} · × {{ product.quantity }}</p>
+              {% for option in product.option %}<p class="nf-quiet">{{ option.name }} · {{ option.value }}</p>{% endfor %}
+            </div>
+            <div class="nf-line-sum">
+              <span class="nf-quiet">{{ product.trial_price }}</span>
+              <b>{{ product.price }}</b>
+            </div>
+          </article>
+          {% endfor %}
+        {% else %}
+          <p class="nf-quiet">{{ text_no_results }}</p>
+        {% endif %}
+      </div>
       <div class="nf-input mb-3" style="min-height: 64px;">
         <strong class="lead">{{ text_subscription_plan }}</strong>
         <br/>

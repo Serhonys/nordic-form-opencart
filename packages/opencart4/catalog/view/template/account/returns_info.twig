@@ -39,22 +39,12 @@
         </div>
       
       
-        <table class="nf-table">
-          <thead>
-            <tr>
-              <th>{{ column_product }}</th>
-              <th>{{ column_model }}</th>
-              <th class="text-end">{{ column_quantity }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>{{ product }}</td>
-              <td>{{ model }}</td>
-              <td class="text-end">{{ quantity }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <article class="nf-line is-meta">
+          <div>
+            <b>{{ product }}</b>
+            <p class="nf-quiet">{{ model }} · × {{ quantity }}</p>
+          </div>
+        </article>
       
       
         <div class="col mb-3">

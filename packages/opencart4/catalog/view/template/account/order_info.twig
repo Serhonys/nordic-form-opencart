@@ -63,83 +63,51 @@
         </div>
       
       
-        <table class="nf-table">
-          <thead>
-            <tr>
-              <th>{{ column_product }}</th>
-              <th class="text-end">{{ column_quantity }}</th>
-              <th class="text-end">{{ column_price }}</th>
-              <th class="text-end">{{ column_total }}</th>
-              <th class="text-end">{{ column_action }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% set product_row = 0 %}
-            {% for product in products %}
-              <tr id="product-row-{{ product_row }}">
-                <td><a href="{{ product.view }}">{{ product.name }}</a>
-                  <div id="error-{{ product_row }}-product" class="invalid-feedback mt-0"></div>
-                  <ul class="nf-links mb-0">
-                    <li>
-                      <small> - {{ text_model }}: {{ product.model }}</small>
-                    </li>
-                    {% for option in product.option %}
-                      <li>
-                        <small> - {{ option.name }}: {{ option.value }}</small>
-                        <div id="error-{{ product_row }}-option-{{ option.product_option_id }}" class="invalid-feedback mt-0"></div>
-                      </li>
-                    {% endfor %}
-                    {% if product.subscription %}
-                      <li>
-                        <small> - {{ text_subscription }}: {% if product.subscription %}<a href="{{ product.subscription }}" target="_blank">{{ product.subscription_plan }}</a>{% else %}{{ product.subscription_plan }}{% endif %}</small>
-                        <div id="error-{{ product_row }}-subscription" class="invalid-feedback mt-0"></div>
-                      </li>
-                    {% endif %}
-                    {% if product.reward %}
-                      <li>
-                        <small> - {{ text_points }}: {{ product.reward }}</small>
-                      </li>
-                    {% endif %}
-                  </ul>
-                  <form id="form-product-{{ product_row }}">
-                    <input type="hidden" name="product_id" value="{{ product.product_id }}"/> <input type="hidden" name="quantity" value="{{ product.quantity }}"/>
-                    {% for option in product.option %}
-                      {% if option.type == 'select' or option.type == 'radio' %}
-                        <input type="hidden" name="option[{{ option.product_option_id }}]" value="{{ option.product_option_value_id }}"/>
-                      {% endif %}
-                      {% if option.type == 'checkbox' %}
-                        <input type="hidden" name="option[{{ option.product_option_id }}][]" value="{{ option.product_option_value_id }}"/>
-                      {% endif %}
-                      {% if option.type == 'text' or option.type == 'textarea' or option.type == 'file' or option.type == 'date' or option.type == 'datetime' or option.type == 'time' %}
-                        <input type="hidden" name="option[{{ option.product_option_id }}]" value="{{ option.value }}"/>
-                      {% endif %}
-                    {% endfor %}
-                    <input type="hidden" name="subscription_plan_id" value="{{ product.subscription_plan_id }}"/>
-                  </form>
-                </td>
-                <td class="text-end">{{ product.quantity }}</td>
-                <td class="text-end">{{ product.price }}</td>
-                <td class="text-end">{{ product.total }}</td>
-                <td class="text-end text-nowrap" style="width: 1px;">
-                  <div class="d-grid">
-                    <button type="submit" form="form-product-{{ product_row }}" class="nf-buy-go mb-1">{{ button_reorder }}</button>
-                    <a href="{{ product.return }}" class="nf-btn">{{ button_return }}</a>
-                  </div>
-                </td>
-              </tr>
-              {% set product_row = product_row + 1 %}
-            {% endfor %}
-            {% for total in totals %}
-              <tr>
-                <td colspan="2"></td>
-                <td class="text-end"><strong>{{ total.title }}</strong></td>
-                <td class="text-end">{{ total.text }}</td>
-                <td></td>
-              </tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      
+        <div class="nf-lines">
+          {% set product_row = 0 %}
+          {% for product in products %}
+          <article class="nf-line is-meta" id="product-row-{{ product_row }}">
+            <div>
+              <a class="nf-line-name" href="{{ product.view }}">{{ product.name }}</a>
+              <div id="error-{{ product_row }}-product" class="invalid-feedback"></div>
+              <p class="nf-quiet">{{ text_model }} · {{ product.model }} · × {{ product.quantity }} · {{ product.price }}</p>
+              {% for option in product.option %}
+                <p class="nf-quiet">{{ option.name }} · {{ option.value }}</p>
+                <div id="error-{{ product_row }}-option-{{ option.product_option_id }}" class="invalid-feedback"></div>
+              {% endfor %}
+              {% if product.subscription %}
+                <p class="nf-quiet">{{ text_subscription }} · {% if product.subscription %}<a href="{{ product.subscription }}" target="_blank">{{ product.subscription_plan }}</a>{% else %}{{ product.subscription_plan }}{% endif %}</p>
+                <div id="error-{{ product_row }}-subscription" class="invalid-feedback"></div>
+              {% endif %}
+              {% if product.reward %}<p class="nf-quiet">{{ text_points }} · {{ product.reward }}</p>{% endif %}
+              <form id="form-product-{{ product_row }}">
+                <input type="hidden" name="product_id" value="{{ product.product_id }}"/>
+                <input type="hidden" name="quantity" value="{{ product.quantity }}"/>
+                {% for option in product.option %}
+                  {% if option.type == 'select' or option.type == 'radio' %}
+                    <input type="hidden" name="option[{{ option.product_option_id }}]" value="{{ option.product_option_value_id }}"/>
+                  {% endif %}
+                  {% if option.type == 'checkbox' %}
+                    <input type="hidden" name="option[{{ option.product_option_id }}][]" value="{{ option.product_option_value_id }}"/>
+                  {% endif %}
+                  {% if option.type == 'text' or option.type == 'textarea' or option.type == 'file' or option.type == 'date' or option.type == 'datetime' or option.type == 'time' %}
+                    <input type="hidden" name="option[{{ option.product_option_id }}]" value="{{ option.value }}"/>
+                  {% endif %}
+                {% endfor %}
+                <input type="hidden" name="subscription_plan_id" value="{{ product.subscription_plan_id }}"/>
+              </form>
+            </div>
+            <div class="nf-line-sum">
+              <b>{{ product.total }}</b>
+              <button type="submit" form="form-product-{{ product_row }}" class="nf-buy-go">{{ button_reorder }}</button>
+              <a class="nf-pill" href="{{ product.return }}">{{ button_return }}</a>
+            </div>
+          </article>
+          {% set product_row = product_row + 1 %}
+          {% endfor %}
+          {% for total in totals %}<p class="nf-total"><span>{{ total.title }}</span><b>{{ total.text }}</b></p>{% endfor %}
+        </div>
+
       {% if comment %}
         <div class="nf-input mb-3" style="min-height: 64px;">
           <strong class="lead">{{ text_comment }}</strong>

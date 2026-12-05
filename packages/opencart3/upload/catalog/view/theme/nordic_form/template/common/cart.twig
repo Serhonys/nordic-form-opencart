@@ -1,44 +1,41 @@
 <div id="cart">
   <button type="button">
-    <span id="cart-total">{% if nf.show_cart_sum|default(1) %}{{ text_items }}{% else %}{{ text_items }}{% endif %}</span>
+    <span id="cart-total">{{ text_items }}</span>
   </button>
   <ul>
     {% if products or vouchers %}
     <li>
-      <table>
-        {% for product in products %}
-        <tr>
-          <td>{% if product.thumb %}<a href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}" style="width:54px;height:54px;object-fit:cover;border-radius:8px" /></a>{% endif %}</td>
-          <td><a href="{{ product.href }}">{{ product.name }}</a>
-            {% if product.option %}{% for option in product.option %}<br><small>{{ option.name }} {{ option.value }}</small>{% endfor %}{% endif %}
-            {% if product.recurring %}<br><small>{{ text_recurring }} {{ product.recurring }}</small>{% endif %}
-          </td>
-          <td>x {{ product.quantity }}</td>
-          <td>{{ product.total }}</td>
-          <td><button type="button" class="nf-x" onclick="cart.remove('{{ product.cart_id }}');" title="{{ button_remove }}">×</button></td>
-        </tr>
-        {% endfor %}
-        {% for voucher in vouchers %}
-        <tr>
-          <td></td>
-          <td>{{ voucher.description }}</td>
-          <td>x 1</td>
-          <td>{{ voucher.amount }}</td>
-          <td><button type="button" class="nf-x" onclick="voucher.remove('{{ voucher.key }}');">×</button></td>
-        </tr>
-        {% endfor %}
-      </table>
+      {% for product in products %}
+      <article class="nf-line">
+        <a class="nf-line-photo" href="{{ product.href }}">{% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" />{% endif %}</a>
+        <div>
+          <a class="nf-line-name" href="{{ product.href }}">{{ product.name }}</a>
+          {% if product.option %}{% for option in product.option %}<p class="nf-quiet">{{ option.name }} · {{ option.value }}</p>{% endfor %}{% endif %}
+          {% if product.recurring %}<p class="nf-quiet">{{ text_recurring }} · {{ product.recurring }}</p>{% endif %}
+          <p class="nf-quiet">× {{ product.quantity }}</p>
+        </div>
+        <div class="nf-line-sum">
+          <b>{{ product.total }}</b>
+          <button type="button" class="nf-pill" onclick="cart.remove('{{ product.cart_id }}');" title="{{ button_remove }}">×</button>
+        </div>
+      </article>
+      {% endfor %}
+      {% for voucher in vouchers %}
+      <article class="nf-line is-meta">
+        <div><b>{{ voucher.description }}</b><p class="nf-quiet">× 1</p></div>
+        <div class="nf-line-sum">
+          <b>{{ voucher.amount }}</b>
+          <button type="button" class="nf-pill" onclick="voucher.remove('{{ voucher.key }}');">×</button>
+        </div>
+      </article>
+      {% endfor %}
     </li>
-    <li>
-      <table>
-        {% for total in totals %}
-        <tr><td><strong>{{ total.title }}</strong></td><td style="text-align:right">{{ total.text }}</td></tr>
-        {% endfor %}
-      </table>
-      <p style="display:flex;justify-content:space-between;margin:8px 0 0"><a href="{{ cart }}">{{ text_cart }}</a><a href="{{ checkout }}"><strong>{{ text_checkout }}</strong></a></p>
+    <li class="nf-mini-totals">
+      {% for total in totals %}<p class="nf-total"><span>{{ total.title }}</span><b>{{ total.text }}</b></p>{% endfor %}
+      <p class="nf-mini-links"><a href="{{ cart }}">{{ text_cart }}</a><a href="{{ checkout }}">{{ text_checkout }}</a></p>
     </li>
     {% else %}
-    <li><p style="text-align:center;color:#737373">{{ text_empty }}</p></li>
+    <li><p class="nf-quiet">{{ text_empty }}</p></li>
     {% endif %}
   </ul>
 </div>

@@ -1,55 +1,25 @@
 {% if not redirect %}
-
-  <table class="nf-table">
-    <thead>
-      <tr>
-        <td class="text-left">{{ column_name }}</td>
-        <td class="text-left">{{ column_model }}</td>
-        <td class="text-right">{{ column_quantity }}</td>
-        <td class="text-right">{{ column_price }}</td>
-        <td class="text-right">{{ column_total }}</td>
-      </tr>
-    </thead>
-    <tbody>
-    
-    {% for product in products %}
-    <tr>
-      <td class="text-left"><a href="{{ product.href }}">{{ product.name }}</a> {% for option in product.option %} <br/>
-        &nbsp;<small> - {{ option.name }}: {{ option.value }}</small> {% endfor %}
-        {% if product.recurring %} <br/>
-        <span class="label label-info">{{ text_recurring_item }}</span> <small>{{ product.recurring }}</small> {% endif %}</td>
-      <td class="text-left">{{ product.model }}</td>
-      <td class="text-right">{{ product.quantity }}</td>
-      <td class="text-right">{{ product.price }}</td>
-      <td class="text-right">{{ product.total }}</td>
-    </tr>
-    {% endfor %}
-    {% for voucher in vouchers %}
-    <tr>
-      <td class="text-left">{{ voucher.description }}</td>
-      <td class="text-left"></td>
-      <td class="text-right">1</td>
-      <td class="text-right">{{ voucher.amount }}</td>
-      <td class="text-right">{{ voucher.amount }}</td>
-    </tr>
-    {% endfor %}
-      </tbody>
-    
-    <tfoot>
-    
-    {% for total in totals %}
-    <tr>
-      <td colspan="4" class="text-right"><strong>{{ total.title }}:</strong></td>
-      <td class="text-right">{{ total.text }}</td>
-    </tr>
-    {% endfor %}
-      </tfoot>
-    
-  </table>
-
+<div class="nf-lines">
+  {% for product in products %}
+  <article class="nf-line is-meta">
+    <div>
+      <a class="nf-line-name" href="{{ product.href }}">{{ product.name }}</a>
+      {% for option in product.option %}<p class="nf-quiet">{{ option.name }} · {{ option.value }}</p>{% endfor %}
+      {% if product.recurring %}<p class="nf-quiet">{{ text_recurring_item }} · {{ product.recurring }}</p>{% endif %}
+      <p class="nf-quiet">{{ product.model }} · × {{ product.quantity }} · {{ product.price }}</p>
+    </div>
+    <div class="nf-line-sum"><b>{{ product.total }}</b></div>
+  </article>
+  {% endfor %}
+  {% for voucher in vouchers %}
+  <article class="nf-line is-meta">
+    <div><b>{{ voucher.description }}</b><p class="nf-quiet">× 1</p></div>
+    <div class="nf-line-sum"><b>{{ voucher.amount }}</b></div>
+  </article>
+  {% endfor %}
+  {% for total in totals %}<p class="nf-total"><span>{{ total.title }}</span><b>{{ total.text }}</b></p>{% endfor %}
+</div>
 {{ payment }}
-{% else %} 
-<script type="text/javascript"><!--
-location = '{{ redirect }}';
-//--></script> 
-{% endif %} 
+{% else %}
+<script>location = '{{ redirect }}';</script>
+{% endif %}

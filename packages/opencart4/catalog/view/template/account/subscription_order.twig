@@ -1,32 +1,17 @@
-
-  <table class="nf-table">
-    <thead>
-      <tr>
-        <th class="text-end">{{ column_order_id }}</th>
-        <th>{{ column_status }}</th>
-        <th class="text-end">{{ column_total }}</th>
-        <th>{{ column_date_added }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% if orders %}
-        {% for order in orders %}
-          <tr>
-            <td class="text-end"><a href="{{ order.view }}" target="_blank">{{ order.order_id }}</a></td>
-            <td>{{ order.status }}</td>
-            <td class="text-end">{{ order.total }}</td>
-            <td>{{ order.date_added }}</td>
-          </tr>
-        {% endfor %}
-      {% else %}
-        <tr>
-          <td class="text-center" colspan="4">{{ text_no_results }}</td>
-        </tr>
-      {% endif %}
-    </tbody>
-  </table>
-
-
-  {{ pagination }}
-  {{ results }}
-
+<div class="nf-lines">
+  {% if orders %}
+    {% for order in orders %}
+    <article class="nf-line is-meta">
+      <div>
+        <a class="nf-line-name" href="{{ order.view }}" target="_blank">#{{ order.order_id }}</a>
+        <p class="nf-quiet">{{ order.status }} · {{ order.date_added }}</p>
+      </div>
+      <div class="nf-line-sum"><b>{{ order.total }}</b></div>
+    </article>
+    {% endfor %}
+  {% else %}
+    <p class="nf-quiet">{{ text_no_results }}</p>
+  {% endif %}
+</div>
+{{ pagination }}
+{{ results }}

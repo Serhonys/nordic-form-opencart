@@ -1,15 +1,18 @@
 {% if addresses %}
-  
-    <table class="nf-table">
-      {% for address in addresses %}
-        <tr>
-          <td>{{ address.address }}</td>
-          <td>{% if address.default %}<strong>{{ text_default }}</strong>{% endif %}</td>
-          <td class="text-end"><a href="{{ address.edit }}" data-bs-toggle="tooltip" title="{{ button_edit }}" class="nf-btn nf-btn-accent btn"><i class="fa-regular fa-solid fa-pencil"></i></a> <a href="{{ address.delete }}" data-bs-toggle="tooltip" title="{{ button_delete }}" class="nf-btn"><i class="fa-regular fa-trash-can"></i></a></td>
-        </tr>
-      {% endfor %}
-    </table>
-  
+<div class="nf-lines">
+  {% for address in addresses %}
+  <article class="nf-line is-meta">
+    <div>
+      {% if address.default %}<p class="nf-aero-kicker">{{ text_default }}</p>{% endif %}
+      <p>{{ address.address }}</p>
+    </div>
+    <div class="nf-line-sum">
+      <a class="nf-pill" href="{{ address.edit }}">{{ button_edit }}</a>
+      <a class="nf-pill" href="{{ address.delete }}">{{ button_delete }}</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
 {% else %}
-  <p>{{ text_no_results }}</p>
+<p class="nf-quiet">{{ text_no_results }}</p>
 {% endif %}

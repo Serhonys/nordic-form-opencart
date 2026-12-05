@@ -1,99 +1,50 @@
 {% if products %}
-  {% if error_warning %}
-    <div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> {{ error_warning }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-  {% endif %}
-  {% if error_stock %}
-    <div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> {{ error_stock }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-  {% endif %}
-  {% if success %}
-    <div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-check"></i> {{ success }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-  {% endif %}
-  {% if attention %}
-    <div class="alert alert-info"><i class="fa-solid fa-circle-info"></i> {{ attention }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
-  {% endif %}
-  <h1 class="nf-display">{{ heading_title }}{% if weight %} ({{ weight }}){% endif %}</h1>
-  <div id="output-cart" class="table-responsive">
-    <table class="nf-table">
-      <thead>
-        <tr>
-          <th class="text-center">{{ column_image }}</th>
-          <th>{{ column_name }}</th>
-          <th>{{ column_quantity }}</th>
-          <th class="text-end">{{ column_price }}</th>
-          <th class="text-end">{{ column_total }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for product in products %}
-          <tr>
-            <td class="text-center">{% if product.thumb %}<a href="{{ product.href }}"><img src="{{ product.thumb }}" alt="{{ product.name }}" title="{{ product.name }}" class="img-thumbnail"/></a>{% endif %}</td>
-            <td class="text-start text-wrap"><a href="{{ product.href }}">{{ product.name }}</a>{% if not product.stock %} <span class="text-danger">***</span>{% endif %}
-              <ul class="nf-links mb-0">
-                <li>
-                  <small> - {{ text_model }}: {{ product.model }}</small>
-                </li>
-                {% for option in product.option %}
-                  <li>
-                    <small> - {{ option.name }}: {{ option.value }}</small>
-                  </li>
-                {% endfor %}
-                {% if product.subscription %}
-                  <li>
-                    <small> - {{ text_subscription }}: {{ product.subscription }}</small>
-                  </li>
-                {% endif %}
-                {% if product.reward %}
-                  <li>
-                    <small> - {{ text_points }}: {{ product.reward }}</small>
-                  </li>
-                {% endif %}
-              </ul>
-            </td>
-            <td>
-              <form method="post" data-oc-target="#shopping-cart">
-                
-                  <input type="text" name="quantity" value="{{ product.quantity }}" size="1" class="nf-input{% if product.minimum %} is-invalid{% endif %}"/>
-                  <input type="hidden" name="key" value="{{ product.cart_id }}"/>
-                  <button type="submit" formaction="{{ edit }}" data-bs-toggle="tooltip" title="{{ button_update }}" class="nf-btn nf-btn-accent btn"><i class="fa-solid fa-rotate"></i></button>
-                  <a href="{{ product.remove }}" data-bs-toggle="tooltip" title="{{ button_remove }}" class="nf-btn"><i class="fa-solid fa-circle-xmark"></i></a>
-                
-              </form>
-              {% if product.minimum %}
-                <small class="invalid-feedback d-block">{{ product.minimum }}</small>
-              {% endif %}</td>
-            <td class="text-end">{{ product.price }}</td>
-            <td class="text-end">{{ product.total }}</td>
-          </tr>
-        {% endfor %}
-      </tbody>
-      <tfoot id="checkout-total">
-        {% for total in totals %}
-          <tr>
-            <td colspan="4" class="text-end"><strong>{{ total.title }}</strong></td>
-            <td class="text-end">{{ total.text }}</td>
-          </tr>
-        {% endfor %}
-      </tfoot>
-    </table>
+  {% if error_warning %}<div class="alert alert-danger">{{ error_warning }}</div>{% endif %}
+  {% if error_stock %}<div class="alert alert-danger">{{ error_stock }}</div>{% endif %}
+  {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
+  {% if attention %}<div class="alert alert-info">{{ attention }}</div>{% endif %}
+  <header class="nf-index-head">
+    <p class="nf-aero-kicker">NORDIC FORM</p>
+    <h1>{{ heading_title }}{% if weight %} <span class="nf-quiet">{{ weight }}</span>{% endif %}</h1>
+  </header>
+  <div id="output-cart" class="nf-lines">
+    {% for product in products %}
+    <article class="nf-line">
+      <a class="nf-line-photo" href="{{ product.href }}">{% if product.thumb %}<img src="{{ product.thumb }}" alt="{{ product.name }}" />{% endif %}</a>
+      <div>
+        <a class="nf-line-name" href="{{ product.href }}">{{ product.name }}</a>{% if not product.stock %} <span class="text-danger">***</span>{% endif %}
+        <p class="nf-quiet">{{ text_model }} · {{ product.model }}</p>
+        {% for option in product.option %}<p class="nf-quiet">{{ option.name }} · {{ option.value }}</p>{% endfor %}
+        {% if product.subscription %}<p class="nf-quiet">{{ text_subscription }} · {{ product.subscription }}</p>{% endif %}
+        {% if product.reward %}<p class="nf-quiet">{{ text_points }} · {{ product.reward }}</p>{% endif %}
+        <p class="nf-quiet">{{ product.price }}</p>
+      </div>
+      <div class="nf-line-sum">
+        <b>{{ product.total }}</b>
+        <form method="post" data-oc-target="#shopping-cart" class="nf-qty">
+          <input type="text" name="quantity" value="{{ product.quantity }}" class="nf-input{% if product.minimum %} is-invalid{% endif %}" />
+          <input type="hidden" name="key" value="{{ product.cart_id }}" />
+          <button type="submit" formaction="{{ edit }}" class="nf-pill" title="{{ button_update }}">↻</button>
+          <a href="{{ product.remove }}" class="nf-pill" title="{{ button_remove }}">×</a>
+        </form>
+        {% if product.minimum %}<small class="text-danger">{{ product.minimum }}</small>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
   </div>
-
-  {% if modules %}
-    <h2 class="nf-display">{{ text_next }}</h2>
-    <p>{{ text_next_choice }}</p>
-    <div id="accordion" class="accordion">
-      {% for module in modules %}
-        {{ module }}
-      {% endfor %}
+  <aside class="nf-aero-card nf-sheet-static" id="checkout-total">
+    {% for total in totals %}<p class="nf-total"><span>{{ total.title }}</span><b>{{ total.text }}</b></p>{% endfor %}
+    {% if modules %}
+    <div id="accordion" class="nf-aero-acc">
+      <p class="nf-aero-kicker">{{ text_next }}</p>
+      <p class="nf-quiet">{{ text_next_choice }}</p>
+      {% for module in modules %}{{ module }}{% endfor %}
     </div>
-  {% endif %}
-
-  <br/>
-  
-    <div class="col"><a href="{{ continue }}" class="btn btn-light">{{ button_shopping }}</a></div>
-    <div class="col"><a href="{{ checkout }}" class="nf-btn nf-btn-accent btn">{{ button_checkout }}</a></div>
-  
+    {% endif %}
+    <a class="nf-buy-go" href="{{ checkout }}">{{ button_checkout }}</a>
+    <a class="nf-quiet" href="{{ continue }}">{{ button_shopping }}</a>
+  </aside>
 {% else %}
-  <h1 class="nf-display">{{ heading_title }}</h1>
-  <p>{{ text_no_results }}</p>
-  <div class="text-end"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
+  <header class="nf-index-head"><h1>{{ heading_title }}</h1></header>
+  <div class="nf-aero-card"><p>{{ text_no_results }}</p><a class="nf-buy-go" href="{{ continue }}">{{ button_continue }}</a></div>
 {% endif %}

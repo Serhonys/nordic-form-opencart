@@ -1,46 +1,39 @@
 {{ header }}
-<div id="account-reward" class="nf-aero">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
+<main id="account-reward" class="nf-aero">
+  <nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <header class="nf-index-head">
+    <p class="nf-aero-kicker">NORDIC FORM</p>
+    <h1>{{ heading_title }}</h1>
+  </header>
+  <div class="nf-index {{ column_left ? '' : 'is-wide' }}">
     <div id="content">
-  
-    {{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      <p>{{ text_total }} <b>{{ total }}</b>.</p>
+      {{ content_top }}
       
-        <table class="nf-table">
-          <thead>
-            <tr>
-              <th>{{ column_date_added }}</th>
-              <th>{{ column_description }}</th>
-              <th class="text-end">{{ column_points }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% if rewards %}
-              {% for reward in rewards %}
-                <tr>
-                  <td>{{ reward.date_added }}</td>
-                  <td>{% if reward.order_id %} <a href="{{ reward.href }}">{{ reward.description }}</a> {% else %}
-                      {{ reward.description }}
-                    {% endif %}</td>
-                  <td class="text-end">{{ reward.points }}</td>
-                </tr>
-              {% endfor %}
-            {% else %}
-              <tr>
-                <td class="text-center" colspan="3">{{ text_no_results }}</td>
-              </tr>
-            {% endif %}
-          </tbody>
-        </table>
-      
-      
-        {{ pagination }}
-        {{ results }}
-      
-      <div class="text-end"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
+<p class="nf-aero-kicker">{{ text_total }} {{ total }}</p>
+<div class="nf-lines">
+  {% if rewards %}
+    {% for reward in rewards %}
+    <article class="nf-line is-meta">
+      <div>
+        {% if reward.order_id %}<a class="nf-line-name" href="{{ reward.href }}">{{ reward.description }}</a>{% else %}<b>{{ reward.description }}</b>{% endif %}
+        <p class="nf-quiet">{{ reward.date_added }}</p>
+      </div>
+      <div class="nf-line-sum"><b>{{ reward.points }}</b></div>
+    </article>
+    {% endfor %}
+  {% else %}
+    <p class="nf-quiet">{{ text_no_results }}</p>
+  {% endif %}
 </div>
+<div class="nf-index-pager">{{ pagination }}<span class="nf-aero-zoomnote">{{ results }}</span></div>
+<p><a class="nf-pill" href="{{ continue }}">{{ button_continue }}</a></p>
+
+      {{ content_bottom }}
+    </div>
+    {% if column_left or column_right %}
+    <aside class="nf-index-side"><div class="nf-aero-card">{{ column_left }}{{ column_right }}</div></aside>
+    {% endif %}
+  </div>
+</main>
+
 {{ footer }}

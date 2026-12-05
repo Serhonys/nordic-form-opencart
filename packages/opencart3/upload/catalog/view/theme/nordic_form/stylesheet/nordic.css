@@ -624,3 +624,18 @@ textarea.nf-input { height: auto; min-height: 120px; padding: 10px 12px; }
 .nf-aero fieldset, .nf-aero-card fieldset { border: 0; margin: 16px 0 0; padding: 0; min-width: 0; }
 .nf-aero legend, .nf-aero-card legend { float: none; width: auto; padding: 0; font-size: 12px; font-weight: 600; }
 .nf-aero .form-group, .nf-aero-card .form-group { margin-bottom: 0; }
+
+/* release lines: cart, confirm, account histories — same sheet as the product page */
+.nf-lines { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+.nf-line.is-meta { grid-template-columns: minmax(0, 1fr) auto; }
+.nf-total { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0; font-size: 13px; }
+.nf-mini-links { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.nf-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid #e5e5e5; background: #fff; color: #111; text-decoration: none; font-size: 12px; cursor: pointer; }
+.nf-checkout .panel, .nf-checkout-stack .nf-aero-card { background: #fff; border: 1px solid #e5e5e5; border-radius: 14px; margin: 0 0 12px; overflow: hidden; box-shadow: none; }
+.nf-checkout .panel-heading, .nf-checkout .panel-heading.nf-step { background: #fff; border: 0; border-bottom: 1px solid #e5e5e5; padding: 14px 18px; border-radius: 0; }
+.nf-checkout .panel-title, .nf-checkout .panel-title a { font-size: 13px; font-weight: 600; margin: 0; color: #111; text-decoration: none; }
+.nf-checkout .panel-body, .nf-checkout .panel-collapse { padding: 8px 18px 18px; }
+.nf-checkout-stack { display: flex; flex-direction: column; gap: 12px; }
+#cart > ul { list-style: none; }
+#cart .nf-line { margin: 0 0 8px; }
+

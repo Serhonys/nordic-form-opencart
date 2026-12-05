@@ -1,50 +1,39 @@
 {{ header }}
-<div id="account-subscription" class="nf-aero">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
+<main id="account-subscription" class="nf-aero">
+  <nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <header class="nf-index-head">
+    <p class="nf-aero-kicker">NORDIC FORM</p>
+    <h1>{{ heading_title }}</h1>
+  </header>
+  <div class="nf-index {{ column_left ? '' : 'is-wide' }}">
     <div id="content">
-  
-    
       {{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      {% if subscriptions %}
-        
-          <table class="nf-table">
-            <thead>
-              <tr>
-                <th class="text-end">{{ column_subscription_id }}</th>
-                <th class="text-end">{{ column_product_total }}</th>
-                <th>{{ column_description }}</th>
-                <th>{{ column_status }}</th>
-                <th>{{ column_date_added }}</th>
-                <th class="text-end"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for subscription in subscriptions %}
-                <tr>
-                  <td class="text-end">#{{ subscription.subscription_id }}</td>
-                  <td class="text-end">{{ subscription.product_total }}</td>
-                  <td>{{ subscription.description }}</td>
-                  <td>{{ subscription.status }}</td>
-                  <td>{{ subscription.date_added }}</td>
-                  <td class="text-end"><a href="{{ subscription.view }}" data-bs-toggle="tooltip" title="{{ button_view }}" class="btn btn-info"><i class="fa-solid fa-eye"></i></a></td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        
-        
-          {{ pagination }}
-          {{ results }}
-        
-      {% else %}
-        <p>{{ text_no_subscription }}</p>
-      {% endif %}
-      <div class="text-end"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
+      
+{% if subscriptions %}
+<div class="nf-lines">
+  {% for subscription in subscriptions %}
+  <article class="nf-line is-meta">
+    <div>
+      <b>#{{ subscription.subscription_id }}</b>
+      <p>{{ subscription.description }}</p>
+      <p class="nf-quiet">{{ subscription.status }} · {{ subscription.date_added }} · {{ subscription.product_total }}</p>
+    </div>
+    <div class="nf-line-sum"><a class="nf-pill" href="{{ subscription.view }}">{{ button_view }}</a></div>
+  </article>
+  {% endfor %}
+</div>
+<div class="nf-index-pager">{{ pagination }}<span class="nf-aero-zoomnote">{{ results }}</span></div>
+{% else %}
+<div class="nf-aero-card"><p>{{ text_no_subscription }}</p></div>
+{% endif %}
+<p><a class="nf-pill" href="{{ continue }}">{{ button_continue }}</a></p>
+
       {{ content_bottom }}
     </div>
-    {{ column_right }}
+    {% if column_left or column_right %}
+    <aside class="nf-index-side"><div class="nf-aero-card">{{ column_left }}{{ column_right }}</div></aside>
+    {% endif %}
   </div>
-</div>
+</main>
+
 {{ footer }}

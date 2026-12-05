@@ -1,45 +1,38 @@
 {{ header }}
-<div id="account-return" class="nf-aero">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
+<main id="account-return" class="nf-aero">
+  <nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <header class="nf-index-head">
+    <p class="nf-aero-kicker">NORDIC FORM</p>
+    <h1>{{ heading_title }}</h1>
+  </header>
+  <div class="nf-index {{ column_left ? '' : 'is-wide' }}">
     <div id="content">
-  
-    {{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      {% if returns %}
-        
-          <table class="nf-table">
-            <thead>
-              <tr>
-                <th class="text-end">{{ column_return_id }}</th>
-                <th>{{ column_status }}</th>
-                <th>{{ column_date_added }}</th>
-                <th class="text-end">{{ column_order_id }}</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for return in returns %}
-                <tr>
-                  <td class="text-end">#{{ return.return_id }}</td>
-                  <td>{{ return.status }}</td>
-                  <td>{{ return.date_added }}</td>
-                  <td class="text-end">{{ return.order_id }}</td>
-                  <td class="text-end"><a href="{{ return.href }}" data-bs-toggle="tooltip" title="{{ button_view }}" class="btn btn-info"><i class="fa-solid fa-eye"></i></a></td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        
-        
-          {{ pagination }}
-          {{ results }}
-        
-      {% else %}
-        <p>{{ text_no_results }}</p>
-      {% endif %}
-      <div class="text-end"><a href="{{ continue }}" class="nf-btn nf-btn-accent btn">{{ button_continue }}</a></div>
-      {{ content_bottom }}</div>
-    {{ column_right }}</div>
+      {{ content_top }}
+      
+{% if returns %}
+<div class="nf-lines">
+  {% for return in returns %}
+  <article class="nf-line is-meta">
+    <div>
+      <b>#{{ return.return_id }}</b>
+      <p class="nf-quiet">{{ return.status }} · {{ return.date_added }} · {{ column_order_id }} {{ return.order_id }}</p>
+    </div>
+    <div class="nf-line-sum"><a class="nf-pill" href="{{ return.href }}">{{ button_view }}</a></div>
+  </article>
+  {% endfor %}
 </div>
+<div class="nf-index-pager">{{ pagination }}<span class="nf-aero-zoomnote">{{ results }}</span></div>
+{% else %}
+<div class="nf-aero-card"><p>{{ text_no_results }}</p></div>
+{% endif %}
+<p><a class="nf-pill" href="{{ continue }}">{{ button_continue }}</a></p>
+
+      {{ content_bottom }}
+    </div>
+    {% if column_left or column_right %}
+    <aside class="nf-index-side"><div class="nf-aero-card">{{ column_left }}{{ column_right }}</div></aside>
+    {% endif %}
+  </div>
+</main>
+
 {{ footer }}

@@ -1,43 +1,27 @@
 {{ header }}
-<div id="checkout-checkout" class="nf-shell nf-page nf-checkout">
-  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-  <div class="nf-layout {{ column_left ? 'has-side' : '' }}">{{ column_left }}
-    <div id="content">
-  
+<main id="checkout-checkout" class="nf-aero nf-checkout">
+  <nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <header class="nf-index-head">
+    <p class="nf-aero-kicker">NORDIC FORM</p>
+    <h1>{{ heading_title }}</h1>
+  </header>
+  <div id="content" class="nf-checkout-stack">
     {{ content_top }}
-      <h1 class="nf-display">{{ heading_title }}</h1>
-      
-        {% if register or payment_address or shipping_address %}
-          
-            {% if register %}
-              <div id="checkout-register">{{ register }}</div>
-            {% endif %}
-            {% if payment_address %}
-              <div id="checkout-payment-address">{{ payment_address }}</div>
-            {% endif %}
-            {% if shipping_address %}
-              <div id="checkout-shipping-address">{{ shipping_address }}</div>
-            {% endif %}
-          
-        {% endif %}
-        <div class="col">
-          {% if shipping_method %}
-            <div id="checkout-shipping-method" class="mb-3">{{ shipping_method }}</div>
-          {% endif %}
-          <div id="checkout-payment-method" class="mb-4">{{ payment_method }}</div>
-          <div id="checkout-confirm">{{ confirm }}</div>
-        </div>
-      
-    </div>
+    {% if register %}<section class="nf-aero-card"><div id="checkout-register">{{ register }}</div></section>{% endif %}
+    {% if payment_address %}<section class="nf-aero-card"><div id="checkout-payment-address">{{ payment_address }}</div></section>{% endif %}
+    {% if shipping_address %}<section class="nf-aero-card"><div id="checkout-shipping-address">{{ shipping_address }}</div></section>{% endif %}
+    <section class="nf-aero-card">
+      {% if shipping_method %}<div id="checkout-shipping-method">{{ shipping_method }}</div>{% endif %}
+      <div id="checkout-payment-method">{{ payment_method }}</div>
+      <div id="checkout-confirm">{{ confirm }}</div>
+    </section>
     {{ content_bottom }}
   </div>
-  {{ column_right }}
-</div>
-
+  {{ column_left }}{{ column_right }}
+</main>
 <script type="text/javascript"><!--
 $(document).ready(function() {
     $('#input-comment').val('');
 });
 //--></script>
-
 {{ footer }}

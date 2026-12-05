@@ -1,58 +1,18 @@
-
-  <table class="nf-table">
-    <thead>
-      <tr>
-        <th>{{ column_product }}</th>
-        <th class="text-end">{{ column_total }}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for product in products %}
-        <tr>
-          <td>{{ product.quantity }}x <a href="{{ product.href }}">{{ product.name }}</a>
-
-            <ul class="nf-links mb-0">
-              <li>
-                <small> - {{ text_model }}: {{ product.model }}</small>
-              </li>
-              {% for option in product.option %}
-                <li>
-                  <small> - {{ option.name }}: {{ option.value }}</small>
-                </li>
-              {% endfor %}
-
-              {% if product.subscription %}
-                <li>
-                  <small> - {{ text_subscription }}: {{ product.subscription }}</small>
-                </li>
-              {% endif %}
-
-              {% if product.reward %}
-                <li>
-                  <small> - {{ text_points }}: {{ product.reward }}</small>
-                </li>
-              {% endif %}
-            </ul>
-
-          </td>
-          <td class="text-end">{{ product.total }}</td>
-        </tr>
-      {% endfor %}
-    </tbody>
-    <tfoot>
-      {% for total in totals %}
-        <tr>
-          <td class="text-end"><strong>{{ total.title }}</strong></td>
-          <td class="text-end">{{ total.text }}</td>
-        </tr>
-      {% endfor %}
-    </tfoot>
-  </table>
-
+<div class="nf-lines">
+  {% for product in products %}
+  <article class="nf-line is-meta">
+    <div>
+      <a class="nf-line-name" href="{{ product.href }}">{{ product.quantity }} × {{ product.name }}</a>
+      <p class="nf-quiet">{{ text_model }} · {{ product.model }}</p>
+      {% for option in product.option %}<p class="nf-quiet">{{ option.name }} · {{ option.value }}</p>{% endfor %}
+      {% if product.subscription %}<p class="nf-quiet">{{ text_subscription }} · {{ product.subscription }}</p>{% endif %}
+      {% if product.reward %}<p class="nf-quiet">{{ text_points }} · {{ product.reward }}</p>{% endif %}
+    </div>
+    <div class="nf-line-sum"><b>{{ product.total }}</b></div>
+  </article>
+  {% endfor %}
+  {% for total in totals %}<p class="nf-total"><span>{{ total.title }}</span><b>{{ total.text }}</b></p>{% endfor %}
+</div>
 <div id="checkout-payment">
-  {% if payment %}
-    {{ payment }}
-  {% else %}
-    <div class="text-end"><button type="button" class="nf-btn nf-btn-accent btn" disabled>{{ button_confirm }}</button></div>
-  {% endif %}
+  {% if payment %}{{ payment }}{% else %}<button type="button" class="nf-buy-go" disabled>{{ button_confirm }}</button>{% endif %}
 </div>
