@@ -5,6 +5,14 @@
 .nf-page {
   min-height: 60vh;
   padding: 1.5rem 0 4rem;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+/* Off-canvas chrome must never widen the document */
+#nf-overlays {
+  position: relative;
+  z-index: var(--nf-z-overlay);
 }
 
 .nf-page-head {
@@ -118,13 +126,21 @@
 /* Cookie + tabbar */
 .nf-cookie {
   position: fixed; left: 1rem; right: 1rem; bottom: calc(1rem + var(--nf-mobile-tabbar, 0px));
-  z-index: 85; background: #111; color: #fff; border-radius: 14px; padding: 14px 16px;
+  z-index: 55; background: #111; color: #fff; border-radius: 14px; padding: 14px 16px;
   display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
   box-shadow: var(--nf-shadow);
   font-size: 12px;
+  pointer-events: auto;
+}
+@media (max-width: 1023px) {
+  /* Sit above tabbar but below mobile buy bar conflict — stack above buy bar */
+  .nf-cookie { bottom: calc(56px + 72px + 0.75rem); }
 }
 @media (min-width: 768px) {
   .nf-cookie { left: auto; width: min(420px, calc(100% - 2rem)); right: 1.25rem; bottom: 1.25rem; }
+}
+@media (min-width: 1024px) {
+  .nf-cookie { z-index: 85; }
 }
 .nf-tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
@@ -254,11 +270,19 @@
   display: grid; gap: 1.25rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+@media (max-width: 359px) {
+  .nf-product-grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (min-width: 768px) {
   .nf-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1280px) {
   .nf-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.nf-product,
+.nf-product__body,
+.nf-product__footer {
+  min-width: 0;
 }
 .nf-product-grid.is-list {
   grid-template-columns: 1fr;
@@ -280,12 +304,19 @@
   position: fixed; left: 0; right: 0; bottom: 56px; z-index: 45;
   display: none; gap: 8px; padding: 10px 12px; background: rgba(255,255,255,.96);
   border-top: 1px solid var(--nf-hairline); backdrop-filter: blur(8px);
+  max-width: 100vw;
+  box-sizing: border-box;
 }
 @media (max-width: 1023px) {
   .nf-mobile-buy { display: flex; }
+  body.nf-body { padding-bottom: calc(56px + 64px); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nf-mobile-buy { bottom: 0; }
+  body.nf-body { padding-bottom: 72px; }
 }
 @media (min-width: 768px) {
-  .nf-mobile-buy { bottom: 0; }
+  .nf-tabbar { display: none !important; }
 }
 
 /* Checkout accordion */

@@ -258,7 +258,7 @@
 
     /* ——— Reveal ——— */
     initReveal() {
-      const nodes = this.qsa(".nf-reveal");
+      const nodes = this.qsa(".nf-reveal:not(.is-visible)");
       if (!nodes.length) return;
       if (this.prefersReducedMotion() || !("IntersectionObserver" in global)) {
         nodes.forEach((n) => n.classList.add("is-visible"));
@@ -273,9 +273,18 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        { threshold: 0.08, rootMargin: "0px 0px -8px 0px" }
       );
-      nodes.forEach((n) => io.observe(n));
+      nodes.forEach((n) => {
+        const r = n.getBoundingClientRect();
+        const vh = global.innerHeight || document.documentElement.clientHeight;
+        // Mark already-on-screen nodes immediately (avoids blank product grids)
+        if (r.top < vh && r.bottom > 0 && r.height > 0) {
+          n.classList.add("is-visible");
+        } else {
+          io.observe(n);
+        }
+      });
     },
 
     /* ——— Gallery slider (docs / theme) ——— */

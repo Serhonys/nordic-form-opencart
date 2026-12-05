@@ -11,19 +11,20 @@
 
 Independent multi-page store under `prototype/` (no Twig, no server settings persistence).
 
-| Area | Path |
+### Done — Stage 6 visual baseline (~23:00 Europe/Warsaw)
+
+Playwright audit across 1920→320; critical overflow / blank-card / overlay / cookie fixes applied.
+
+| Deliverable | Path |
 |---|---|
-| Store root | `/agent/repos/nordic-form-opencart/prototype/` |
-| Pages (53) | `/agent/repos/nordic-form-opencart/prototype/pages/` |
-| Inventory | `/agent/repos/nordic-form-opencart/prototype/PAGE_INVENTORY.md` |
-| Mock data | `/agent/repos/nordic-form-opencart/prototype/mock-data/catalog.js` |
-| Chrome / PDP / catalog JS | `/agent/repos/nordic-form-opencart/prototype/scripts/` |
-| Store CSS | `/agent/repos/nordic-form-opencart/prototype/styles/store.css` |
-| README | `/agent/repos/nordic-form-opencart/prototype/README.md` |
+| Audit report (user-facing) | `/cursor/stores/bc-0f10f417-48fa-4521-97eb-c07f23618729/docs/VISUAL_AUDIT_STAGE6.md` |
+| Screenshots | `/agent/repos/nordic-form-opencart/screenshots/stage6/` |
+| Key media | `/cursor/stores/bc-0f10f417-48fa-4521-97eb-c07f23618729/media/stage6/` |
+| Audit runner | `/agent/repos/nordic-form-opencart/screenshots/stage6/audit.mjs` |
 
-Reuses `/agent/repos/nordic-form-opencart/design-system/` (no token duplication).
+**Visual baseline: LOCKED** for HTML store → Twig parity target. No Twig started.
 
-**Serve locally (repo root):**
+### Serve locally
 
 ```bash
 cd /agent/repos/nordic-form-opencart
@@ -34,9 +35,10 @@ python3 -m http.server 8765 --bind 127.0.0.1
 ### Shipped
 
 - Stage 1: https://github.com/Serhonys/nordic-form-opencart/pull/1
-- Stage 3: https://github.com/Serhonys/nordic-form-opencart/pull/2 (`cursor/design-system-stage3-5f07`)
-- Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3 (`cursor/html-store-stage4-5f07`, stacked on #2)
+- Stage 3: https://github.com/Serhonys/nordic-form-opencart/pull/2
+- Stage 4: https://github.com/Serhonys/nordic-form-opencart/pull/3
+- Stage 6: https://github.com/Serhonys/nordic-form-opencart/pull/6 (`cursor/visual-audit-stage6-5f07` → Stage 4)
 
 ### Next
 
-- Stage 5: Twig theme + `oc_setting` persistence on ocStore 3.0.4.1.
+- Stage 5: Twig theme + `oc_setting` persistence — match locked Stage 6 baseline.
