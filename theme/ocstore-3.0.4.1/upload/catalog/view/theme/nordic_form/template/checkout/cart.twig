@@ -1,11 +1,24 @@
 {{ header }}
-<main id="checkout-cart" class="nf-doc">
+<main id="checkout-cart" class="nf-shell nf-page nf-doc">
   <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
   {% if attention %}<div class="alert alert-info">{{ attention }}</div>{% endif %}
   {% if success %}<div class="alert alert-success">{{ success }}</div>{% endif %}
   {% if error_warning %}<div class="alert alert-danger">{{ error_warning }}</div>{% endif %}
-  <h1>{{ heading_title }}</h1>
+
+  <div class="nf-page-head">
+    <h1>{{ heading_title }}</h1>
+  </div>
+
   {{ content_top }}
+
+  {% if not products and not vouchers %}
+  <div class="nf-plane" style="padding:1rem">
+    <div class="nf-empty">
+      <p>{{ text_cart_empty|default(text_empty) }}</p>
+      <a class="nf-btn nf-btn--accent" href="{{ continue }}">{{ text_continue_shopping|default(button_shopping) }}</a>
+    </div>
+  </div>
+  {% else %}
   <form class="nf-cart-doc" action="{{ action }}" method="post" enctype="multipart/form-data">
     <div class="nf-lines">
       {% for product in products %}
@@ -34,16 +47,21 @@
         <div class="nf-line-sum"><b>{{ voucher.amount }}</b><button type="button" class="nf-pill" onclick="voucher.remove('{{ voucher.key }}');">{{ button_remove }}</button></div>
       </article>
       {% endfor %}
-      {% if not products and not vouchers %}<p class="nf-quiet">{{ text_empty|default('') }}</p>{% endif %}
     </div>
-    <aside class="nf-sheet nf-sheet-static">
-      {% if modules %}{{ text_next_choice }}{% for module in modules %}<div class="nf-module">{{ module }}</div>{% endfor %}{% endif %}
+    <aside class="nf-sheet nf-sheet-static nf-cart-aside">
+      {% if modules %}
+      <div class="nf-cart-tools">
+        {% for module in modules %}<div class="nf-cart-tool">{{ module }}</div>{% endfor %}
+      </div>
+      {% endif %}
       {% for total in totals %}<p class="nf-total"><span>{{ total.title }}</span><b>{{ total.text }}</b></p>{% endfor %}
       <button class="nf-pill" type="submit">{{ button_update }}</button>
       <a class="nf-buy-go" href="{{ checkout }}">{{ button_checkout }}</a>
       <a class="nf-quiet" href="{{ continue }}">{{ button_shopping }}</a>
     </aside>
   </form>
+  {% endif %}
+
   {{ content_bottom }}
 </main>
 {{ footer }}

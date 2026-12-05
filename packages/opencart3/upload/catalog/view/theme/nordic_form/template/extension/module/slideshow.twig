@@ -1,4 +1,17 @@
-<div class="nf-slideshow swiper-viewport"><div id="slideshow{{ module }}" class="swiper-container"><div class="swiper-wrapper">{% for banner in banners %}<div class="swiper-slide">{% if banner.link %}<a href="{{ banner.link }}"><img src="{{ banner.image }}" alt="{{ banner.title }}" /></a>{% else %}<img src="{{ banner.image }}" alt="{{ banner.title }}" />{% endif %}</div>{% endfor %}</div></div></div>
+{# Kept for OC layout modules; sits below NF banner/category rails on home #}
+<section class="nf-section nf-slideshow-wrap">
+  <div class="nf-slideshow swiper-viewport">
+    <div id="slideshow{{ module }}" class="swiper-container">
+      <div class="swiper-wrapper">
+        {% for banner in banners %}
+        <div class="swiper-slide">
+          {% if banner.link %}<a href="{{ banner.link }}"><img src="{{ banner.image }}" alt="{{ banner.title }}" /></a>{% else %}<img src="{{ banner.image }}" alt="{{ banner.title }}" />{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
 <script>
 $('#slideshow{{ module }}').swiper({ mode:'horizontal', slidesPerView:1, spaceBetween:16, autoplay:2500, loop:true });
 </script>

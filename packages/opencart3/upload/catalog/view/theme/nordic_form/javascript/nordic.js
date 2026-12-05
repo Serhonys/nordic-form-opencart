@@ -162,12 +162,38 @@
   var cok = qs('[data-nf-cookie]');
   if (cok) cok.addEventListener('click', function () { localStorage.setItem('nf_cookie_ok', '1'); if (cookie) cookie.style.display = 'none'; });
 
-  qsa('#grid-view, #list-view').forEach(function (b) {
+  qsa('#grid-view, #list-view, [data-view]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var grid = qs('#nf-product-grid');
+      var grid = qs('#nf-product-grid') || qs('#nf-index-grid');
       if (!grid) return;
-      grid.classList.toggle('is-list', b.id === 'list-view');
+      var list = b.id === 'list-view' || b.getAttribute('data-view') === 'list';
+      grid.classList.toggle('is-list', list);
+      qsa('#grid-view, #list-view, [data-view]').forEach(function (x) {
+        x.classList.toggle('is-active', x === b);
+      });
     });
+  });
+
+  qsa('[data-nf-open-filters]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var panel = qs('[data-nf-filters-panel]');
+      if (panel) panel.classList.toggle('is-open-mobile');
+    });
+  });
+
+  function applyCatalogFilters() {
+    var stockOnly = qs('[data-nf-filter-stock]');
+    var saleOnly = qs('[data-nf-filter-special]');
+    var wantStock = stockOnly && stockOnly.checked;
+    var wantSale = saleOnly && saleOnly.checked;
+    qsa('.nf-product-slot, #nf-product-grid > .nf-product').forEach(function (slot) {
+      var isSale = slot.classList.contains('is-sale') || !!slot.querySelector('.nf-product__badge, .nf-badge');
+      var hide = (wantSale && !isSale);
+      slot.style.display = hide ? 'none' : '';
+    });
+  }
+  qsa('[data-nf-filter-stock], [data-nf-filter-special]').forEach(function (el) {
+    el.addEventListener('change', applyCatalogFilters);
   });
 
   qsa('[data-nf-search-toggle]').forEach(function (b) {

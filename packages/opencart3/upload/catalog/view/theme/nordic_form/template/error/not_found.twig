@@ -1,16 +1,27 @@
 {{ header }}
-<main id="error-not-found" class="nf-aero">
-  <div class="nf-aero-top"><nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav></div>
-  <div class="nf-home-stage">
-    <figure class="nf-aero-shot nf-aero-hero"><div class="nf-home-photo" style="background-image:url('https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1400&q=80')"></div><figcaption><span>404</span></figcaption></figure>
-    <div class="nf-home-copy">
-      <div>
-        <p class="nf-aero-kicker">NORDIC FORM</p>
-        <h1>{{ heading_title }}</h1>
-        <p class="nf-aero-lead">{{ text_error }}</p>
-      </div>
-      <a class="nf-buy-go" href="{{ continue }}">{{ button_continue }}</a>
+{% if nf_empty_cart %}
+<main id="checkout-cart" class="nf-shell nf-page nf-doc">
+  <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+  <div class="nf-page-head">
+    <h1>{{ heading_title }}</h1>
+  </div>
+  <div class="nf-plane" style="padding:1rem">
+    <div class="nf-empty">
+      <p>{{ text_cart_empty|default(text_error) }}</p>
+      <a class="nf-btn nf-btn--accent" href="{{ continue }}">{{ text_continue_shopping|default(button_continue) }}</a>
     </div>
   </div>
 </main>
+{% else %}
+<main id="error-not-found" class="nf-shell nf-page">
+  <div class="nf-page-head">
+    <nav class="nf-crumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
+    <h1>{{ heading_title }}</h1>
+  </div>
+  <div class="nf-empty">
+    <p>{{ text_error }}</p>
+    <a class="nf-btn nf-btn--accent" href="{{ continue }}">{{ button_continue }}</a>
+  </div>
+</main>
+{% endif %}
 {{ footer }}

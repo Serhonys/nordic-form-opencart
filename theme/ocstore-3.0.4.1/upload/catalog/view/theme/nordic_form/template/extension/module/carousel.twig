@@ -1,1 +1,7 @@
-<div class="nf-grid" id="carousel{{ module }}">{% for banner in banners %}<div><a href="{{ banner.link }}"><img src="{{ banner.image }}" alt="{{ banner.title }}" style="border-radius:14px" /></a></div>{% endfor %}</div>
+<section class="nf-section nf-carousel-brands">
+  <div class="nf-man-row" id="carousel{{ module }}">
+    {% for banner in banners %}
+    <a href="{{ banner.link|default('#') }}">{% if banner.image %}<img src="{{ banner.image }}" alt="{{ banner.title }}" style="max-height:40px;width:auto" />{% else %}{{ banner.title }}{% endif %}</a>
+    {% endfor %}
+  </div>
+</section>

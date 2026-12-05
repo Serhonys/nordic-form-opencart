@@ -17,7 +17,14 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			'text_add_interior','text_kit','text_all_photos','text_studio','text_detail',
 			'text_interior','text_zoom_note','text_tab_ship','text_ship_body','text_hero_fallback',
 			'text_hero_lede','text_mobile_nav','text_archive','text_tab_desc','text_tab_spec',
-			'text_tab_plan','text_tab_rev','text_spec_empty','text_viewed','text_view'
+			'text_tab_plan','text_tab_rev','text_spec_empty','text_viewed','text_view',
+			'text_categories','text_all','text_featured','text_new','text_specials','text_view_all',
+			'text_manufacturers','text_brands_all','text_banner_archive','text_banner_archive_meta',
+			'text_banner_catalog','text_banner_catalog_meta','text_banner_journal','text_banner_journal_meta',
+			'text_usp_1_title','text_usp_1_text','text_usp_2_title','text_usp_2_text',
+			'text_usp_3_title','text_usp_3_text','text_usp_4_title','text_usp_4_text',
+			'text_filters','text_availability','text_in_stock','text_on_sale','text_sort','text_show',
+			'text_grid','text_list','text_cart_empty','text_continue_shopping'
 		) as $key) {
 			if (!isset($data[$key])) {
 				$data[$key] = $this->language->get($key);
@@ -35,9 +42,52 @@ class ControllerExtensionThemeNordicForm extends Controller {
 
 		// OC Twig ArrayLoader cannot {% include %} sibling templates — pre-render cards.
 		$this->hydrateProductCards($route, $data);
+		$this->hydrateHome($route, $data);
+		$this->hydrateCategory($route, $data);
+		$this->hydrateEmptyCart($route, $data);
 
 		if ($route === 'common/footer' && !empty($data['nf']['viewed'])) {
 			$data['nf_viewed'] = $this->load->controller('extension/module/nordic_viewed');
+		}
+	}
+
+	/**
+	 * ocStore renders empty cart via error/not_found — flag Stage 6 empty composition.
+	 */
+	protected function hydrateEmptyCart($route, &$data) {
+		if ($route !== 'error/not_found') {
+			return;
+		}
+
+		$is_cart = false;
+		if (!empty($data['breadcrumbs']) && is_array($data['breadcrumbs'])) {
+			foreach ($data['breadcrumbs'] as $crumb) {
+				if (!empty($crumb['href']) && strpos($crumb['href'], 'route=checkout/cart') !== false) {
+					$is_cart = true;
+					break;
+				}
+			}
+		}
+
+		if (!$is_cart && isset($this->request->get['route']) && $this->request->get['route'] === 'checkout/cart') {
+			$is_cart = true;
+		}
+
+		if (!$is_cart) {
+			return;
+		}
+
+		$this->load->language('checkout/cart');
+		$data['nf_empty_cart'] = true;
+		$data['heading_title'] = $this->language->get('heading_title');
+		if (empty($data['text_cart_empty'])) {
+			$data['text_cart_empty'] = $this->language->get('text_empty');
+		}
+		if (empty($data['text_continue_shopping'])) {
+			$data['text_continue_shopping'] = $this->language->get('button_shopping');
+		}
+		if (empty($data['continue'])) {
+			$data['continue'] = $this->url->link('common/home');
 		}
 	}
 
@@ -70,6 +120,113 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			}
 		}
 		return $this->publishedConfig();
+	}
+
+	/** Stage 6 home modules: banners, category tiles, manufacturers, USPs (OC catalog data). */
+	protected function hydrateHome($route, &$data) {
+		if ($route !== 'common/home') {
+			return;
+		}
+
+		$lang = $this->language;
+		$special = $this->url->link('product/special');
+		$home = $this->url->link('common/home');
+		$contact = $this->url->link('information/contact');
+
+		if (!isset($data['nf_banners'])) {
+			$data['nf_banners'] = array(
+				array(
+					'title' => $lang->get('text_banner_archive'),
+					'meta'  => $lang->get('text_banner_archive_meta'),
+					'href'  => $special,
+					'dark'  => true
+				),
+				array(
+					'title' => $lang->get('text_banner_catalog'),
+					'meta'  => $lang->get('text_banner_catalog_meta'),
+					'href'  => $this->url->link('product/category', 'path=20'),
+					'dark'  => false
+				),
+				array(
+					'title' => $lang->get('text_banner_journal'),
+					'meta'  => $lang->get('text_banner_journal_meta'),
+					'href'  => $this->url->link('blog/latest'),
+					'dark'  => false
+				)
+			);
+		}
+
+		if (!isset($data['nf_home_categories'])) {
+			$data['nf_home_categories'] = array();
+			$this->load->model('catalog/category');
+			$top = $this->model_catalog_category->getCategories(0);
+			$count = 0;
+			foreach ($top as $category) {
+				if ($count >= 6) {
+					break;
+				}
+				$data['nf_home_categories'][] = array(
+					'name' => $category['name'],
+					'href' => $this->url->link('product/category', 'path=' . $category['category_id'])
+				);
+				$count++;
+			}
+		}
+
+		if (!isset($data['nf_manufacturers'])) {
+			$data['nf_manufacturers'] = array();
+			$this->load->model('catalog/manufacturer');
+			$mans = $this->model_catalog_manufacturer->getManufacturers(array('sort' => 'name', 'order' => 'ASC'));
+			$n = 0;
+			foreach ($mans as $man) {
+				if ($n >= 8) {
+					break;
+				}
+				$data['nf_manufacturers'][] = array(
+					'name' => $man['name'],
+					'href' => $this->url->link('product/manufacturer/info', 'manufacturer_id=' . (int)$man['manufacturer_id'])
+				);
+				$n++;
+			}
+		}
+
+		if (!isset($data['nf_usps'])) {
+			$data['nf_usps'] = array(
+				array('title' => $lang->get('text_usp_1_title'), 'text' => $lang->get('text_usp_1_text')),
+				array('title' => $lang->get('text_usp_2_title'), 'text' => $lang->get('text_usp_2_text')),
+				array('title' => $lang->get('text_usp_3_title'), 'text' => $lang->get('text_usp_3_text')),
+				array('title' => $lang->get('text_usp_4_title'), 'text' => $lang->get('text_usp_4_text'))
+			);
+		}
+
+		if (!isset($data['nf_home_links'])) {
+			$data['nf_home_links'] = array(
+				'categories'    => $this->url->link('product/category', 'path=20'),
+				'special'       => $special,
+				'manufacturers' => $this->url->link('product/manufacturer'),
+				'home'          => $home,
+				'contact'       => $contact
+			);
+		}
+	}
+
+	/** Category chips for Stage 6 filter bar (child / sibling categories). */
+	protected function hydrateCategory($route, &$data) {
+		if ($route !== 'product/category') {
+			return;
+		}
+
+		if (!isset($data['nf_filter_chips'])) {
+			$data['nf_filter_chips'] = array();
+			if (!empty($data['categories']) && is_array($data['categories'])) {
+				foreach ($data['categories'] as $cat) {
+					$data['nf_filter_chips'][] = array(
+						'name' => $cat['name'],
+						'href' => $cat['href']
+					);
+				}
+			}
+		}
 	}
 
 	protected function hydrateProductCards($route, &$data) {

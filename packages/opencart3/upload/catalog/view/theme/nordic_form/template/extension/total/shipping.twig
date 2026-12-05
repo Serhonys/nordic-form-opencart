@@ -1,10 +1,6 @@
-<div class="panel panel-default">
-  <div class="panel-heading nf-step">
-    <h4 class="panel-title"><a href="#collapse-shipping" class="accordion-toggle" data-toggle="collapse" data-parent="#accordion">{{ heading_title }} <i class="fa fa-caret-down"></i></a></h4>
-  </div>
-  <div id="collapse-shipping" class="panel-collapse collapse">
-    
-      <p>{{ text_shipping }}</p>
+<div class="nf-cart-tool-block">
+      <label class="nf-label">{{ heading_title }}</label>
+      <p class="nf-quiet">{{ text_shipping }}</p>
       
         <div class="nf-field form-group required">
           <label class="nf-label" for="input-country">{{ entry_country }}</label>
@@ -209,6 +205,4 @@ $('select[name=\'country_id\']').on('change', function() {
 
 $('select[name=\'country_id\']').trigger('change');
 //--></script>
-    
-  </div>
 </div>

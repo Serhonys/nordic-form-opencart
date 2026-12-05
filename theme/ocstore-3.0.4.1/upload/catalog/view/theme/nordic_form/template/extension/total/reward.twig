@@ -1,16 +1,10 @@
-<div class="panel panel-default">
-  <div class="panel-heading nf-step">
-    <h4 class="panel-title"><a href="#collapse-reward" class="accordion-toggle" data-toggle="collapse" data-parent="#accordion">{{ heading_title }} <i class="fa fa-caret-down"></i></a></h4>
+<div class="nf-cart-tool-block">
+  <label class="nf-label" for="input-reward">{{ heading_title }}</label>
+  <div class="nf-row" style="gap:8px;align-items:stretch">
+    <input type="text" name="reward" value="{{ reward }}" placeholder="{{ entry_reward }}" id="input-reward" class="nf-input" style="flex:1" />
+    <input type="button" value="{{ button_reward }}" id="button-reward" data-loading-text="{{ text_loading }}" class="nf-btn nf-btn--accent btn" />
   </div>
-  <div id="collapse-reward" class="panel-collapse collapse">
-    
-      <label class="nf-label" for="input-reward">{{ entry_reward }}</label>
-      
-        <input type="text" name="reward" value="{{ reward }}" placeholder="{{ entry_reward }}" id="input-reward" class="nf-input" />
-        <span class="input-group-btn">
-        <input type="submit" value="{{ button_reward }}" id="button-reward" data-loading-text="{{ text_loading }}"  class="nf-btn nf-btn-accent btn" />
-        </span>
-      <script type="text/javascript"><!--
+  <script type="text/javascript"><!--
 $('#button-reward').on('click', function() {
 	$.ajax({
 		url: 'index.php?route=extension/total/reward/reward',
@@ -27,8 +21,7 @@ $('#button-reward').on('click', function() {
 			$('.alert-dismissible').remove();
 
 			if (json['error']) {
-				$('.breadcrumb').after('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + '<button type="button" class="close" data-dismiss="alert">&times;</button></div>');
-
+				$('.breadcrumb, .nf-crumbs').first().after('<div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> ' + json['error'] + '<button type="button" class="close" data-dismiss="alert">&times;</button></div>');
 				$('html, body').animate({ scrollTop: 0 }, 'slow');
 			}
 
@@ -42,6 +35,4 @@ $('#button-reward').on('click', function() {
 	});
 });
 //--></script>
-    
-  </div>
 </div>

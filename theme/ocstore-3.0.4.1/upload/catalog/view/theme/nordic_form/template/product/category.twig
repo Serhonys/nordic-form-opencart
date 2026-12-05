@@ -1,61 +1,98 @@
 {{ header }}
-<main id="product-category" class="nf-catalog-page">
-  <div class="nf-shell">
+<main id="product-category" class="nf-shell nf-page" data-mode="category">
+  <div class="nf-page-head">
     <nav class="nf-crumbs" aria-label="breadcrumbs">{% for breadcrumb in breadcrumbs %}<a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a>{% if not loop.last %}<span>/</span>{% endif %}{% endfor %}</nav>
-    <header class="nf-section__head" style="margin-top:1.5rem">
-      <h1>{{ heading_title }}</h1>
-      {% if compare %}<a id="compare-total" href="{{ compare }}">{{ text_compare }}</a>{% endif %}
-    </header>
-    <div class="nf-index {{ column_left or column_right ? '' : 'is-wide' }}" id="content">
-      <div>
-        {{ content_top }}
-        {% if thumb or description %}
-        <div class="nf-catalog-intro">
-          {% if thumb %}<img src="{{ thumb }}" alt="{{ heading_title }}" class="nf-catalog-intro__img" />{% endif %}
-          {% if description %}<div class="nf-lede">{{ description }}</div>{% endif %}
+    <h1>{{ heading_title }}</h1>
+    {% if results %}<p class="nf-lede">{{ results }}</p>{% endif %}
+  </div>
+
+  <div class="nf-filter-bar nf-no-scrollbar" style="margin-bottom:12px">
+    <button type="button" class="nf-btn nf-btn--ghost nf-btn--sm" data-nf-open-filters>{{ text_filters }}</button>
+    {% if nf_filter_chips %}
+      {% for chip in nf_filter_chips %}
+      <a class="nf-chip" href="{{ chip.href }}">{{ chip.name }}</a>
+      {% endfor %}
+    {% elseif categories %}
+      {% for category in categories %}
+      <a class="nf-chip" href="{{ category.href }}">{{ category.name }}</a>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="nf-catalog-layout" id="content">
+    <aside class="nf-filters-panel" id="nf-filters-panel" data-nf-filters-panel>
+      <div class="nf-filters">
+        <div class="nf-filters__group">
+          <h3 class="nf-filters__title">{{ text_availability }}</h3>
+          <label class="nf-check"><input type="checkbox" data-nf-filter-stock /><span class="nf-check__box"></span><span>{{ text_in_stock }}</span></label>
+          <label class="nf-check" style="margin-top:8px"><input type="checkbox" data-nf-filter-special /><span class="nf-check__box"></span><span>{{ text_on_sale }}</span></label>
         </div>
-        {% endif %}
-        {% if categories %}
-        <div class="nf-cat-tiles" style="margin-bottom:1.5rem">
-          {% for category in categories %}
-          <a class="nf-cat-tile" href="{{ category.href }}"><span>{{ category.name }}</span></a>
-          {% endfor %}
-        </div>
-        {% endif %}
-        {% if products %}
-        {% if sorts or limits %}
-        <div class="nf-toolbar nf-row-wrap" style="margin-bottom:1rem;gap:8px">
-          {% if sorts %}
-          <div class="nf-aero-filterset">
-            {% for sorts in sorts %}<a href="{{ sorts.href }}" class="{{ sorts.value == '%s-%s'|format(sort, order) ? 'is-on' : '' }}">{{ sorts.text }}</a>{% endfor %}
+        {% if categories and not column_left %}
+        <div class="nf-filters__group">
+          <h3 class="nf-filters__title">{{ text_categories }}</h3>
+          <div class="nf-stack-sm">
+            {% for category in categories %}
+            <a href="{{ category.href }}">{{ category.name }}</a>
+            {% endfor %}
           </div>
+        </div>
+        {% endif %}
+        {{ column_left }}
+      </div>
+    </aside>
+
+    <div>
+      {{ content_top }}
+      {% if thumb or description %}
+      <div class="nf-catalog-intro" style="margin-bottom:1rem">
+        {% if thumb %}<img src="{{ thumb }}" alt="{{ heading_title }}" class="nf-catalog-intro__img" />{% endif %}
+        {% if description %}<div class="nf-lede">{{ description }}</div>{% endif %}
+      </div>
+      {% endif %}
+
+      {% if products %}
+      <div class="nf-toolbar">
+        <div class="nf-row-wrap">
+          {% if sorts %}
+          <label class="nf-label">{{ text_sort }}
+            <select class="nf-select" data-nf-sort style="width:auto;display:inline-block;margin-left:6px" onchange="location=this.value">
+              {% for sorts in sorts %}
+              <option value="{{ sorts.href }}"{% if sorts.value == '%s-%s'|format(sort, order) %} selected="selected"{% endif %}>{{ sorts.text }}</option>
+              {% endfor %}
+            </select>
+          </label>
           {% endif %}
           {% if limits %}
-          <div class="nf-aero-filterset">
-            {% for limits in limits %}<a href="{{ limits.href }}" class="{{ limits.value == limit ? 'is-on' : '' }}">{{ limits.text }}</a>{% endfor %}
-          </div>
+          <label class="nf-label">{{ text_show }}
+            <select class="nf-select" data-nf-limit style="width:auto;display:inline-block;margin-left:6px" onchange="location=this.value">
+              {% for limits in limits %}
+              <option value="{{ limits.href }}"{% if limits.value == limit %} selected="selected"{% endif %}>{{ limits.text }}</option>
+              {% endfor %}
+            </select>
+          </label>
           {% endif %}
-          {% if results %}<span class="nf-muted nf-mono" style="font-size:11px">{{ results }}</span>{% endif %}
         </div>
-        {% endif %}
-        {# Cards pre-rendered via extension/theme/nordic_form (OC ArrayLoader cannot {% include %}) #}
-        <div class="nf-product-grid" id="nf-index-grid">
-          {% for product in products %}
-          {{ product.nf_card|default('') }}
-          {% endfor %}
+        <div class="nf-btn-group" data-nf-press-group>
+          <button type="button" class="nf-pill is-active" id="grid-view" data-view="grid">{{ text_grid }}</button>
+          <button type="button" class="nf-pill" id="list-view" data-view="list">{{ text_list }}</button>
         </div>
-        <div class="nf-index-pager">{{ pagination }}</div>
-        {% elseif not categories %}
-        <div class="nf-empty">
-          <p class="nf-title">{{ text_empty }}</p>
-          {% if continue %}<a class="nf-btn nf-btn--accent" href="{{ continue }}">{{ button_continue }}</a>{% endif %}
-        </div>
-        {% endif %}
-        {{ content_bottom }}
       </div>
-      {% if column_left or column_right %}
-      <aside class="nf-index-side">{{ column_left }}{{ column_right }}</aside>
+
+      {# Cards pre-rendered via extension/theme/nordic_form (OC ArrayLoader cannot {% include %}) #}
+      <div class="nf-product-grid" id="nf-product-grid">
+        {% for product in products %}
+        <div class="nf-product-slot{% if product.special %} is-sale{% endif %}" data-nf-stock="1">{{ product.nf_card|default('') }}</div>
+        {% endfor %}
+      </div>
+      <div class="nf-index-pager" style="margin-top:1.5rem">{{ pagination }}</div>
+      {% elseif not categories %}
+      <div class="nf-empty">
+        <p class="nf-title">{{ text_empty }}</p>
+        {% if continue %}<a class="nf-btn nf-btn--accent" href="{{ continue }}">{{ button_continue }}</a>{% endif %}
+      </div>
       {% endif %}
+      {{ content_bottom }}
+      {{ column_right }}
     </div>
   </div>
 </main>
