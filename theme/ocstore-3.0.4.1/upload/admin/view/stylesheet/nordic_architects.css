@@ -1,0 +1,333 @@
+/**
+ * NORDIC FORM Theme Architects — admin-scoped studio shell (Stage 5 parity).
+ * All selectors under #nf-architects-studio — do not touch catalog CSS.
+ */
+
+#nf-architects-studio {
+  margin-top: 22px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  overflow: hidden;
+  color: #111;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+#nf-architects-studio .nf-arch__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #fafafa;
+  border-bottom: 1px solid #e5e5e5;
+  flex-wrap: wrap;
+}
+
+#nf-architects-studio .nf-arch__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+#nf-architects-studio .nf-arch__brand-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+#nf-architects-studio .nf-arch__brand-sub {
+  font-size: 10px;
+  color: #737373;
+  font-family: ui-monospace, monospace;
+}
+
+#nf-architects-studio .nf-arch__badge {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  white-space: nowrap;
+}
+
+#nf-architects-studio .nf-arch__dirty {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #111;
+  color: #fff;
+}
+
+#nf-architects-studio .nf-arch__dirty[hidden] {
+  display: none !important;
+}
+
+#nf-architects-studio .nf-arch__diff {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  color: #737373;
+}
+
+#nf-architects-studio .nf-arch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+#nf-architects-studio .nf-arch__btn {
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #e5e5e5;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  color: #111;
+  display: inline-flex;
+  align-items: center;
+}
+
+#nf-architects-studio .nf-arch__btn--quiet {
+  background: #fafafa;
+}
+
+#nf-architects-studio .nf-arch__btn--accent {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+#nf-architects-studio .nf-arch__btn--publish {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #fff;
+}
+
+#nf-architects-studio .nf-arch__workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 560px;
+}
+
+@media (min-width: 1100px) {
+  #nf-architects-studio .nf-arch__workspace {
+    grid-template-columns: minmax(300px, 400px) 1fr;
+    min-height: 640px;
+  }
+}
+
+#nf-architects-studio .nf-arch__sidebar {
+  background: #fff;
+  border-right: 1px solid #e5e5e5;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 720px;
+}
+
+#nf-architects-studio .nf-arch__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+#nf-architects-studio .nf-arch__tab {
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #525252;
+}
+
+#nf-architects-studio .nf-arch__tab.is-on {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+#nf-architects-studio .nf-arch__panel {
+  flex: 1;
+  overflow: auto;
+  padding: 12px 12px 28px;
+}
+
+#nf-architects-studio .nf-arch__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+#nf-architects-studio .nf-arch__fields .nf-field {
+  margin: 0;
+}
+
+#nf-architects-studio .nf-arch__fields .nf-field span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#nf-architects-studio .nf-arch__fields .nf-field input,
+#nf-architects-studio .nf-arch__fields .nf-field select,
+#nf-architects-studio .nf-arch__fields .nf-field textarea {
+  width: 100%;
+  height: 42px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fff;
+  box-shadow: none;
+  font-size: 12px;
+}
+
+#nf-architects-studio .nf-arch__fields .nf-field textarea {
+  height: auto;
+  padding: 10px 12px;
+  font-family: ui-monospace, monospace;
+}
+
+#nf-architects-studio .nf-arch__json-wrap {
+  margin-top: 4px;
+}
+
+#nf-architects-studio .nf-arch__json-wrap textarea {
+  width: 100%;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 320px;
+}
+
+#nf-architects-studio .nf-arch__help {
+  font-size: 12px;
+  color: #737373;
+  margin: 0 0 12px;
+}
+
+#nf-architects-studio .nf-arch__status {
+  font-size: 12px;
+  color: #737373;
+  margin: 0;
+}
+
+#nf-architects-studio .nf-arch__preview-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #e8e8e6;
+}
+
+#nf-architects-studio .nf-arch__preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+#nf-architects-studio .nf-arch__preview-label {
+  font-family: ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #a3a3a3;
+  text-transform: uppercase;
+}
+
+#nf-architects-studio .nf-arch__vp {
+  display: inline-flex;
+  gap: 4px;
+}
+
+#nf-architects-studio .nf-arch__vp button {
+  border: 1px solid #e5e5e5;
+  background: #fafafa;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #525252;
+}
+
+#nf-architects-studio .nf-arch__vp button.is-on {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+#nf-architects-studio .nf-arch__page-select {
+  height: 32px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 0 8px;
+  font-size: 12px;
+  background: #fff;
+  min-width: 160px;
+}
+
+#nf-architects-studio .nf-arch__preview-stage {
+  flex: 1;
+  min-height: 480px;
+  overflow: auto;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+#nf-architects-studio .nf-arch__frame-shell {
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(17, 17, 17, 0.08);
+  overflow: hidden;
+  transition: max-width 0.25s ease;
+  width: 100%;
+  max-width: 1360px;
+  height: 560px;
+}
+
+#nf-architects-studio .nf-arch__frame-shell[data-vp="tablet"] {
+  max-width: 768px;
+}
+
+#nf-architects-studio .nf-arch__frame-shell[data-vp="mobile"] {
+  max-width: 390px;
+}
+
+#nf-architects-studio .nf-arch__frame-shell iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fafafa;
+}
+
+@media (max-width: 1099px) {
+  #nf-architects-studio .nf-arch__sidebar {
+    max-height: 420px;
+    border-right: 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+}

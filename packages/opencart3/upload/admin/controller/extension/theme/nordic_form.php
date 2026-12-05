@@ -63,7 +63,8 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			'newsletter' => '1',
 			'custom_css' => '',
 			'config' => '',
-			'draft' => ''
+			'draft' => '',
+			'preview_token' => ''
 		);
 	}
 
@@ -117,6 +118,13 @@ class ControllerExtensionThemeNordicForm extends Controller {
 		$data['text_draft_status'] = $this->language->get('text_draft_status');
 		$data['text_published_status'] = $this->language->get('text_published_status');
 		$data['text_server_authority'] = $this->language->get('text_server_authority');
+		$data['text_server_authority_short'] = $this->language->get('text_server_authority_short');
+		$data['text_unsaved'] = $this->language->get('text_unsaved');
+		$data['text_live_preview'] = $this->language->get('text_live_preview');
+		$data['text_preview_page'] = $this->language->get('text_preview_page');
+		$data['text_vp_desktop'] = $this->language->get('text_vp_desktop');
+		$data['text_vp_tablet'] = $this->language->get('text_vp_tablet');
+		$data['text_vp_mobile'] = $this->language->get('text_vp_mobile');
 		$data['button_save'] = $this->language->get('button_save');
 		$data['button_open_store'] = $this->language->get('button_open_store');
 
@@ -124,6 +132,18 @@ class ControllerExtensionThemeNordicForm extends Controller {
 		if ($this->request->server['REQUEST_METHOD'] != 'POST') {
 			$setting_info = $this->model_setting_setting->getSetting('theme_nordic_form', $store_id);
 		}
+
+		// Ensure preview token for iframe draft mode (catalog ?nf_preview=…)
+		$preview_token = isset($setting_info['theme_nordic_form_preview_token']) ? $setting_info['theme_nordic_form_preview_token'] : '';
+		if ($preview_token === '') {
+			$preview_token = bin2hex(random_bytes(16));
+			$setting_info['theme_nordic_form_preview_token'] = $preview_token;
+			$this->model_setting_setting->editSetting('theme_nordic_form', array_merge(
+				$this->model_setting_setting->getSetting('theme_nordic_form', $store_id),
+				array('theme_nordic_form_preview_token' => $preview_token)
+			), $store_id);
+		}
+		$data['theme_nordic_form_preview_token'] = $preview_token;
 
 		$data['directories'] = array();
 		foreach (glob(DIR_CATALOG . 'view/theme/*', GLOB_ONLYDIR) as $directory) {
@@ -152,10 +172,64 @@ class ControllerExtensionThemeNordicForm extends Controller {
 		$data['nf_draft_json'] = $draft_raw;
 		$data['nf_config_json'] = $config_raw;
 
+		$preview_pages = $this->buildPreviewPages();
+		$data['preview_pages'] = $preview_pages;
+		$pages_map = array();
+		foreach ($preview_pages as $page) {
+			$pages_map[$page['key']] = $page['url'];
+		}
+		$data['nf_arch_boot_json'] = json_encode(array(
+			'storeUrl' => HTTP_CATALOG,
+			'previewToken' => $preview_token,
+			'saveDraftUrl' => html_entity_decode($data['save_draft_url'], ENT_QUOTES, 'UTF-8'),
+			'publishUrl' => html_entity_decode($data['publish_url'], ENT_QUOTES, 'UTF-8'),
+			'pages' => $pages_map,
+			'i18n' => array(
+				'draftStatus' => $data['text_draft_status'],
+				'publishedStatus' => $data['text_published_status'],
+				'unsaved' => $data['text_unsaved']
+			)
+		), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
 		$data['header'] = $this->load->controller('common/header');
 		$data['column_left'] = $this->load->controller('common/column_left');
 		$data['footer'] = $this->load->controller('common/footer');
 		$this->response->setOutput($this->load->view('extension/theme/nordic_form', $data));
+	}
+
+	/**
+	 * Real storefront routes for Architects iframe preview.
+	 */
+	protected function buildPreviewPages() {
+		$catalog = rtrim(HTTP_CATALOG, '/') . '/';
+		$pages = array(
+			array('key' => 'home', 'label' => 'Home', 'url' => $catalog . 'index.php?route=common/home'),
+			array('key' => 'category', 'label' => 'Catalog', 'url' => $catalog . 'index.php?route=product/category'),
+			array('key' => 'product', 'label' => 'Product', 'url' => $catalog . 'index.php?route=product/product'),
+			array('key' => 'cart', 'label' => 'Cart', 'url' => $catalog . 'index.php?route=checkout/cart'),
+			array('key' => 'checkout', 'label' => 'Checkout', 'url' => $catalog . 'index.php?route=checkout/checkout'),
+			array('key' => 'special', 'label' => 'Specials', 'url' => $catalog . 'index.php?route=product/special'),
+			array('key' => 'account', 'label' => 'Account', 'url' => $catalog . 'index.php?route=account/account')
+		);
+
+		$this->load->model('catalog/category');
+		$this->load->model('catalog/product');
+		$cats = $this->model_catalog_category->getCategories(0);
+		if ($cats) {
+			$first = reset($cats);
+			$pages[1]['url'] = $catalog . 'index.php?route=product/category&path=' . (int)$first['category_id'];
+			$pages[1]['label'] = 'Catalog · ' . $first['name'];
+		}
+
+		$filter = array('start' => 0, 'limit' => 1, 'filter_status' => 1, 'sort' => 'p.product_id', 'order' => 'ASC');
+		$products = $this->model_catalog_product->getProducts($filter);
+		if ($products) {
+			$p = reset($products);
+			$pages[2]['url'] = $catalog . 'index.php?route=product/product&product_id=' . (int)$p['product_id'];
+			$pages[2]['label'] = 'PDP · #' . (int)$p['product_id'];
+		}
+
+		return $pages;
 	}
 
 	protected function validate() {

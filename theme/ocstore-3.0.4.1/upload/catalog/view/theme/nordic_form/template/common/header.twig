@@ -21,7 +21,7 @@
 {% for link in links %}<link href="{{ link.href }}" rel="{{ link.rel }}" />{% endfor %}
 {% for analytic in analytics %}{{ analytic }}{% endfor %}
 </head>
-<body class="nf-body {{ nf.tabbar|default(1) ? 'nf-has-tab' : '' }} {{ nf.scheme|default('classic') == 'center' ? 'nf-scheme-center' : '' }} {{ nf.scheme|default('classic') == 'compact' ? 'nf-scheme-compact' : '' }}" data-cart-style="{{ nf.cart_style|default('dropdown') }}" data-livesearch="{{ nf.livesearch|default(0) }}">
+<body class="nf-body {{ nf.tabbar|default(1) ? 'nf-has-tab' : '' }} {{ nf.scheme|default('classic') == 'center' ? 'nf-scheme-center' : '' }} {{ nf.scheme|default('classic') == 'compact' ? 'nf-scheme-compact' : '' }}" data-cart-style="{{ nf.cart_style|default('dropdown') }}" data-livesearch="{{ nf.livesearch|default(0) }}"{% if nf.preview_mode|default(0) %} data-nf-preview="1"{% endif %}>
 {% if nf.top_style|default('light') != 'hidden' %}
 <div class="nf-top {{ nf.top_style == 'dark' ? 'nf-top-dark' : '' }}">
   <div class="nf-top-in">

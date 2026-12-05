@@ -7,7 +7,7 @@
 
 Catalog `extension/theme/nordic_form.php` — **35 keys** each in `en-gb`, `uk-ua`, `ru-ru`, `pl-pl` (parity vs en-gb: complete).
 
-Admin `extension/theme/nordic_form.php` — **42 keys** each in `en-gb`, `uk-ua`, `ru-ru`, `pl-pl` (parity vs en-gb: complete).
+Admin `extension/theme/nordic_form.php` — **49 keys** each in `en-gb`, `uk-ua`, `ru-ru`, `pl-pl` (parity vs en-gb: complete; includes Architects studio: unsaved, live preview, viewport labels).
 
 ## Shop language packs (engine)
 

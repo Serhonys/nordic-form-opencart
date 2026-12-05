@@ -171,6 +171,33 @@
     b.addEventListener('click', function () { body.classList.toggle('nf-mobile-search'); var s = qs('#search input[name="search"]'); if (s) s.focus(); });
   });
 
+  // Architects draft preview banner (token URL only; no shared CSS change)
+  if (body.getAttribute('data-nf-preview') === '1') {
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.textContent = 'NORDIC FORM · draft preview';
+    bar.style.cssText = 'position:fixed;z-index:99999;top:0;left:0;right:0;padding:6px 12px;background:#111;color:#fff;font:600 11px/1.3 ui-monospace,monospace;letter-spacing:.06em;text-align:center;pointer-events:none';
+    body.appendChild(bar);
+    body.style.paddingTop = '28px';
+    var tokenMatch = /(?:\?|&)nf_preview=([^&]+)/.exec(location.search);
+    if (tokenMatch) {
+      var tok = decodeURIComponent(tokenMatch[1]);
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest ? ev.target.closest('a[href]') : null;
+        if (!a) return;
+        var href = a.getAttribute('href');
+        if (!href || href.charAt(0) === '#' || href.indexOf('javascript:') === 0) return;
+        if (href.indexOf('nf_preview=') !== -1) return;
+        try {
+          var u = new URL(href, location.href);
+          if (u.origin !== location.origin) return;
+          u.searchParams.set('nf_preview', tok);
+          a.setAttribute('href', u.pathname + u.search + u.hash);
+        } catch (e) {}
+      }, true);
+    }
+  }
+
   window.nfAfterCart = function () {
     toast('Добавлено в корзину');
     var style = body.getAttribute('data-cart-style') || 'dropdown';

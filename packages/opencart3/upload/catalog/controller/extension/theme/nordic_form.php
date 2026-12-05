@@ -27,9 +27,9 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			$data['nf'] = $this->pack();
 		}
 
-		// Inject published Architects JSON (server authority — not localStorage)
+		// Inject Architects JSON (draft when ?nf_preview=token matches; else published)
 		if (!isset($data['nf_config'])) {
-			$data['nf_config'] = $this->publishedConfig();
+			$data['nf_config'] = $this->activeConfig();
 		}
 
 		// OC Twig ArrayLoader cannot {% include %} sibling templates — pre-render cards.
@@ -38,6 +38,37 @@ class ControllerExtensionThemeNordicForm extends Controller {
 		if ($route === 'common/footer' && !empty($data['nf']['viewed'])) {
 			$data['nf_viewed'] = $this->load->controller('extension/module/nordic_viewed');
 		}
+	}
+
+	/** True when Architects iframe passes a matching preview token. */
+	protected function isPreviewMode() {
+		$token = isset($this->request->get['nf_preview']) ? (string)$this->request->get['nf_preview'] : '';
+		if ($token === '') {
+			return false;
+		}
+		$expected = (string)$this->config->get('theme_nordic_form_preview_token');
+		return ($expected !== '' && hash_equals($expected, $token));
+	}
+
+	/** Draft document when previewing; otherwise published config. */
+	protected function activeConfig() {
+		if ($this->isPreviewMode()) {
+			$raw = $this->config->get('theme_nordic_form_draft');
+			if ($raw) {
+				if (is_array($raw)) {
+					$raw['status'] = 'draft';
+					$raw['previewMode'] = true;
+					return $raw;
+				}
+				$decoded = json_decode($raw, true);
+				if (is_array($decoded)) {
+					$decoded['status'] = 'draft';
+					$decoded['previewMode'] = true;
+					return $decoded;
+				}
+			}
+		}
+		return $this->publishedConfig();
 	}
 
 	protected function hydrateProductCards($route, &$data) {
@@ -110,45 +141,53 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			}
 		}
 
-		$config_doc = $this->publishedConfig();
+		$config_doc = $this->activeConfig();
 		$header = isset($config_doc['header']) && is_array($config_doc['header']) ? $config_doc['header'] : array();
 		$global = isset($config_doc['global']) && is_array($config_doc['global']) ? $config_doc['global'] : array();
+		$preview = $this->isPreviewMode();
+
+		$bool = function ($arr, $key, $fallback) {
+			if (array_key_exists($key, $arr)) {
+				return !empty($arr[$key]) ? 1 : 0;
+			}
+			return (int)$fallback;
+		};
 
 		return array(
 			'jquery'        => $jquery,
-			'accent'        => $g('accent', '#111111'),
-			'radius'        => $g('radius', '14'),
-			'menu_gap'      => $g('menu_gap', '16'),
+			'accent'        => isset($global['accent']) ? $global['accent'] : $g('accent', '#111111'),
+			'radius'        => isset($global['radius']) ? $global['radius'] : $g('radius', '14'),
+			'menu_gap'      => isset($header['menuGap']) ? $header['menuGap'] : $g('menu_gap', '16'),
 			'shell'         => isset($header['shell']) ? $header['shell'] : $g('shell', 'full'),
 			'scheme'        => isset($header['scheme']) ? $header['scheme'] : $g('scheme', 'classic'),
-			'nav_bar'       => $g('nav_bar', 'bottom'),
+			'nav_bar'       => isset($header['navBar']) ? $header['navBar'] : $g('nav_bar', 'bottom'),
 			'cart_style'    => isset($header['cartStyle']) ? $header['cartStyle'] : $g('cart_style', 'dropdown'),
-			'top_style'     => $g('top_style', 'light'),
-			'search_style'  => $g('search_style', 'pill'),
-			'mega'          => $g('mega', '06'),
+			'top_style'     => isset($header['topStyle']) ? $header['topStyle'] : $g('top_style', 'light'),
+			'search_style'  => isset($header['searchStyle']) ? $header['searchStyle'] : $g('search_style', 'pill'),
+			'mega'          => isset($header['mega']) ? $header['mega'] : $g('mega', '06'),
 			'brand'         => isset($global['brandName']) ? $global['brandName'] : $g('brand', 'NORDIC FORM'),
-			'tagline'       => $g('tagline', 'Architectural furniture'),
-			'phone'         => $g('phone', $this->config->get('config_telephone')),
-			'hours'         => $g('hours', 'Daily 10:00–21:00'),
-			'promo'         => $g('promo', 'Free delivery from 50 000'),
-			'city'          => $g('city', 'Warsaw'),
-			'sticky'        => (int)$g('sticky', 1),
-			'tabbar'        => (int)$g('tabbar', 1),
+			'tagline'       => isset($global['tagline']) ? $global['tagline'] : $g('tagline', 'Architectural furniture'),
+			'phone'         => isset($header['phone']) && $header['phone'] !== '' ? $header['phone'] : $g('phone', $this->config->get('config_telephone')),
+			'hours'         => isset($header['hours']) && $header['hours'] !== '' ? $header['hours'] : $g('hours', 'Daily 10:00–21:00'),
+			'promo'         => isset($header['promoText']) ? $header['promoText'] : $g('promo', 'Free delivery from 50 000'),
+			'city'          => isset($header['city']) && $header['city'] !== '' ? $header['city'] : $g('city', 'Warsaw'),
+			'sticky'        => $bool($header, 'sticky', $g('sticky', 1)),
+			'tabbar'        => $bool($header, 'showMobileTabbar', $g('tabbar', 1)),
 			'cookie'        => (int)$g('cookie', 1),
-			'show_tagline'  => (int)$g('show_tagline', 0),
-			'show_catalog'  => (int)$g('show_catalog', 1),
-			'show_search'   => (int)$g('show_search', 1),
-			'show_account'  => (int)$g('show_account', 1),
-			'show_compare'  => (int)$g('show_compare', 0),
-			'show_wishlist' => (int)$g('show_wishlist', 1),
-			'show_cart_sum' => (int)$g('show_cart_sum', 1),
-			'show_sale'     => (int)$g('show_sale', 1),
-			'top_city'      => (int)$g('top_city', 1),
-			'top_links'     => (int)$g('top_links', 1),
-			'top_promo'     => (int)$g('top_promo', 0),
-			'top_phone'     => (int)$g('top_phone', 1),
-			'top_hours'     => (int)$g('top_hours', 1),
-			'top_locale'    => (int)$g('top_locale', 1),
+			'show_tagline'  => $bool($global, 'showTagline', $g('show_tagline', 0)),
+			'show_catalog'  => $bool($header, 'showCatalogBtn', $g('show_catalog', 1)),
+			'show_search'   => $bool($header, 'showSearch', $g('show_search', 1)),
+			'show_account'  => $bool($header, 'showAccount', $g('show_account', 1)),
+			'show_compare'  => $bool($header, 'showCompare', $g('show_compare', 0)),
+			'show_wishlist' => $bool($header, 'showWishlist', $g('show_wishlist', 1)),
+			'show_cart_sum' => $bool($header, 'showCartTotal', $g('show_cart_sum', 1)),
+			'show_sale'     => $bool($header, 'showSaleBadge', $g('show_sale', 1)),
+			'top_city'      => $bool($header, 'showTopCity', $g('top_city', 1)),
+			'top_links'     => $bool($header, 'showTopLinks', $g('top_links', 1)),
+			'top_promo'     => $bool($header, 'showTopPromo', $g('top_promo', 0)),
+			'top_phone'     => $bool($header, 'showTopPhone', $g('top_phone', 1)),
+			'top_hours'     => $bool($header, 'showTopHours', $g('top_hours', 1)),
+			'top_locale'    => $bool($header, 'showTopLocale', $g('top_locale', 1)),
 			'oneclick'      => (int)$g('oneclick', 1),
 			'quickview'     => (int)$g('quickview', 1),
 			'livesearch'    => (int)$g('livesearch', 1),
@@ -160,6 +199,7 @@ class ControllerExtensionThemeNordicForm extends Controller {
 			'freeship'      => (int)$g('freeship', 1),
 			'newsletter'    => (int)$g('newsletter', 1),
 			'custom_css'    => $g('custom_css', ''),
+			'preview_mode'  => $preview ? 1 : 0,
 			'delivery'      => $this->url->link('information/information', 'information_id=' . (int)$this->config->get('config_account_id')),
 			'home'          => $this->url->link('common/home'),
 			'contact_url'   => $this->url->link('information/contact'),

@@ -217,30 +217,69 @@
         </div>
       </form>
 
-      <div class="nf-sheet" style="margin-top:22px" id="nf-architects">
-        <div class="nf-sheet-h"><span class="nf-dot"></span><h2>{{ text_architects }}</h2></div>
-        <div style="padding:18px">
-          <p class="nf-help">{{ text_architects_help }}</p>
-          <p class="nf-help" style="color:#16a34a">{{ text_server_authority }}</p>
-          <div class="nf-tabs" style="margin-bottom:12px">
-            <button type="button" class="is-on" data-nf-arch="global">Global</button>
-            <button type="button" data-nf-arch="header">Header</button>
-            <button type="button" data-nf-arch="product">Product</button>
-            <button type="button" data-nf-arch="catalog">Catalog</button>
-            <button type="button" data-nf-arch="footer">Footer</button>
-            <button type="button" data-nf-arch="checkout">Checkout</button>
-            <button type="button" data-nf-arch="json">JSON</button>
+      <link rel="stylesheet" href="view/stylesheet/nordic_architects.css" />
+      <div id="nf-architects-studio">
+        <header class="nf-arch__top">
+          <div class="nf-arch__brand">
+            <div>
+              <div class="nf-arch__brand-title">{{ text_architects }}</div>
+              <div class="nf-arch__brand-sub">{{ text_architects_help }}</div>
+            </div>
+            <span class="nf-arch__badge">{{ text_server_authority_short }}</span>
+            <span class="nf-arch__dirty" id="nf-arch-dirty" hidden>{{ text_unsaved }}</span>
+            <span class="nf-arch__diff">Δ <span id="nf-arch-diff">0</span></span>
           </div>
-          <div id="nf-arch-fields" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"></div>
-          <label class="nf-field" style="margin-top:14px;display:none" id="nf-arch-json-wrap">
-            <span>Document JSON</span>
-            <textarea id="nf-arch-json" rows="18" style="width:100%;font-family:ui-monospace,monospace;font-size:12px;border:1px solid #e5e5e5;border-radius:10px;padding:12px"></textarea>
-          </label>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center">
-            <button type="button" class="nf-save" id="nf-arch-draft" style="width:auto;padding:0 18px">{{ text_save_draft }}</button>
-            <button type="button" class="nf-save" id="nf-arch-publish" style="width:auto;padding:0 18px;background:#16a34a">{{ text_publish }}</button>
-            <span id="nf-arch-status" class="nf-help" style="margin:0"></span>
+          <div class="nf-arch__actions">
+            <a class="nf-arch__btn nf-arch__btn--quiet" href="{{ store_url }}" target="_blank" rel="noopener">{{ button_open_store }}</a>
+            <button type="button" class="nf-arch__btn" id="nf-arch-draft">{{ text_save_draft }}</button>
+            <button type="button" class="nf-arch__btn nf-arch__btn--publish" id="nf-arch-publish">{{ text_publish }}</button>
           </div>
+        </header>
+        <div class="nf-arch__workspace">
+          <aside class="nf-arch__sidebar">
+            <div class="nf-arch__tabs">
+              <button type="button" class="nf-arch__tab is-on" data-nf-arch="global">Global</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="header">Header</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="product">Product</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="catalog">Catalog</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="footer">Footer</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="checkout">Checkout</button>
+              <button type="button" class="nf-arch__tab" data-nf-arch="json">JSON</button>
+            </div>
+            <div class="nf-arch__panel">
+              <div id="nf-arch-fields" class="nf-arch__fields"></div>
+              <label class="nf-arch__json-wrap" style="display:none" id="nf-arch-json-wrap">
+                <span style="display:block;margin-bottom:6px;font-size:12px;font-weight:600">Document JSON</span>
+                <textarea id="nf-arch-json" rows="18"></textarea>
+              </label>
+              <p class="nf-arch__status" id="nf-arch-status" style="margin-top:12px"></p>
+            </div>
+          </aside>
+          <section class="nf-arch__preview-wrap">
+            <div class="nf-arch__preview-bar">
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <span class="nf-arch__preview-label">{{ text_live_preview }}</span>
+                <div class="nf-arch__vp">
+                  <button type="button" class="is-on" data-vp-btn="desktop">{{ text_vp_desktop }}</button>
+                  <button type="button" data-vp-btn="tablet">{{ text_vp_tablet }}</button>
+                  <button type="button" data-vp-btn="mobile">{{ text_vp_mobile }}</button>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <label class="nf-arch__preview-label" for="nf-arch-page-select">{{ text_preview_page }}</label>
+                <select id="nf-arch-page-select" class="nf-arch__page-select">
+                  {% for page in preview_pages %}
+                  <option value="{{ page.key }}">{{ page.label }}</option>
+                  {% endfor %}
+                </select>
+              </div>
+            </div>
+            <div class="nf-arch__preview-stage">
+              <div class="nf-arch__frame-shell" id="nf-arch-frame-shell" data-vp="desktop">
+                <iframe id="nf-arch-preview-frame" title="Storefront preview"></iframe>
+              </div>
+            </div>
+          </section>
         </div>
       </div>
     </div>
@@ -248,13 +287,17 @@
 </div>
 <script type="application/json" id="nf-draft-boot">{{ nf_draft_json|raw }}</script>
 <script type="application/json" id="nf-config-boot">{{ nf_config_json|raw }}</script>
+<script type="application/json" id="nf-arch-boot">{{ nf_arch_boot_json|raw }}</script>
 <script>
 (function () {
   document.querySelectorAll('#nf-settings .nf-tabs button').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('#nf-settings .nf-tabs button, #nf-settings .nf-pane').forEach(function (el) { el.classList.remove('is-on'); });
+      var tab = btn.getAttribute('data-nf-tab');
+      if (!tab) return;
+      document.querySelectorAll('#nf-settings .nf-sheet .nf-tabs button, #nf-settings .nf-pane').forEach(function (el) { el.classList.remove('is-on'); });
       btn.classList.add('is-on');
-      document.getElementById('nf-tab-' + btn.getAttribute('data-nf-tab')).classList.add('is-on');
+      var pane = document.getElementById('nf-tab-' + tab);
+      if (pane) pane.classList.add('is-on');
     });
   });
   function val(name) {
@@ -280,203 +323,8 @@
     el.addEventListener('change', draw);
   });
   draw();
-
-  // —— Theme Architects (server draft/publish) ——
-  var draft = {};
-  try { draft = JSON.parse(document.getElementById('nf-draft-boot').textContent || '{}'); } catch (e) { draft = {}; }
-  var section = 'global';
-  var fieldsHost = document.getElementById('nf-arch-fields');
-  var jsonWrap = document.getElementById('nf-arch-json-wrap');
-  var jsonEl = document.getElementById('nf-arch-json');
-  var statusEl = document.getElementById('nf-arch-status');
-  /* Field parity toward SETTINGS_REGISTRY (Stage 5) — server draft/publish */
-  var FIELD_MAP = {
-    global: [
-      ['brandName', 'Brand name', 'text'],
-      ['tagline', 'Tagline', 'text'],
-      ['showTagline', 'Show tagline', 'bool'],
-      ['accent', 'Accent (D6)', 'enum', ['#111111', '#16A34A', '#DC2626', '#2563EB']],
-      ['radius', 'UI radius', 'enum', ['0', '8', '14']],
-      ['borderStyle', 'Border style', 'enum', ['air', 'hairline', 'contrast']],
-      ['density', 'Density', 'enum', ['expanded', 'compact']],
-      ['canvasColor', 'Canvas color', 'text'],
-      ['inkColor', 'Ink color', 'text']
-    ],
-    header: [
-      ['scheme', 'Core scheme', 'enum', ['classic', 'center', 'compact', 'ecommerce', 'gallery', 'compact-strip']],
-      ['shell', 'Shell', 'enum', ['full', 'capsule']],
-      ['navBar', 'Nav bar mode', 'enum', ['bottom', 'inline', 'hidden', 'bottom-row']],
-      ['cartStyle', 'Cart style', 'enum', ['dropdown', 'drawer', 'modal']],
-      ['accountStyle', 'Account style', 'enum', ['dropdown', 'drawer', 'modal']],
-      ['searchStyle', 'Search style', 'enum', ['pill', 'line']],
-      ['topStyle', 'Top bar', 'enum', ['light', 'dark', 'hidden']],
-      ['mega', 'Mega variant', 'enum', ['01', '02', '03', '04', '05', '06', '07', '08']],
-      ['menuGap', 'Menu row gap', 'enum', ['12', '16', '20']],
-      ['menuShowCounters', 'Menu counters', 'bool'],
-      ['mobileHeaderStyle', 'Mobile header', 'enum', ['compact-56', 'search-bar-96']],
-      ['showMobileTabbar', 'Mobile tab bar', 'bool'],
-      ['showCatalogBtn', 'Show catalog btn', 'bool'],
-      ['showSearch', 'Show search', 'bool'],
-      ['showAccount', 'Show account', 'bool'],
-      ['showCompare', 'Show compare', 'bool'],
-      ['showWishlist', 'Show wishlist', 'bool'],
-      ['showCartTotal', 'Show cart total', 'bool'],
-      ['showSaleBadge', 'Show sale badge', 'bool'],
-      ['showTopCity', 'Top: city', 'bool'],
-      ['showTopLinks', 'Top: links', 'bool'],
-      ['showTopPromo', 'Top: promo', 'bool'],
-      ['showTopPhone', 'Top: phone', 'bool'],
-      ['showTopHours', 'Top: hours', 'bool'],
-      ['showTopSocials', 'Top: socials', 'bool'],
-      ['showTopLocale', 'Top: locale', 'bool'],
-      ['promoText', 'Promo text', 'text'],
-      ['phone', 'Phone', 'text'],
-      ['hours', 'Hours', 'text'],
-      ['city', 'City', 'text'],
-      ['citiesCsv', 'Cities CSV', 'text'],
-      ['socialsJson', 'Socials JSON array', 'textarea']
-    ],
-    product: [
-      ['galleryMode', 'Gallery mode', 'enum', ['grid', 'slider-left', 'slider-bottom']],
-      ['density', 'Card density', 'enum', ['expanded', 'compact']],
-      ['showDiscount', 'Show discount', 'bool'],
-      ['showUrgency', 'Show urgency', 'bool'],
-      ['showShippingBar', 'Show shipping bar', 'bool'],
-      ['oneclick', 'One-click', 'bool'],
-      ['showInstallment', 'Show installment', 'bool'],
-      ['showBlueprint', 'Show blueprint', 'bool'],
-      ['installmentParts', 'Installment parts', 'number'],
-      ['freeShippingThreshold', 'Free ship threshold', 'number'],
-      ['quickview', 'Quick view', 'bool']
-    ],
-    catalog: [
-      ['productLimit', 'Product limit', 'number'],
-      ['showCompareOnCard', 'Compare on card', 'bool'],
-      ['showQuickAdd', 'Quick add on card', 'bool'],
-      ['emptyTitle', 'Empty title', 'text'],
-      ['emptyBody', 'Empty body', 'text']
-    ],
-    footer: [
-      ['newsletter', 'Newsletter', 'bool'],
-      ['subscribeLabel', 'Subscribe label', 'text'],
-      ['columnsJson', 'Footer columns JSON', 'textarea']
-    ],
-    checkout: [
-      ['layout', 'Checkout layout', 'enum', ['steps', 'accordion']],
-      ['showSummaryAside', 'Summary aside', 'bool'],
-      ['labelGuest', 'Label: guest', 'text'],
-      ['labelLogin', 'Label: login/register', 'text'],
-      ['labelBilling', 'Label: billing', 'text'],
-      ['labelShipping', 'Label: shipping', 'text'],
-      ['labelShippingMethod', 'Label: shipping method', 'text'],
-      ['labelPayment', 'Label: payment', 'text'],
-      ['labelConfirm', 'Label: confirm', 'text'],
-      ['confirmHelp', 'Confirm help text', 'text']
-    ]
-  };
-
-  function ensureSection(id) {
-    if (!draft[id] || typeof draft[id] !== 'object') draft[id] = {};
-  }
-  function renderArch() {
-    ensureSection(section);
-    if (section === 'json') {
-      fieldsHost.style.display = 'none';
-      jsonWrap.style.display = 'block';
-      jsonEl.value = JSON.stringify(draft, null, 2);
-      return;
-    }
-    jsonWrap.style.display = 'none';
-    fieldsHost.style.display = 'grid';
-    fieldsHost.innerHTML = '';
-    (FIELD_MAP[section] || []).forEach(function (row) {
-      var key = row[0], label = row[1], type = row[2], opts = row[3] || [];
-      var wrap = document.createElement('label');
-      wrap.className = 'nf-field';
-      var span = document.createElement('span');
-      span.textContent = label;
-      wrap.appendChild(span);
-      var input;
-      var cur = draft[section][key];
-      if (type === 'bool') {
-        input = document.createElement('select');
-        input.innerHTML = '<option value="1">On</option><option value="0">Off</option>';
-        input.value = cur ? '1' : '0';
-      } else if (type === 'enum') {
-        input = document.createElement('select');
-        opts.forEach(function (o) {
-          var op = document.createElement('option');
-          op.value = o; op.textContent = o;
-          if (String(cur) === String(o)) op.selected = true;
-          input.appendChild(op);
-        });
-        if (cur == null && opts[0]) input.value = opts[0];
-      } else if (type === 'textarea') {
-        input = document.createElement('textarea');
-        input.rows = 4;
-        if (typeof cur === 'object') input.value = JSON.stringify(cur, null, 2);
-        else input.value = cur != null ? cur : '';
-      } else {
-        input = document.createElement('input');
-        input.type = type === 'number' ? 'number' : 'text';
-        input.value = cur != null ? cur : '';
-      }
-      input.dataset.key = key;
-      input.addEventListener('change', function () {
-        var v = input.value;
-        if (type === 'bool') draft[section][key] = v === '1';
-        else if (type === 'number') draft[section][key] = parseInt(v, 10) || 0;
-        else if (type === 'textarea' && (key.indexOf('Json') !== -1 || key === 'socialsJson' || key === 'columnsJson')) {
-          try { draft[section][key.replace(/Json$/, '') === key ? key : key.replace(/Json$/, '')] = JSON.parse(v); } catch (e) { draft[section][key] = v; }
-          if (key === 'socialsJson') { try { draft[section].socials = JSON.parse(v); } catch (e2) {} }
-          if (key === 'columnsJson') { try { draft[section].columns = JSON.parse(v); } catch (e3) {} }
-        } else draft[section][key] = v;
-      });
-      wrap.appendChild(input);
-      fieldsHost.appendChild(wrap);
-    });
-    if (!(FIELD_MAP[section] || []).length) {
-      fieldsHost.innerHTML = '<p class="nf-help">No fields — use JSON tab.</p>';
-    }
-  }
-  document.querySelectorAll('#nf-architects [data-nf-arch]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('#nf-architects [data-nf-arch]').forEach(function (b) { b.classList.remove('is-on'); });
-      btn.classList.add('is-on');
-      section = btn.getAttribute('data-nf-arch');
-      if (section !== 'json' && jsonEl.value) {
-        try { draft = JSON.parse(jsonEl.value); } catch (e) {}
-      }
-      renderArch();
-    });
-  });
-  function postJson(url, body, cb) {
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', url, true);
-    xhr.setRequestHeader('Content-Type', 'application/json');
-    xhr.onload = function () {
-      var json = {};
-      try { json = JSON.parse(xhr.responseText); } catch (e) {}
-      cb(json);
-    };
-    xhr.send(JSON.stringify(body));
-  }
-  document.getElementById('nf-arch-draft').addEventListener('click', function () {
-    if (section === 'json') { try { draft = JSON.parse(jsonEl.value); } catch (e) { statusEl.textContent = 'Invalid JSON'; return; } }
-    draft.status = 'draft';
-    postJson('{{ save_draft_url|e('js') }}', draft, function (json) {
-      statusEl.textContent = json.success ? ('{{ text_draft_status|e('js') }} · ' + (json.updatedAt || '')) : (json.error || 'Error');
-    });
-  });
-  document.getElementById('nf-arch-publish').addEventListener('click', function () {
-    if (section === 'json') { try { draft = JSON.parse(jsonEl.value); } catch (e) { statusEl.textContent = 'Invalid JSON'; return; } }
-    draft.status = 'published';
-    postJson('{{ publish_url|e('js') }}', draft, function (json) {
-      statusEl.textContent = json.success ? ('{{ text_published_status|e('js') }} · ' + (json.updatedAt || '')) : (json.error || 'Error');
-    });
-  });
-  renderArch();
 })();
 </script>
+<script src="view/javascript/nordic_architects.js"></script>
 {{ footer }}
 
