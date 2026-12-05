@@ -1,0 +1,246 @@
+/**
+ * NORDIC FORM — Design tokens
+ * Source: AERO 04 + Header Architect prototypes (Japandi / architectural studio)
+ * Prefix: --nf-
+ *
+ * Accent resolution (D6): single shared brand accent palette.
+ * Default brand accent = ink. Semantic crimson/forest stay fixed for meaning.
+ */
+
+:root {
+  /* ——— Color: surfaces ——— */
+  --nf-canvas: #fafafa;
+  --nf-surface: #ffffff;
+  --nf-surface-muted: #f5f5f4;
+  --nf-ink: #111111;
+  --nf-ink-soft: #262626;
+  --nf-muted: #737373;
+  --nf-muted-strong: #525252;
+  --nf-quiet: #a3a3a3;
+  --nf-hairline: #e5e5e5;
+  --nf-contrast-line: #111111;
+
+  /* Brand accent options (merchant-selectable via nf_accent_color) */
+  --nf-accent-ink: #111111;
+  --nf-accent-ink-hover: #262626;
+  --nf-accent-forest: #16a34a;
+  --nf-accent-forest-hover: #15803d;
+  --nf-accent-crimson: #dc2626;
+  --nf-accent-crimson-hover: #b91c1c;
+  --nf-accent-azure: #2563eb;
+  --nf-accent-azure-hover: #1d4ed8;
+
+  /* Active brand accent (default: ink) */
+  --nf-accent: var(--nf-accent-ink);
+  --nf-accent-hover: var(--nf-accent-ink-hover);
+  --nf-accent-contrast: #ffffff;
+
+  /* Semantic (fixed — not swapped by brand accent) */
+  --nf-success: #16a34a;
+  --nf-success-hover: #15803d;
+  --nf-danger: #dc2626;
+  --nf-danger-hover: #b91c1c;
+  --nf-warning: #ca8a04;
+  --nf-info: #2563eb;
+  --nf-focus-ring: rgba(17, 17, 17, 0.28);
+
+  /* Top bar variants */
+  --nf-top-light-bg: #fafafa;
+  --nf-top-light-fg: #737373;
+  --nf-top-dark-bg: #111111;
+  --nf-top-dark-fg: #e5e5e5;
+
+  /* ——— Typography ——— */
+  --nf-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --nf-font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --nf-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --nf-text-2xs: 0.625rem;   /* 10 */
+  --nf-text-xs: 0.75rem;     /* 12 */
+  --nf-text-sm: 0.8125rem;   /* 13 */
+  --nf-text-base: 0.875rem;  /* 14 */
+  --nf-text-md: 1rem;        /* 16 */
+  --nf-text-lg: 1.125rem;    /* 18 */
+  --nf-text-xl: 1.25rem;     /* 20 */
+  --nf-text-2xl: 1.5rem;     /* 24 */
+  --nf-text-3xl: 1.875rem;   /* 30 */
+  --nf-text-4xl: 2.25rem;    /* 36 */
+
+  --nf-leading-tight: 1.25;
+  --nf-leading-snug: 1.375;
+  --nf-leading-normal: 1.5;
+  --nf-leading-relaxed: 1.65;
+
+  --nf-tracking-tight: -0.01em;
+  --nf-tracking-normal: 0;
+  --nf-tracking-wide: 0.04em;
+  --nf-tracking-brand: 0.12em;
+  --nf-tracking-label: 0.08em;
+
+  --nf-weight-light: 300;
+  --nf-weight-regular: 400;
+  --nf-weight-medium: 500;
+  --nf-weight-semibold: 600;
+  --nf-weight-bold: 700;
+
+  /* ——— Spacing (4px base) ——— */
+  --nf-space-0: 0;
+  --nf-space-1: 0.25rem;   /* 4 */
+  --nf-space-2: 0.5rem;    /* 8 */
+  --nf-space-3: 0.75rem;   /* 12 */
+  --nf-space-4: 1rem;      /* 16 */
+  --nf-space-5: 1.25rem;   /* 20 */
+  --nf-space-6: 1.5rem;    /* 24 */
+  --nf-space-7: 1.75rem;   /* 28 */
+  --nf-space-8: 2rem;      /* 32 */
+  --nf-space-10: 2.5rem;   /* 40 */
+  --nf-space-12: 3rem;     /* 48 */
+  --nf-space-16: 4rem;     /* 64 */
+  --nf-space-20: 5rem;     /* 80 */
+  --nf-space-24: 6rem;     /* 96 */
+
+  --nf-gap: 1rem;          /* default section/menu gap; settings: 12|16|20 */
+  --nf-gap-tight: 0.5rem;
+  --nf-gap-loose: 1.5rem;
+
+  /* ——— Layout / grids ——— */
+  --nf-shell-max: 90rem;       /* 1440 */
+  --nf-shell-pad: 1rem;        /* 16 mobile */
+  --nf-shell-pad-md: 2rem;     /* 32 */
+  --nf-col-gap: 1.75rem;
+  --nf-product-gallery-cols: 7;
+  --nf-product-buy-cols: 5;
+  --nf-grid-cols-2: repeat(2, minmax(0, 1fr));
+  --nf-grid-cols-3: repeat(3, minmax(0, 1fr));
+  --nf-grid-cols-4: repeat(4, minmax(0, 1fr));
+  --nf-grid-cols-12: repeat(12, minmax(0, 1fr));
+
+  /* ——— Radius (settings: 0 | 8 | 14) ——— */
+  --nf-radius: 14px;
+  --nf-radius-sm: 10px;
+  --nf-radius-xs: 6px;
+  --nf-radius-lg: 16px;
+  --nf-radius-xl: 20px;
+  --nf-radius-pill: 9999px;
+
+  /* ——— Borders ——— */
+  --nf-border-width: 1px;
+  --nf-border-color: var(--nf-hairline);
+  --nf-border: var(--nf-border-width) solid var(--nf-border-color);
+
+  /* Border style modes: air | hairline | contrast */
+  --nf-border-air-color: transparent;
+  --nf-border-hairline-color: var(--nf-hairline);
+  --nf-border-contrast-color: var(--nf-ink);
+
+  /* ——— Shadows (restrained — not multi-layer Bootstrap) ——— */
+  --nf-shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.06);
+  --nf-shadow-sm: 0 4px 12px rgba(17, 17, 17, 0.06);
+  --nf-shadow: 0 12px 40px rgba(17, 17, 17, 0.08);
+  --nf-shadow-lg: 0 24px 64px rgba(17, 17, 17, 0.12);
+  --nf-shadow-drawer: -8px 0 40px rgba(17, 17, 17, 0.1);
+
+  /* ——— Breakpoints (reference; media queries use literals) ——— */
+  --nf-bp-sm: 640px;
+  --nf-bp-md: 768px;
+  --nf-bp-lg: 1024px;
+  --nf-bp-xl: 1280px;
+  --nf-bp-2xl: 1440px;
+  --nf-preview-mobile: 390px;
+  --nf-preview-tablet: 768px;
+  --nf-preview-desktop: 1360px;
+
+  /* ——— Z-index ——— */
+  --nf-z-base: 1;
+  --nf-z-sticky: 30;
+  --nf-z-dropdown: 40;
+  --nf-z-header: 50;
+  --nf-z-overlay: 60;
+  --nf-z-modal: 70;
+  --nf-z-toast: 80;
+  --nf-z-max: 100;
+
+  /* ——— Motion ——— */
+  --nf-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --nf-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --nf-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --nf-duration-fast: 150ms;
+  --nf-duration: 250ms;
+  --nf-duration-slow: 400ms;
+  --nf-duration-reveal: 750ms;
+
+  /* Control heights */
+  --nf-control-h-sm: 2rem;    /* 32 */
+  --nf-control-h: 2.5rem;     /* 40 */
+  --nf-control-h-lg: 3rem;    /* 48 */
+  --nf-icon-btn: 2.5rem;
+
+  /* Mobile chrome */
+  --nf-mobile-header-compact: 56px;
+  --nf-mobile-header-search: 96px;
+  --nf-mobile-tabbar: 56px;
+}
+
+/* Accent theme helpers (apply on :root / html / .nf-theme) */
+[data-nf-accent="ink"],
+.nf-accent-ink {
+  --nf-accent: var(--nf-accent-ink);
+  --nf-accent-hover: var(--nf-accent-ink-hover);
+}
+[data-nf-accent="forest"],
+.nf-accent-forest {
+  --nf-accent: var(--nf-accent-forest);
+  --nf-accent-hover: var(--nf-accent-forest-hover);
+}
+[data-nf-accent="crimson"],
+.nf-accent-crimson {
+  --nf-accent: var(--nf-accent-crimson);
+  --nf-accent-hover: var(--nf-accent-crimson-hover);
+}
+[data-nf-accent="azure"],
+.nf-accent-azure {
+  --nf-accent: var(--nf-accent-azure);
+  --nf-accent-hover: var(--nf-accent-azure-hover);
+}
+
+/* Radius presets (nf_ui_radius) */
+[data-nf-radius="0"] {
+  --nf-radius: 0px;
+  --nf-radius-sm: 0px;
+  --nf-radius-xs: 0px;
+  --nf-radius-lg: 0px;
+  --nf-radius-xl: 0px;
+}
+[data-nf-radius="8"] {
+  --nf-radius: 8px;
+  --nf-radius-sm: 4px;
+  --nf-radius-xs: 2px;
+  --nf-radius-lg: 10px;
+  --nf-radius-xl: 12px;
+}
+[data-nf-radius="14"] {
+  --nf-radius: 14px;
+  --nf-radius-sm: 10px;
+  --nf-radius-xs: 6px;
+  --nf-radius-lg: 16px;
+  --nf-radius-xl: 20px;
+}
+
+/* Border style presets (nf_ui_border_style) */
+[data-nf-border="air"] {
+  --nf-border-color: var(--nf-border-air-color);
+  --nf-border-width: 1px;
+}
+[data-nf-border="hairline"] {
+  --nf-border-color: var(--nf-border-hairline-color);
+  --nf-border-width: 1px;
+}
+[data-nf-border="contrast"] {
+  --nf-border-color: var(--nf-border-contrast-color);
+  --nf-border-width: 1px;
+}
+
+/* Menu gap (nf_menu_row_gap) */
+[data-nf-menu-gap="12"] { --nf-gap: 12px; }
+[data-nf-menu-gap="16"] { --nf-gap: 16px; }
+[data-nf-menu-gap="20"] { --nf-gap: 20px; }

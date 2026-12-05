@@ -28,3 +28,14 @@
 
 - **Decision:** Canonical lasting docs under Project store; commit the same research set + `references/` prototypes into `Serhonys/nordic-form-opencart` for reviewability.
 - **Why:** Assignment requires both store paths and repo commit/PR.
+
+## D6 — Unified accent palette (resolve AERO red vs header blue)
+
+- **Decision:** One shared brand accent setting (`nf_accent_color` / `nf_ui_accent`) for header CTAs and PDP primary actions. Allowed values: **ink** `#111111` (default), **forest** `#16A34A`, **crimson** `#DC2626`, **azure** `#2563EB`.
+- **Why:** AERO offered black/green/red; Header Architect offered black/green/blue. Splitting `nf_pdp_accent` vs `nf_header_accent` would fragment the brand. A four-swatch registry preserves both prototype options without dual settings.
+- **Implication:** Semantic colors stay fixed — crimson for sale/wishlist/destructive, forest for stock/success/confirmation — even when brand accent is azure or ink. CSS: `data-nf-accent` + `--nf-accent` / `--nf-accent-hover` in `design-system/css/tokens.css`.
+
+## D7 — Design system ships before full HTML store
+
+- **Decision:** Stage 3 delivers tokens + component library + docs under `design-system/`; Stage 4 builds the HTML storefront on those tokens. Do not collapse prototype aesthetics into Bootstrap-like card kits.
+- **Why:** Assignment separates design system from full store HTML; prototypes encode Japandi hairline planes, not generic card chrome.

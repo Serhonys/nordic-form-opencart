@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en" data-nf-accent="ink" data-nf-radius="14" data-nf-border="hairline">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NORDIC FORM — Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/nordic-form.css" />
+  <style>
+    .docs-shell { display: grid; grid-template-columns: 1fr; min-height: 100vh; }
+    @media (min-width: 1024px) {
+      .docs-shell { grid-template-columns: 15rem 1fr; }
+    }
+    .docs-nav {
+      position: sticky; top: 0; z-index: 20;
+      background: var(--nf-surface);
+      border-bottom: 1px solid var(--nf-hairline);
+      padding: 1rem;
+    }
+    @media (min-width: 1024px) {
+      .docs-nav {
+        height: 100vh; overflow: auto; border-bottom: 0; border-right: 1px solid var(--nf-hairline);
+        padding: 1.5rem 1rem;
+      }
+    }
+    .docs-nav a {
+      display: block; padding: 0.35rem 0.5rem; border-radius: 6px;
+      font-size: 12px; color: var(--nf-muted-strong);
+    }
+    .docs-nav a:hover { color: var(--nf-ink); background: var(--nf-canvas); }
+    .docs-main { padding: 1.5rem 1rem 4rem; }
+    @media (min-width: 768px) { .docs-main { padding: 2rem 2.5rem 5rem; } }
+    .docs-section { margin-bottom: 3.5rem; scroll-margin-top: 1.5rem; }
+    .docs-section h2 {
+      font-family: var(--nf-font-display); font-size: 1.25rem; margin: 0 0 0.35rem;
+      letter-spacing: -0.01em;
+    }
+    .docs-section > p.lead { margin: 0 0 1.25rem; color: var(--nf-muted); font-size: 13px; max-width: 42rem; }
+    .docs-demo {
+      background: var(--nf-surface);
+      border: 1px solid var(--nf-hairline);
+      border-radius: var(--nf-radius);
+      padding: 1.25rem;
+    }
+    .docs-demo + .docs-demo { margin-top: 0.75rem; }
+    .docs-swatch-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .docs-swatch {
+      width: 7.5rem; border: 1px solid var(--nf-hairline); border-radius: 10px; overflow: hidden;
+      background: var(--nf-surface);
+    }
+    .docs-swatch i { display: block; height: 3.5rem; }
+    .docs-swatch span {
+      display: block; padding: 0.5rem 0.6rem; font-family: var(--nf-font-mono);
+      font-size: 10px; color: var(--nf-muted);
+    }
+    .docs-hero {
+      padding: 2rem 0 1rem; margin-bottom: 2rem;
+      border-bottom: 1px solid var(--nf-hairline);
+      background:
+        radial-gradient(1200px 400px at 10% -10%, rgba(17,17,17,0.04), transparent 55%),
+        linear-gradient(180deg, #fff 0%, var(--nf-canvas) 100%);
+      margin: -1.5rem -1rem 2rem; padding: 2.5rem 1rem 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .docs-hero { margin: -2rem -2.5rem 2.5rem; padding: 3rem 2.5rem 2rem; }
+    }
+    .docs-toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+      margin-top: 1.25rem;
+    }
+    .docs-grid-demo {
+      display: grid; gap: 1.25rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .docs-grid-demo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .docs-media-ph {
+      width: 100%; height: 100%;
+      background:
+        linear-gradient(135deg, #e7e5e4 0%, #f5f5f4 45%, #d6d3d1 100%);
+    }
+    .docs-code {
+      margin-top: 0.75rem; padding: 0.75rem 1rem;
+      background: #111; color: #e5e5e5; border-radius: 10px;
+      font-family: var(--nf-font-mono); font-size: 11px; overflow: auto;
+    }
+  </style>
+</head>
+<body class="nf-body">
+  <div class="docs-shell">
+    <aside class="docs-nav" aria-label="Design system navigation">
+      <div class="nf-brand" style="margin-bottom:0.25rem">NORDIC FORM</div>
+      <div class="nf-tagline" style="margin-bottom:1rem">DESIGN SYSTEM</div>
+      <a href="#tokens">Tokens</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#forms">Forms</a>
+      <a href="#selection">Selection</a>
+      <a href="#tabs">Tabs &amp; accordion</a>
+      <a href="#overlays">Dropdown / modal / drawer</a>
+      <a href="#feedback">Toast / alert / badge</a>
+      <a href="#nav">Pagination / breadcrumbs</a>
+      <a href="#commerce">Price / options / filters</a>
+      <a href="#product">Product &amp; gallery</a>
+      <a href="#motion">Motion</a>
+      <a href="../../DESIGN_SYSTEM.md" style="margin-top:1rem;color:var(--nf-quiet)">DESIGN_SYSTEM.md →</a>
+    </aside>
+
+    <main class="docs-main">
+      <header class="docs-hero">
+        <p class="nf-label" style="margin:0 0 0.75rem">Stage 3 · category-agnostic</p>
+        <h1 class="nf-brand" style="font-size:clamp(1.5rem,4vw,2.25rem);margin:0">NORDIC FORM</h1>
+        <p class="nf-lede" style="margin-top:0.75rem;max-width:36rem">
+          Japandi / architectural studio tokens and components from the AERO and Header Architect prototypes.
+          Not a Bootstrap reskin. Stage 4 storefront HTML comes later.
+        </p>
+        <div class="docs-toolbar" data-nf-press-group id="tokenToolbar">
+          <span class="nf-label">Accent</span>
+          <button type="button" class="nf-pill is-active" data-accent="ink" aria-pressed="true"><span style="width:12px;height:12px;border-radius:50%;background:#111"></span> Ink</button>
+          <button type="button" class="nf-pill" data-accent="forest" aria-pressed="false"><span style="width:12px;height:12px;border-radius:50%;background:#16a34a"></span> Forest</button>
+          <button type="button" class="nf-pill" data-accent="crimson" aria-pressed="false"><span style="width:12px;height:12px;border-radius:50%;background:#dc2626"></span> Crimson</button>
+          <button type="button" class="nf-pill" data-accent="azure" aria-pressed="false"><span style="width:12px;height:12px;border-radius:50%;background:#2563eb"></span> Azure</button>
+          <span class="nf-label" style="margin-left:0.5rem">Radius</span>
+          <button type="button" class="nf-pill" data-radius="0" aria-pressed="false">0</button>
+          <button type="button" class="nf-pill" data-radius="8" aria-pressed="false">8</button>
+          <button type="button" class="nf-pill is-active" data-radius="14" aria-pressed="true">14</button>
+          <span class="nf-label" style="margin-left:0.5rem">Border</span>
+          <button type="button" class="nf-pill" data-border="air" aria-pressed="false">Air</button>
+          <button type="button" class="nf-pill is-active" data-border="hairline" aria-pressed="true">Hairline</button>
+          <button type="button" class="nf-pill" data-border="contrast" aria-pressed="false">Contrast</button>
+        </div>
+      </header>
+
+      <!-- TOKENS -->
+      <section class="docs-section" id="tokens">
+        <h2>Tokens</h2>
+        <p class="lead">Canvas / ink / hairline palette. Shared brand accents resolve the AERO red vs header blue conflict (D6).</p>
+        <div class="docs-demo">
+          <div class="docs-swatch-row">
+            <div class="docs-swatch"><i style="background:#fafafa"></i><span>canvas #FAFAFA</span></div>
+            <div class="docs-swatch"><i style="background:#fff;border-bottom:1px solid #e5e5e5"></i><span>surface #FFF</span></div>
+            <div class="docs-swatch"><i style="background:#e5e5e5"></i><span>hairline #E5E5E5</span></div>
+            <div class="docs-swatch"><i style="background:#111"></i><span style="color:#111">ink #111111</span></div>
+            <div class="docs-swatch"><i style="background:#16a34a"></i><span>forest #16A34A</span></div>
+            <div class="docs-swatch"><i style="background:#dc2626"></i><span>crimson #DC2626</span></div>
+            <div class="docs-swatch"><i style="background:#2563eb"></i><span>azure #2563EB</span></div>
+          </div>
+          <p class="nf-lede" style="margin-top:1rem">Type: Inter (UI) · Plus Jakarta Sans (display / brand) · JetBrains Mono (meta).</p>
+          <div class="nf-stack-sm" style="margin-top:1rem">
+            <div class="nf-brand">NORDIC FORM</div>
+            <div class="nf-title-lg">Quiet comfort, clear commerce</div>
+            <div class="nf-lede">Body copy at 14px / 1.5 on canvas. Labels use mono uppercase tracking.</div>
+            <div class="nf-mono nf-tabular" style="font-size:12px">89 000 ₽ · SKU NF-AERO-04 · 10:00–21:00</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUTTONS -->
+      <section class="docs-section" id="buttons">
+        <h2>Buttons</h2>
+        <p class="lead">Accent CTA follows <code>--nf-accent</code>. Confirmation flash uses semantic forest.</p>
+        <div class="docs-demo nf-row-wrap">
+          <button type="button" class="nf-btn nf-btn--accent">Add to cart</button>
+          <button type="button" class="nf-btn nf-btn--ghost">Wishlist</button>
+          <button type="button" class="nf-btn nf-btn--quiet">Cancel</button>
+          <button type="button" class="nf-btn nf-btn--success">In stock</button>
+          <button type="button" class="nf-btn nf-btn--danger nf-btn--sm">Remove</button>
+          <button type="button" class="nf-btn nf-btn--accent nf-btn--lg nf-btn--block" style="max-width:16rem" id="demoConfirmBtn">Buy now</button>
+          <button type="button" class="nf-icon-btn" aria-label="Cart">Cart <span class="nf-badge">2</span></button>
+          <button type="button" class="nf-chip is-active">All</button>
+          <button type="button" class="nf-chip">Studio</button>
+          <button type="button" class="nf-chip">Detail</button>
+        </div>
+      </section>
+
+      <!-- FORMS -->
+      <section class="docs-section" id="forms">
+        <h2>Forms</h2>
+        <p class="lead">Inputs sit on canvas with hairline borders; focus brings ink edge and white fill.</p>
+        <div class="docs-demo">
+          <form class="nf-form" onsubmit="event.preventDefault(); NordicForm.toast('Form submitted (demo)');">
+            <div class="nf-form-row nf-form-row--2">
+              <div class="nf-field">
+                <label class="nf-field__label" for="name">Name</label>
+                <input class="nf-input" id="name" placeholder="Alex Nordic" />
+              </div>
+              <div class="nf-field">
+                <label class="nf-field__label" for="email">Email</label>
+                <input class="nf-input" id="email" type="email" placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="nf-field">
+              <label class="nf-field__label" for="city">City</label>
+              <select class="nf-select" id="city">
+                <option>Moscow</option>
+                <option>Saint Petersburg</option>
+                <option>Kazan</option>
+              </select>
+            </div>
+            <div class="nf-field">
+              <label class="nf-field__label" for="note">Note</label>
+              <textarea class="nf-textarea" id="note" placeholder="Delivery comments"></textarea>
+              <span class="nf-field__hint">Mapped later to OpenCart checkout fields.</span>
+            </div>
+            <div class="nf-search" style="max-width:100%">
+              <div class="nf-search__field">
+                <span class="nf-search__ico" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                </span>
+                <input type="search" placeholder="Search catalog" />
+              </div>
+            </div>
+            <div class="nf-range">
+              <div class="nf-range__meta"><span>Price</span><span id="rangeVal">25 000 – 120 000</span></div>
+              <input type="range" min="0" max="100" value="55" id="demoRange" />
+            </div>
+            <button type="submit" class="nf-btn nf-btn--accent">Submit</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- SELECTION -->
+      <section class="docs-section" id="selection">
+        <h2>Checkbox, radio, toggle</h2>
+        <p class="lead">Toggle track uses semantic forest when on (prototype parity).</p>
+        <div class="docs-demo nf-stack">
+          <label class="nf-check">
+            <input type="checkbox" checked />
+            <span class="nf-check__box"></span>
+            <span>Extended warranty (+3 900)</span>
+          </label>
+          <label class="nf-check">
+            <input type="checkbox" />
+            <span class="nf-check__box"></span>
+            <span>Fabric impregnation (+2 500)</span>
+          </label>
+          <div class="nf-row-wrap" style="gap:1.25rem">
+            <label class="nf-radio">
+              <input type="radio" name="ship" checked />
+              <span class="nf-radio__dot"></span>
+              <span>Courier</span>
+            </label>
+            <label class="nf-radio">
+              <input type="radio" name="ship" />
+              <span class="nf-radio__dot"></span>
+              <span>Pickup</span>
+            </label>
+          </div>
+          <button type="button" class="nf-toggle" role="switch" aria-checked="true">
+            <span class="nf-toggle__label">Show free-shipping progress</span>
+            <span class="nf-toggle__track"><span class="nf-toggle__thumb"></span></span>
+          </button>
+          <button type="button" class="nf-toggle" role="switch" aria-checked="false">
+            <span class="nf-toggle__label">Show installment block</span>
+            <span class="nf-toggle__track"><span class="nf-toggle__thumb"></span></span>
+          </button>
+          <div class="nf-qty" data-nf-qty data-min="1" data-max="9">
+            <button type="button" data-qty="dec" aria-label="Decrease">−</button>
+            <input type="number" value="1" min="1" max="9" aria-label="Quantity" />
+            <button type="button" data-qty="inc" aria-label="Increase">+</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TABS / ACCORDION -->
+      <section class="docs-section" id="tabs">
+        <h2>Tabs &amp; accordion</h2>
+        <p class="lead">PDP detail tabs and extra-options accordion patterns.</p>
+        <div class="docs-demo" data-nf-tabs>
+          <div class="nf-tabs">
+            <div class="nf-tabs__list" role="tablist">
+              <button type="button" class="nf-tabs__tab is-active" role="tab" aria-selected="true" data-tab="concept">Concept</button>
+              <button type="button" class="nf-tabs__tab" role="tab" aria-selected="false" data-tab="specs">Specs</button>
+              <button type="button" class="nf-tabs__tab" role="tab" aria-selected="false" data-tab="reviews">Reviews <span class="nf-badge nf-badge--soft">24</span></button>
+            </div>
+            <div class="nf-tabs__panel is-active" data-panel="concept">
+              <p class="nf-lede">Philosophy of quiet comfort — theme content pane for description.</p>
+            </div>
+            <div class="nf-tabs__panel" data-panel="specs" hidden>
+              <dl class="nf-stack-sm">
+                <div class="nf-between"><dt class="nf-muted">Frame</dt><dd class="nf-mono" style="margin:0">Bleached oak</dd></div>
+                <div class="nf-between"><dt class="nf-muted">Seat height</dt><dd class="nf-mono" style="margin:0">41 cm</dd></div>
+              </dl>
+            </div>
+            <div class="nf-tabs__panel" data-panel="reviews" hidden>
+              <p class="nf-lede">Reviews list + form bind to OpenCart review API in Stage 4+.</p>
+            </div>
+          </div>
+        </div>
+        <div class="docs-demo" data-nf-accordion style="margin-top:0.75rem">
+          <div class="nf-accordion">
+            <div class="nf-accordion__item is-open">
+              <button type="button" class="nf-accordion__trigger" aria-expanded="true">Extra options <span class="nf-accordion__icon">+</span></button>
+              <div class="nf-accordion__panel">
+                <div class="nf-extra-list">
+                  <div class="nf-extra">
+                    <label class="nf-check"><input type="checkbox" /><span class="nf-check__box"></span><span>Ottoman</span></label>
+                    <span class="nf-option__meta">+19 500</span>
+                  </div>
+                  <div class="nf-extra">
+                    <label class="nf-check"><input type="checkbox" checked /><span class="nf-check__box"></span><span>Lumbar cushion</span></label>
+                    <span class="nf-option__meta">+4 200</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="nf-accordion__item">
+              <button type="button" class="nf-accordion__trigger" aria-expanded="false">Delivery terms <span class="nf-accordion__icon">+</span></button>
+              <div class="nf-accordion__panel">Free shipping threshold and lead times come from theme settings / totals.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERLAYS -->
+      <section class="docs-section" id="overlays">
+        <h2>Dropdown, modal, drawer, tooltip</h2>
+        <p class="lead">Cart/account presentation modes from Header Architect: dropdown · drawer · modal.</p>
+        <div class="docs-demo nf-row-wrap">
+          <div class="nf-dropdown" data-nf-dropdown>
+            <button type="button" class="nf-btn nf-btn--ghost" data-nf-dropdown-trigger aria-expanded="false">Account ▾</button>
+            <div class="nf-dropdown__menu" role="menu">
+              <button type="button" class="nf-dropdown__item">Login</button>
+              <button type="button" class="nf-dropdown__item">Register</button>
+              <div class="nf-dropdown__sep"></div>
+              <button type="button" class="nf-dropdown__item">Wishlist</button>
+            </div>
+          </div>
+          <button type="button" class="nf-btn nf-btn--accent" data-nf-open="#demoModal">Open modal</button>
+          <button type="button" class="nf-btn nf-btn--ghost" data-nf-open="#demoDrawer">Open cart drawer</button>
+          <span class="nf-tooltip">
+            <button type="button" class="nf-icon-btn">?</button>
+            <span class="nf-tooltip__tip">Tooltip: fabric cycle rating</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- FEEDBACK -->
+      <section class="docs-section" id="feedback">
+        <h2>Toast, alert, badge, skeleton</h2>
+        <div class="docs-demo nf-stack">
+          <div class="nf-row-wrap">
+            <button type="button" class="nf-btn nf-btn--ghost" id="toastDemo">Show toast</button>
+            <span class="nf-badge">3</span>
+            <span class="nf-badge nf-badge--danger">1</span>
+            <span class="nf-badge nf-badge--sale">−18%</span>
+            <span class="nf-stock"><span class="nf-stock__pulse"></span> Ships today</span>
+          </div>
+          <div class="nf-alert nf-alert--success">
+            <div>
+              <p class="nf-alert__title">Order lead captured</p>
+              <span>One-click module will persist this server-side.</span>
+            </div>
+          </div>
+          <div class="nf-alert nf-alert--warning">
+            <div>
+              <p class="nf-alert__title">Client pricing removed</p>
+              <span>Demo BASE_PRICE is not authoritative — use OC tax/currency.</span>
+            </div>
+          </div>
+          <div class="nf-stack-sm" style="max-width:14rem">
+            <span class="nf-skeleton nf-skeleton--media"></span>
+            <span class="nf-skeleton nf-skeleton--title"></span>
+            <span class="nf-skeleton nf-skeleton--text"></span>
+            <span class="nf-skeleton nf-skeleton--btn"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- NAV -->
+      <section class="docs-section" id="nav">
+        <h2>Pagination &amp; breadcrumbs</h2>
+        <div class="docs-demo nf-stack">
+          <nav class="nf-breadcrumbs" aria-label="Breadcrumb">
+            <a href="#">Home</a>
+            <span class="nf-breadcrumbs__sep">/</span>
+            <a href="#">Lounge</a>
+            <span class="nf-breadcrumbs__sep">/</span>
+            <span aria-current="page">AERO 04</span>
+          </nav>
+          <nav class="nf-pagination" aria-label="Pagination">
+            <a class="is-disabled" href="#" aria-disabled="true">←</a>
+            <span class="is-current">1</span>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">→</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- COMMERCE -->
+      <section class="docs-section" id="commerce">
+        <h2>Price, option pickers, filters</h2>
+        <p class="lead">Category-agnostic: swatches, option rows, and filter chips work for any catalog.</p>
+        <div class="docs-demo nf-stack">
+          <div>
+            <div class="nf-price nf-price--lg">
+              <span class="nf-price__current">89 000 ₽</span>
+              <span class="nf-price__old">108 500 ₽</span>
+              <span class="nf-price__save">−18% · save 19 500</span>
+            </div>
+            <p class="nf-installment" style="margin:0.5rem 0 0">or <strong>4 × 22 250 ₽</strong> · 0%</p>
+          </div>
+          <div class="nf-urgency"><strong>Limited series</strong> · batch 04 · 12 left</div>
+          <div class="nf-progress">
+            <div class="nf-progress__label">Free shipping from 50 000 ₽</div>
+            <div class="nf-progress__track"><div class="nf-progress__fill" style="width:72%"></div></div>
+          </div>
+          <div class="nf-options">
+            <div>
+              <div class="nf-options__head">
+                <h3 class="nf-options__title">Material</h3>
+                <span class="nf-options__value">Selected: <strong>Ivory bouclé</strong></span>
+              </div>
+              <div class="nf-swatches" data-nf-press-group style="margin-top:0.75rem">
+                <button type="button" class="nf-swatch is-active" aria-pressed="true" data-value="ivory" title="Ivory"><span style="background:#f0ebe3"></span></button>
+                <button type="button" class="nf-swatch" aria-pressed="false" data-value="sand" title="Sand"><span style="background:#d6c3a8"></span></button>
+                <button type="button" class="nf-swatch" aria-pressed="false" data-value="graphite" title="Graphite"><span style="background:#4a4a4a"></span></button>
+                <button type="button" class="nf-swatch" aria-pressed="false" data-value="leather" title="Leather"><span style="background:#6b3f2a"></span></button>
+              </div>
+            </div>
+            <div>
+              <div class="nf-options__head">
+                <h3 class="nf-options__title">Size</h3>
+              </div>
+              <div class="nf-option-grid nf-option-grid--2" data-nf-press-group style="margin-top:0.75rem">
+                <button type="button" class="nf-option is-active" aria-pressed="true" data-value="std">
+                  <span class="nf-option__name">Standard</span>
+                  <span class="nf-option__meta">+0</span>
+                </button>
+                <button type="button" class="nf-option" aria-pressed="false" data-value="wide">
+                  <span class="nf-option__name">Lounge Wide</span>
+                  <span class="nf-option__meta">+11 000</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="nf-filters">
+            <div class="nf-filters__group">
+              <h3 class="nf-filters__title">Filters</h3>
+              <div class="nf-filters__chips" data-nf-press-group data-multi>
+                <button type="button" class="nf-chip is-active" aria-pressed="true">In stock</button>
+                <button type="button" class="nf-chip" aria-pressed="false">Sale</button>
+                <button type="button" class="nf-chip" aria-pressed="false">New</button>
+                <button type="button" class="nf-chip" aria-pressed="false">Oak</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCT / GALLERY -->
+      <section class="docs-section" id="product">
+        <h2>Product cards &amp; galleries</h2>
+        <p class="lead">Listing cards are media + type planes — no heavy card chrome. Gallery supports grid and slider modes.</p>
+        <div class="docs-demo">
+          <div class="docs-grid-demo">
+            <article class="nf-product nf-reveal">
+              <div class="nf-product__media">
+                <div class="docs-media-ph" role="img" aria-label="Product placeholder"></div>
+                <span class="nf-product__badge"><span class="nf-badge nf-badge--sale">−12%</span></span>
+                <button type="button" class="nf-product__wish" aria-label="Wishlist">♡</button>
+              </div>
+              <div class="nf-product__body">
+                <div class="nf-product__sku">NF-01</div>
+                <h3 class="nf-product__name"><a href="#">Arc Lounge</a></h3>
+                <p class="nf-product__meta">Bouclé · oak frame</p>
+                <div class="nf-product__footer">
+                  <div class="nf-price nf-price--sm"><span class="nf-price__current">64 000 ₽</span></div>
+                  <button type="button" class="nf-btn nf-btn--sm nf-btn--accent">Add</button>
+                </div>
+              </div>
+            </article>
+            <article class="nf-product nf-reveal">
+              <div class="nf-product__media"><div class="docs-media-ph" style="filter:saturate(0.7) brightness(0.95)"></div></div>
+              <div class="nf-product__body">
+                <div class="nf-product__sku">NF-02</div>
+                <h3 class="nf-product__name"><a href="#">Line Side Table</a></h3>
+                <p class="nf-product__meta">Walnut · steel</p>
+                <div class="nf-product__footer">
+                  <div class="nf-price nf-price--sm"><span class="nf-price__current">28 500 ₽</span></div>
+                  <button type="button" class="nf-btn nf-btn--sm nf-btn--ghost">Add</button>
+                </div>
+              </div>
+            </article>
+            <article class="nf-product nf-reveal">
+              <div class="nf-product__media"><div class="docs-media-ph" style="filter:hue-rotate(20deg) saturate(0.6)"></div></div>
+              <div class="nf-product__body">
+                <div class="nf-product__sku">NF-03</div>
+                <h3 class="nf-product__name"><a href="#">Soft Ottoman</a></h3>
+                <p class="nf-product__meta">Leather · bronze</p>
+                <div class="nf-product__footer">
+                  <div class="nf-price nf-price--sm">
+                    <span class="nf-price__current">19 500 ₽</span>
+                    <span class="nf-price__old">22 000 ₽</span>
+                  </div>
+                  <button type="button" class="nf-btn nf-btn--sm nf-btn--ghost">Add</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="docs-demo" style="margin-top:0.75rem" data-nf-gallery>
+          <div class="nf-gallery">
+            <div class="nf-gallery__filters nf-no-scrollbar" data-nf-press-group>
+              <button type="button" class="nf-chip is-active" aria-pressed="true">All</button>
+              <button type="button" class="nf-chip" aria-pressed="false">Studio</button>
+              <button type="button" class="nf-chip" aria-pressed="false">Detail</button>
+            </div>
+            <div class="nf-gallery--slider">
+              <div class="nf-gallery__stage" data-nf-gallery-stage>
+                <div class="docs-media-ph" style="min-height:100%"></div>
+                <button type="button" class="nf-gallery__nav nf-gallery__nav--prev" aria-label="Previous">←</button>
+                <button type="button" class="nf-gallery__nav nf-gallery__nav--next" aria-label="Next">→</button>
+              </div>
+              <div class="nf-between">
+                <div class="nf-gallery__thumbs">
+                  <button type="button" class="nf-gallery__thumb is-active" aria-current="true"><div class="docs-media-ph"></div></button>
+                  <button type="button" class="nf-gallery__thumb"><div class="docs-media-ph" style="filter:brightness(0.9)"></div></button>
+                  <button type="button" class="nf-gallery__thumb"><div class="docs-media-ph" style="filter:saturate(0.5)"></div></button>
+                </div>
+                <span class="nf-gallery__counter">1 / 3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOTION -->
+      <section class="docs-section" id="motion">
+        <h2>Motion</h2>
+        <p class="lead">Reveal, tab fade, drawer slide, toast enter — all honor <code>prefers-reduced-motion</code>.</p>
+        <div class="docs-demo">
+          <p class="nf-mono" style="font-size:11px;color:var(--nf-muted);margin:0">
+            --nf-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1)<br />
+            --nf-duration-reveal: 750ms · --nf-duration: 250ms
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="nf-overlay" id="nfOverlay"></div>
+
+  <div class="nf-modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle" aria-hidden="true" data-overlay="#nfOverlay">
+    <div class="nf-modal__header">
+      <h3 class="nf-title" id="demoModalTitle">One-click order</h3>
+      <button type="button" class="nf-icon-btn" data-nf-close="#demoModal" aria-label="Close">×</button>
+    </div>
+    <div class="nf-modal__body">
+      <div class="nf-field">
+        <label class="nf-field__label" for="phone">Phone</label>
+        <input class="nf-input nf-mono" id="phone" placeholder="+7 (___) ___-__-__" />
+      </div>
+    </div>
+    <div class="nf-modal__footer">
+      <button type="button" class="nf-btn nf-btn--ghost" data-nf-close="#demoModal">Cancel</button>
+      <button type="button" class="nf-btn nf-btn--accent" id="oneClickSubmit">Send</button>
+    </div>
+  </div>
+
+  <aside class="nf-drawer nf-drawer--right" id="demoDrawer" aria-hidden="true" data-overlay="#nfOverlay">
+    <div class="nf-drawer__header">
+      <h3 class="nf-title">Cart</h3>
+      <button type="button" class="nf-icon-btn" data-nf-close="#demoDrawer" aria-label="Close">×</button>
+    </div>
+    <div class="nf-drawer__body">
+      <div class="nf-stack">
+        <div class="nf-between" style="align-items:flex-start">
+          <div>
+            <div class="nf-product__name">Arc Lounge</div>
+            <div class="nf-muted" style="font-size:12px">Ivory · Standard</div>
+          </div>
+          <div class="nf-mono" style="font-size:12px">89 000 ₽</div>
+        </div>
+        <div class="nf-field">
+          <label class="nf-field__label" for="coupon">Promo</label>
+          <input class="nf-input" id="coupon" placeholder="Code" />
+        </div>
+      </div>
+    </div>
+    <div class="nf-drawer__footer">
+      <button type="button" class="nf-btn nf-btn--accent nf-btn--block">Checkout</button>
+    </div>
+  </aside>
+
+  <div class="nf-lightbox" id="nfLightbox" aria-hidden="true">
+    <button type="button" class="nf-lightbox__close" data-nf-close="#nfLightbox" aria-label="Close">×</button>
+    <img alt="" />
+  </div>
+
+  <script src="../js/nordic-form.js"></script>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toolbar = document.getElementById("tokenToolbar");
+      toolbar.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-accent],[data-radius],[data-border]");
+        if (!btn) return;
+        if (btn.hasAttribute("data-accent")) {
+          toolbar.querySelectorAll("[data-accent]").forEach((b) => {
+            b.classList.toggle("is-active", b === btn);
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          NordicForm.setAccent(btn.getAttribute("data-accent"));
+        }
+        if (btn.hasAttribute("data-radius")) {
+          toolbar.querySelectorAll("[data-radius]").forEach((b) => {
+            b.classList.toggle("is-active", b === btn);
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          NordicForm.setRadius(btn.getAttribute("data-radius"));
+        }
+        if (btn.hasAttribute("data-border")) {
+          toolbar.querySelectorAll("[data-border]").forEach((b) => {
+            b.classList.toggle("is-active", b === btn);
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          NordicForm.setBorderStyle(btn.getAttribute("data-border"));
+        }
+      });
+
+      document.getElementById("toastDemo").addEventListener("click", () => {
+        NordicForm.toast("Added to cart", { variant: "success" });
+      });
+      document.getElementById("demoConfirmBtn").addEventListener("click", (e) => {
+        const btn = e.currentTarget;
+        btn.classList.add("nf-btn--confirmed");
+        btn.textContent = "Added";
+        NordicForm.toast("Configured item added", { variant: "success" });
+        setTimeout(() => {
+          btn.classList.remove("nf-btn--confirmed");
+          btn.textContent = "Buy now";
+        }, 1600);
+      });
+      document.getElementById("oneClickSubmit").addEventListener("click", () => {
+        NordicForm.close(document.getElementById("demoModal"));
+        NordicForm.toast("Callback requested", { variant: "success" });
+      });
+      document.getElementById("demoRange").addEventListener("input", (e) => {
+        document.getElementById("rangeVal").textContent = e.target.value + "k range demo";
+      });
+    })();
+  </script>
+</body>
+</html>
