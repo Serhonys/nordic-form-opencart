@@ -79,6 +79,28 @@
       {{ content_bottom }}
     </div>
     <aside class="nf-plane nf-checkout-aside" aria-label="{{ text_checkout_confirm }}">
+      {% if nf_checkout_summary is defined %}
+        {% if nf_checkout_summary.empty %}
+        <p class="nf-lede nf-checkout-aside__empty">{{ text_cart_empty }}</p>
+        {% else %}
+        <div class="nf-checkout-aside__lines">
+          {% for product in nf_checkout_summary.products %}
+          <article class="nf-checkout-aside__line">
+            {% if product.thumb %}<img src="{{ product.thumb }}" alt="" width="48" height="48" />{% endif %}
+            <div>
+              <a href="{{ product.href }}">{{ product.name }}</a>
+              <p class="nf-quiet">× {{ product.quantity }} · {{ product.price }}</p>
+            </div>
+            <b class="nf-mono">{{ product.total }}</b>
+          </article>
+          {% endfor %}
+          {% for total in nf_checkout_summary.totals %}
+          <p class="nf-checkout-aside__total"><span>{{ total.title }}</span><b class="nf-mono">{{ total.text }}</b></p>
+          {% endfor %}
+          <a class="nf-quiet" href="{{ nf_checkout_summary.cart }}">{{ text_cart_drawer|default('Cart') }}</a>
+        </div>
+        {% endif %}
+      {% endif %}
       {{ column_left }}{{ column_right }}
     </aside>
   </div>

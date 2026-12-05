@@ -53,9 +53,80 @@ class ControllerExtensionThemeNordicForm extends Controller {
 		$this->hydrateHome($route, $data);
 		$this->hydrateCategory($route, $data);
 		$this->hydrateEmptyCart($route, $data);
+		$this->hydrateCheckoutSummary($route, $data);
 
 		if ($route === 'common/footer' && !empty($data['nf']['viewed'])) {
 			$data['nf_viewed'] = $this->load->controller('extension/module/nordic_viewed');
+		}
+	}
+
+	/**
+	 * Stage 6 checkout aside: empty plane or filled cart lines (not Bootstrap panels).
+	 */
+	protected function hydrateCheckoutSummary($route, &$data) {
+		if ($route !== 'checkout/checkout') {
+			return;
+		}
+
+		$products = array();
+		$totals = array();
+		$has = ($this->cart->hasProducts() || !empty($this->session->data['vouchers']));
+
+		if ($has) {
+			$this->load->model('tool/image');
+			foreach ($this->cart->getProducts() as $product) {
+				$image = '';
+				if ($product['image']) {
+					$image = $this->model_tool_image->resize(
+						$product['image'],
+						(int)$this->config->get('theme_' . $this->config->get('config_theme') . '_image_cart_width') ?: 120,
+						(int)$this->config->get('theme_' . $this->config->get('config_theme') . '_image_cart_height') ?: 120
+					);
+				}
+				$products[] = array(
+					'name'     => $product['name'],
+					'quantity' => $product['quantity'],
+					'price'    => $this->currency->format($this->tax->calculate($product['price'], $product['tax_class_id'], $this->config->get('config_tax')), $this->session->data['currency']),
+					'total'    => $this->currency->format($this->tax->calculate($product['price'], $product['tax_class_id'], $this->config->get('config_tax')) * $product['quantity'], $this->session->data['currency']),
+					'thumb'    => $image,
+					'href'     => $this->url->link('product/product', 'product_id=' . $product['product_id'])
+				);
+			}
+
+			// Lightweight aside totals (avoid shipping/coupon modules that need address session)
+			$currency = isset($this->session->data['currency']) ? $this->session->data['currency'] : $this->config->get('config_currency');
+			$sub = $this->cart->getSubTotal();
+			$tax_sum = 0;
+			foreach ($this->cart->getTaxes() as $tax_rate) {
+				$tax_sum += $tax_rate;
+			}
+			$this->load->language('extension/total/sub_total');
+			$totals[] = array(
+				'title' => $this->language->get('text_sub_total'),
+				'text'  => $this->currency->format($sub, $currency)
+			);
+			if ($tax_sum > 0) {
+				$this->load->language('extension/total/tax');
+				$totals[] = array(
+					'title' => $this->language->get('text_tax'),
+					'text'  => $this->currency->format($tax_sum, $currency)
+				);
+			}
+			$this->load->language('extension/total/total');
+			$totals[] = array(
+				'title' => $this->language->get('text_total'),
+				'text'  => $this->currency->format($sub + $tax_sum, $currency)
+			);
+		}
+
+		$data['nf_checkout_summary'] = array(
+			'empty'    => !$has,
+			'products' => $products,
+			'totals'   => $totals,
+			'cart'     => $this->url->link('checkout/cart')
+		);
+		if (empty($data['text_cart_empty'])) {
+			$data['text_cart_empty'] = $this->language->get('text_cart_empty');
 		}
 	}
 

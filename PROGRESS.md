@@ -12,32 +12,29 @@ Research, design system, HTML store, Stage 5 contracts, Stage 6 visual baseline 
 |---|---|
 | Theme | `theme/ocstore-3.0.4.1/` |
 | Zip | `dist/nordic_form.ocmod.zip` |
-| Install notes | `theme/ocstore-3.0.4.1/INSTALL.md` |
-| Test report | `docs/TEST_REPORT.md` + store docs |
-| Language QA | `docs/LANGUAGE_QA.md` |
 | PR | https://github.com/Serhonys/nordic-form-opencart/pull/7 |
 
-#### Latest — Checkout TR-05 + Architects (~22:25 Europe/Warsaw)
+#### Latest (~22:30 Europe/Warsaw)
 
-- **TR-05:** checkout step cards / numbered heads / guest+method `nf-radio` closer to Stage 6 HTML; kept `#accordion` / `.panel-body` / `collapse-*`; CSS scoped under `.nf-checkout` (no PR #8 home/category fight).
-- Admin studio `#nf-architects-studio`: settings + real storefront iframe; desktop/tablet/mobile; unsaved; server draft/publish + `?nf_preview=` token.
-- Admin-scoped Architects CSS/JS; checkout-only storefront CSS for this pass.
+- Merged **PR #8 tip** (TR-03/04/06/07) into #7.
+- **TR-05:** checkout aside empty/filled summary; step cards/`nf-radio`; COD/free_checkout NF confirm twigs; residual Bootstrap accordion + other payment modules documented as blocking full Stage 6 PASS.
+- **Installer UI:** admin Marketplace upload of `nordic_form.ocmod.zip` PASS.
+- **Order smoke:** guest COD → `checkout/success`, `oc_order` #1. Mail engine `mail` — delivery not verified.
+- **Still PRE-RELEASE — not 1.0.0.**
 
 #### Still blocks 1.0.0
 
-1. Stage 6 visual gate (home/category/cart; checkout closer but not claimed PASS)  
-2. Architects full Stage 5 control-surface parity (remaining)  
-3. Marketplace Installer UI E2E  
-4. Full pl/ru core language packs for locale switch  
-5. Payment/order/mail production QA  
-
-**Do not claim 1.0.0.**
+1. TR-05 full Stage 6 screenshot gate  
+2. Architects Stage 5 control-surface parity  
+3. Core pl/ru language packs  
+4. Mail delivery proof  
+5. Broader payment-module visual QA  
 
 ### Shipped PRs
 
 - #1–#6 prior stages  
-- #7 Stages 7–9 PRE-RELEASE  
+- #7 Stages 7–9 PRE-RELEASE (stacked #8 tip merged in)  
 
 ### Next
 
-Coordinate visual regression via store docs; finish remaining Architects control chrome + Installer UI session; vendor or document core language packs.
+Either accept PRE-RELEASE with TR-05 residual documented, or theme remaining payment modules + decide accordion contract tradeoffs for a claimed TR-05 PASS.

@@ -3345,7 +3345,99 @@ html[data-nf-motion="reduced"] .nf-reveal {
   color: #fff;
 }
 
-/* TR-03/04/06 — home / catalog / cart composition (avoid .nf-checkout) */
+/* Stage 6 aside: empty / filled cart summary */
+.nf-checkout .nf-checkout-aside {
+  position: sticky;
+  top: 1rem;
+}
+.nf-checkout .nf-checkout-aside__empty {
+  margin: 0;
+  font-size: 13px;
+  color: #737373;
+}
+.nf-checkout .nf-checkout-aside__lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.nf-checkout .nf-checkout-aside__line {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 10px;
+  align-items: start;
+  font-size: 13px;
+}
+.nf-checkout .nf-checkout-aside__line img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--nf-hairline, #e5e5e5);
+  background: #fafafa;
+}
+.nf-checkout .nf-checkout-aside__line a {
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+}
+.nf-checkout .nf-checkout-aside__line .nf-quiet {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #737373;
+}
+.nf-checkout .nf-checkout-aside__total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  padding-top: 4px;
+  border-top: 1px solid var(--nf-hairline, #e5e5e5);
+}
+.nf-checkout .nf-checkout-aside__total:first-of-type {
+  margin-top: 4px;
+}
+/* Confirm step lines + residual payment module chrome (COD/free_checkout keep OC twigs) */
+.nf-checkout .nf-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.nf-checkout .nf-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+.nf-checkout .nf-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 13px;
+}
+.nf-checkout #collapse-checkout-confirm .buttons,
+.nf-checkout #collapse-checkout-confirm .pull-right {
+  float: none;
+  display: flex;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.nf-checkout #collapse-checkout-confirm .btn-primary,
+.nf-checkout #button-confirm {
+  border-radius: 10px;
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  background: #111;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* TR-03/04/06 — home / catalog / cart composition (avoid further .nf-checkout fights) */
 .nf-slideshow-wrap .nf-slideshow img {
   width: 100%;
   border-radius: var(--nf-radius, 14px);

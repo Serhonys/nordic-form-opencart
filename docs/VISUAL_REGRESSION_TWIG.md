@@ -4,7 +4,7 @@
 **Baseline:** Stage 6 LOCKED (`docs/VISUAL_AUDIT_STAGE6.md`, `prototype/`, `media/stage6/`)  
 **Twig under test:** live ocStore 3.0.4.1 + `theme/ocstore-3.0.4.1` (recreated local install)  
 **Branch / PR:** `cursor/twig-visual-regression-55de` → [#8](https://github.com/Serhonys/nordic-form-opencart/pull/8) (stacked on #7)  
-**1.0.0 visual gate: FAIL** (TR-01–04, TR-06–07 chrome closed; TR-05 checkout + demo-content parity remain)
+**1.0.0 visual gate: FAIL** (TR-01–04, TR-06–07 chrome closed; TR-05 checkout residual Bootstrap + unthemed payment modules + demo-content parity remain)
 
 ---
 
@@ -36,9 +36,9 @@ Content caveat: HTML baseline uses furniture mock data (AERO). Live Twig uses oc
 | Category filters / toolbar | Pass structure | Pass structure | **PASS** (TR-04) |
 | PDP AERO shell + option chrome | Pass structure | Pass structure | **PASS** (TR-07 — OC→NF map) |
 | Cart empty + coupon/shipping/gift | Pass structure | Pass structure | **PASS** (TR-06) |
-| Checkout deep composition | Partial | Partial | **FAIL** (TR-05 — sibling #7) |
+| Checkout deep composition | Improved | Improved | **FAIL** (TR-05 residual Bootstrap / payment modules) |
 
-**1.0.0 visual gate: FAIL** — TR-05 checkout deep redesign + demo-content parity still open. TR-07 option chrome closed on this PR; overall gate not earned.
+**1.0.0 visual gate: FAIL** — TR-05 improved on #7 (cards/`nf-radio`/aside/COD twigs) but residual `.panel` accordion + unthemed payment modules block Stage 6 screenshot PASS. Demo-content parity still open. Overall gate not earned.
 
 ---
 
@@ -50,7 +50,7 @@ Content caveat: HTML baseline uses furniture mock data (AERO). Live Twig uses oc
 | TR-02 | Major | All | Default ocStore logo vs wordmark | **Fixed** |
 | TR-03 | Major | Home | Banner row, category tiles, Featured/New/Specials heads, manufacturers, USP | **Fixed** — event hydrates home rails; module twigs + latest/special on home layout |
 | TR-04 | Major | Category | Filter rail / chips / sort-limit-grid toolbar | **Fixed** — `nf-catalog-layout` + filters panel + toolbar |
-| TR-05 | Major | Checkout | Bootstrap accordion under NF shell | **Left to sibling #7** — not redesigned here |
+| TR-05 | Major | Checkout | Bootstrap accordion under NF shell | **Improved on #7** (cards/`nf-radio`/aside summary/COD+free_checkout NF buttons); residual `.panel` accordion + other payment modules block Stage 6 PASS — full redesign would break/multiply OC AJAX surface |
 | TR-06 | Major | Cart | Empty-state + coupon/shipping/gift blocks | **Fixed** — empty cart via `error/not_found` detection → `nf-empty`; totals as stacked `nf-cart-tool-block` (no Bootstrap panels) |
 | TR-07 | Major | PDP | Option chrome ≠ AERO swatches/pills | **Fixed** — OC type map to NF swatches/pills/select/fields/extras; no furniture color invent; server price/option authority kept |
 | TR-08–10 | Minor/Info | — | Locale, demo catalog | Documented; PDP fact/plan RU hardcodes → language keys (en/uk/ru/pl) |
@@ -104,5 +104,5 @@ TWIG_BASE=http://127.0.0.1:8080 node screenshots/twig-regression/capture.mjs
 
 ## What still blocks 1.0.0 visual parity
 
-1. **TR-05** Checkout deep composition (sibling #7).  
+1. **TR-05** residual Bootstrap `.panel` accordion + unthemed payment modules (beyond COD/free_checkout NF buttons). Full Stage 6 screenshot PASS needs payment-module markup redesign or accepting OC accordion contracts as residual.  
 2. Demo catalog / locale content vs furniture baseline (not architecture).  
